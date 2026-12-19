@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { UiLanguage } from './i18n/languages'
+import { ModelId } from './ml/models'
 
 export const Settings = z.object({
   /** 'auto' uses the GPU (DirectML) when it works and falls back to CPU; 'off' always uses CPU. */
@@ -12,7 +13,9 @@ export const Settings = z.object({
    */
   gpuIncompatible: z.array(z.string().max(200)).max(64),
   /** The interface language; absent until the user chooses one on the first-start language step. */
-  uiLanguage: UiLanguage.optional()
+  uiLanguage: UiLanguage.optional(),
+  /** The text recognizer new documents use (`ocr` or a language pack); absent means `ocr`. */
+  ocrPack: ModelId.optional()
 })
 export type Settings = z.infer<typeof Settings>
 

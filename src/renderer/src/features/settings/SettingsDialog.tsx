@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ModelRow } from '../models/ModelRow'
-import { modelActions, useModelsStore } from '../models/models-store'
+import { modelActions, packGroups, useModelsStore } from '../models/models-store'
 import ui from '../../ui/ui.module.css'
 import { CallMissedSection } from './CallMissedSection'
 import { FontsSection } from './FontsSection'
@@ -36,11 +36,16 @@ export function SettingsDialog({ onClose }: { onClose(): void }) {
         <section className={styles.section}>
           <h3 className={styles.heading}>{t('settings.models.heading')}</h3>
           <p className={styles.hint}>{t('settings.models.hint')}</p>
-          <ul className={styles.list}>
-            {statuses.map((status) => (
-              <ModelRow key={status.id} status={status} />
-            ))}
-          </ul>
+          {packGroups(statuses).map((group) => (
+            <div key={group.kind}>
+              <h4 className={styles.subheading}>{t(`models.groups.${group.kind}`)}</h4>
+              <ul className={styles.list}>
+                {group.packs.map((status) => (
+                  <ModelRow key={status.id} status={status} />
+                ))}
+              </ul>
+            </div>
+          ))}
         </section>
 
         <FontsSection />

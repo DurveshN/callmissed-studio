@@ -2,14 +2,23 @@ import { ScanText } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import ui from '../../ui/ui.module.css'
 import { FloatingBar } from '../../ui/FloatingBar'
-import { cancelDetect, convertLines, liftLines } from './detect'
+import { useDocumentStore } from '../document/store'
+import { formatBytes, languageName, useModelsStore } from '../models/models-store'
+import { cancelDetect, convertLines, detectText, liftLines } from './detect'
 import { useDetectStore } from './detect-store'
+import { chooseOcrPack, ocrPackFor, textLanguages } from './ocr-language'
 
 /** Floating status bar over the canvas while Detect Text is active. */
 export function DetectBar() {
   const { t } = useTranslation()
   const { status, progress, lines, message, target } = useDetectStore()
+  const statuses = useModelsStore((s) => s.statuses)
+  // Re-render when the document's or the default recognizer changes.
+  useDocumentStore((s) => s.doc?.ocrPack)
+  useModelsStore((s) => s.settings?.ocrPack)
   if (status === 'idle') return null
+  const languages = textLanguages(statuses)
+  const pack = ocrPackFor(useDocumentStore.getState().doc)
   const printed = lines.filter((l) => !l.handwriting)
   const handwritten = lines.filter((l) => l.handwriting)
   const busy = status === 'preparing' || status === 'detecting' || status === 'converting'
@@ -41,6 +50,30 @@ export function DetectBar() {
       onClose={cancelDetect}
       closeLabel={t('detect.bar.close')}
     >
+      {(status === 'ready' || status === 'error') && languages.length > 1 && (
+        <select
+          className={ui.select}
+          aria-label={t('detect.bar.language')}
+          title={t('detect.bar.language')}
+          value={pack}
+          onChange={(e) => {
+            // Reading again with another language may first offer its download.
+            chooseOcrPack(e.target.value)
+            void detectText()
+          }}
+        >
+          {languages.map((language) => (
+            <option key={language.id} value={language.id}>
+              {language.state === 'installed'
+                ? languageName(language)
+                : t('detect.bar.languageOption', {
+                    name: languageName(language),
+                    size: formatBytes(language.totalBytes)
+                  })}
+            </option>
+          ))}
+        </select>
+      )}
       {status === 'ready' && handwritten.length > 0 && (
         <button
           className={ui.button}

@@ -54,6 +54,79 @@
     "remove-bg": {
       "name": "背景移除",
       "description": "从照片中抠出主体（BiRefNet lite，ONNX 版本由 onnx-community 转换）。"
+    },
+    "ocr-ko": {
+      "name": "韩语",
+      "description": "识别韩语（及英语）文字（PaddleOCR PP-OCRv5 韩语识别模型）。"
+    },
+    "ocr-latin": {
+      "name": "拉丁字母语言",
+      "description": "识别法语、德语、西班牙语、意大利语、葡萄牙语、荷兰语、波兰语、土耳其语、越南语等拉丁字母语言（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-cyrillic": {
+      "name": "西里尔字母语言",
+      "description": "识别俄语、乌克兰语、白俄罗斯语、保加利亚语、塞尔维亚语、哈萨克语、蒙古语等西里尔字母语言（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-devanagari": {
+      "name": "天城文语言",
+      "description": "识别印地语、马拉地语、尼泊尔语、梵语等天城文语言（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-th": {
+      "name": "泰语",
+      "description": "识别泰语（及英语）文字（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-el": {
+      "name": "希腊语",
+      "description": "识别希腊语（及英语）文字（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-ta": {
+      "name": "泰米尔语",
+      "description": "识别泰米尔语（及英语）文字（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-te": {
+      "name": "泰卢固语",
+      "description": "识别泰卢固语（及英语）文字（PaddleOCR PP-OCRv5）。"
+    },
+    "font-sc": {
+      "name": "中文字体（简体），无衬线",
+      "description": "用于简体中文文字的 Noto Sans SC。"
+    },
+    "font-sc-serif": {
+      "name": "中文字体（简体），衬线",
+      "description": "用于简体中文文字的 Noto Serif SC。"
+    },
+    "font-tc": {
+      "name": "中文字体（繁体），无衬线",
+      "description": "用于繁体中文文字的 Noto Sans TC。"
+    },
+    "font-jp": {
+      "name": "日文字体，无衬线",
+      "description": "用于日文文字的 Noto Sans JP。"
+    },
+    "font-kr": {
+      "name": "韩文字体，无衬线",
+      "description": "用于韩文文字的 Noto Sans KR。"
     }
+  },
+  "languages": {
+    "ocr": "中文、英语、日语",
+    "ocr-ko": "韩语",
+    "ocr-latin": "法语、德语、西班牙语等拉丁字母语言",
+    "ocr-cyrillic": "俄语、乌克兰语等西里尔字母语言",
+    "ocr-devanagari": "印地语、马拉地语、尼泊尔语、梵语",
+    "ocr-th": "泰语",
+    "ocr-el": "希腊语",
+    "ocr-ta": "泰米尔语",
+    "ocr-te": "泰卢固语"
+  },
+  "groups": {
+    "tool": "工具",
+    "ocr-language": "文字语言",
+    "font": "其他文字的字体"
+  },
+  "groupHints": {
+    "tool": "适用于任何图片的 AI 功能。",
+    "ocr-language": "文字检测可识别中文、英语和日语。添加语言即可识别其他语言。",
+    "font": "用于替换这些文字中检测到的文本，并在导出的 PDF 中保留。"
   }
 }

@@ -77,5 +77,20 @@ export function packDescription(status: Pick<ModelStatus, 'id' | 'description'>)
   return i18n.exists(key) ? i18n.t(key as 'models.packs.ocr.description') : status.description
 }
 
+/** What a text recognizer reads, e.g. "Chinese, English, Japanese" (its pack name if untranslated). */
+export function languageName(status: Pick<ModelStatus, 'id' | 'name'>): string {
+  const key = `models.languages.${status.id}`
+  return i18n.exists(key) ? i18n.t(key as 'models.languages.ocr') : packName(status)
+}
+
+/** Packs grouped as the setup screen and Settings show them. */
+export function packGroups(
+  statuses: readonly ModelStatus[]
+): { kind: ModelStatus['kind']; packs: ModelStatus[] }[] {
+  return (['tool', 'ocr-language', 'font'] as const)
+    .map((kind) => ({ kind, packs: statuses.filter((s) => s.kind === kind) }))
+    .filter((g) => g.packs.length > 0)
+}
+
 export const isBusy = (s: ModelStatus) =>
   s.state === 'queued' || s.state === 'downloading' || s.state === 'verifying'

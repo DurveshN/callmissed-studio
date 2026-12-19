@@ -13,7 +13,9 @@
     "close": "關閉文字偵測",
     "liftTitle": "將簽名和手寫內容移到可移動、可調整大小的影像圖層（按一下某一處可改為文字）",
     "lift": "擷取手寫內容",
-    "convertAll": "全部轉換"
+    "convertAll": "全部轉換",
+    "language": "文字語言",
+    "languageOption": "{{name}}（需下載 {{size}}）"
   },
   "messages": {
     "allEdited": "此頁面上的所有文字都已編輯過。",

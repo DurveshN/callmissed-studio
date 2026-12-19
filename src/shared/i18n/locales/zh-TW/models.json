@@ -54,6 +54,79 @@
     "remove-bg": {
       "name": "背景移除",
       "description": "從相片中去背出主體（BiRefNet lite，ONNX 版本由 onnx-community 轉換）。"
+    },
+    "ocr-ko": {
+      "name": "韓語",
+      "description": "辨識韓語（及英語）文字（PaddleOCR PP-OCRv5 韓語辨識模型）。"
+    },
+    "ocr-latin": {
+      "name": "拉丁字母語言",
+      "description": "辨識法語、德語、西班牙語、義大利語、葡萄牙語、荷蘭語、波蘭語、土耳其語、越南語等拉丁字母語言（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-cyrillic": {
+      "name": "西里爾字母語言",
+      "description": "辨識俄語、烏克蘭語、白俄羅斯語、保加利亞語、塞爾維亞語、哈薩克語、蒙古語等西里爾字母語言（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-devanagari": {
+      "name": "天城文語言",
+      "description": "辨識印地語、馬拉地語、尼泊爾語、梵語等天城文語言（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-th": {
+      "name": "泰語",
+      "description": "辨識泰語（及英語）文字（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-el": {
+      "name": "希臘語",
+      "description": "辨識希臘語（及英語）文字（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-ta": {
+      "name": "坦米爾語",
+      "description": "辨識坦米爾語（及英語）文字（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-te": {
+      "name": "泰盧固語",
+      "description": "辨識泰盧固語（及英語）文字（PaddleOCR PP-OCRv5）。"
+    },
+    "font-sc": {
+      "name": "中文字型（簡體），無襯線",
+      "description": "用於簡體中文文字的 Noto Sans SC。"
+    },
+    "font-sc-serif": {
+      "name": "中文字型（簡體），襯線",
+      "description": "用於簡體中文文字的 Noto Serif SC。"
+    },
+    "font-tc": {
+      "name": "中文字型（繁體），無襯線",
+      "description": "用於繁體中文文字的 Noto Sans TC。"
+    },
+    "font-jp": {
+      "name": "日文字型，無襯線",
+      "description": "用於日文文字的 Noto Sans JP。"
+    },
+    "font-kr": {
+      "name": "韓文字型，無襯線",
+      "description": "用於韓文文字的 Noto Sans KR。"
     }
+  },
+  "languages": {
+    "ocr": "中文、英語、日語",
+    "ocr-ko": "韓語",
+    "ocr-latin": "法語、德語、西班牙語等拉丁字母語言",
+    "ocr-cyrillic": "俄語、烏克蘭語等西里爾字母語言",
+    "ocr-devanagari": "印地語、馬拉地語、尼泊爾語、梵語",
+    "ocr-th": "泰語",
+    "ocr-el": "希臘語",
+    "ocr-ta": "坦米爾語",
+    "ocr-te": "泰盧固語"
+  },
+  "groups": {
+    "tool": "工具",
+    "ocr-language": "文字語言",
+    "font": "其他文字的字型"
+  },
+  "groupHints": {
+    "tool": "適用於任何影像的 AI 功能。",
+    "ocr-language": "文字偵測可辨識中文、英語和日語。新增語言即可辨識其他語言。",
+    "font": "用於取代這些文字中偵測到的文字，並保留在匯出的 PDF 中。"
   }
 }

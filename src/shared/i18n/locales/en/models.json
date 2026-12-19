@@ -54,6 +54,79 @@
     "remove-bg": {
       "name": "Background removal",
       "description": "Cuts the main subject out of a photo (BiRefNet lite, ONNX conversion by onnx-community)."
+    },
+    "ocr-ko": {
+      "name": "Korean",
+      "description": "Reads Korean (and English) text (PaddleOCR PP-OCRv5 Korean recognizer)."
+    },
+    "ocr-latin": {
+      "name": "Latin-script languages",
+      "description": "Reads French, German, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Vietnamese and other Latin-script languages (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-cyrillic": {
+      "name": "Cyrillic-script languages",
+      "description": "Reads Russian, Ukrainian, Belarusian, Bulgarian, Serbian, Kazakh, Mongolian and other Cyrillic-script languages (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-devanagari": {
+      "name": "Devanagari-script languages",
+      "description": "Reads Hindi, Marathi, Nepali, Sanskrit and other Devanagari-script languages (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-th": {
+      "name": "Thai",
+      "description": "Reads Thai (and English) text (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-el": {
+      "name": "Greek",
+      "description": "Reads Greek (and English) text (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-ta": {
+      "name": "Tamil",
+      "description": "Reads Tamil (and English) text (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-te": {
+      "name": "Telugu",
+      "description": "Reads Telugu (and English) text (PaddleOCR PP-OCRv5)."
+    },
+    "font-sc": {
+      "name": "Chinese font (Simplified), sans-serif",
+      "description": "Noto Sans SC for Simplified Chinese text."
+    },
+    "font-sc-serif": {
+      "name": "Chinese font (Simplified), serif",
+      "description": "Noto Serif SC for Simplified Chinese text."
+    },
+    "font-tc": {
+      "name": "Chinese font (Traditional), sans-serif",
+      "description": "Noto Sans TC for Traditional Chinese text."
+    },
+    "font-jp": {
+      "name": "Japanese font, sans-serif",
+      "description": "Noto Sans JP for Japanese text."
+    },
+    "font-kr": {
+      "name": "Korean font, sans-serif",
+      "description": "Noto Sans KR for Korean text."
     }
+  },
+  "languages": {
+    "ocr": "Chinese, English, Japanese",
+    "ocr-ko": "Korean",
+    "ocr-latin": "French, German, Spanish and other Latin-script languages",
+    "ocr-cyrillic": "Russian, Ukrainian and other Cyrillic-script languages",
+    "ocr-devanagari": "Hindi, Marathi, Nepali, Sanskrit",
+    "ocr-th": "Thai",
+    "ocr-el": "Greek",
+    "ocr-ta": "Tamil",
+    "ocr-te": "Telugu"
+  },
+  "groups": {
+    "tool": "Tools",
+    "ocr-language": "Text languages",
+    "font": "Fonts for other scripts"
+  },
+  "groupHints": {
+    "tool": "AI features that work on any picture.",
+    "ocr-language": "Text detection reads Chinese, English and Japanese. Add a language to read others.",
+    "font": "Fonts that replace detected text in these scripts and keep it in exported PDFs."
   }
 }

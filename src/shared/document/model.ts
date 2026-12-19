@@ -142,6 +142,11 @@ export const StudioDocument = z.object({
   generations: z.array(Generation).optional(),
   /** Added fonts this project uses. Optional: projects without added fonts have none. */
   fonts: z.array(DocumentFace).max(500).optional(),
+  /** The text recognizer chosen for this document (`ocr` or a language pack id). */
+  ocrPack: z
+    .string()
+    .regex(/^[a-z0-9-]{1,32}$/)
+    .optional(),
   createdAt: z.iso.datetime()
 })
 

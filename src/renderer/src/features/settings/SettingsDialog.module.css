@@ -72,3 +72,10 @@
 .field > select {
   width: 200px;
 }
+
+.subheading {
+  margin: var(--space-2) 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}

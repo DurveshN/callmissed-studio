@@ -15,7 +15,9 @@
     "close": "Close text detection",
     "liftTitle": "Move signatures and handwriting to image layers you can move and resize (click one to make it text instead)",
     "lift": "Lift handwriting",
-    "convertAll": "Convert all"
+    "convertAll": "Convert all",
+    "language": "Text language",
+    "languageOption": "{{name}} (download {{size}})"
   },
   "messages": {
     "allEdited": "All text on this page has been edited already.",

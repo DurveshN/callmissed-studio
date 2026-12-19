@@ -22,6 +22,7 @@ import { liftedLayers } from './lift'
 import { overlapShare } from './pdf-runs'
 import { nativeLines, nativeTextLayer } from './pdf-text'
 import { getSnapshot, resetDetect, setSnapshot, useDetectStore, type DetectedLine } from './detect-store'
+import { ocrPackFor } from './ocr-language'
 
 let abort: AbortController | null = null
 
@@ -53,20 +54,30 @@ export async function detectText(): Promise<void> {
         message: native?.lines.length ? null : i18n.t('detect.messages.allEdited')
       })
     if (native && !native.hasImages) return showNative()
-    const ready = await ensureModel('ocr', i18n.t('detect.messages.purpose'), (progress) =>
+    // Detection always uses the default pack; recognition uses the document's language pack.
+    const pack = ocrPackFor(state.doc)
+    const onDownload = (progress: number) =>
       useDetectStore.setState({
         status: 'preparing',
         progress,
         message: i18n.t('detect.messages.downloading')
       })
-    )
+    const purpose = i18n.t('detect.messages.purpose')
+    const ready =
+      (await ensureModel('ocr', purpose, onDownload)) &&
+      (pack === 'ocr' || (await ensureModel(pack, purpose, onDownload)))
     if (!ready) return native ? showNative() : resetDetect()
     if (signal.aborted) return
     useDetectStore.setState({ status: 'detecting', progress: 0, message: null })
     const { image } = snap
     const result = await runJob(
       'ocr',
-      { width: image.width, height: image.height, pixels: new Uint8Array(image.data.buffer.slice(0)) },
+      {
+        width: image.width,
+        height: image.height,
+        pixels: new Uint8Array(image.data.buffer.slice(0)),
+        pack
+      },
       { signal, onProgress: (progress) => useDetectStore.setState({ progress }) }
     )
     const detected: DetectedLine[] = result.lines

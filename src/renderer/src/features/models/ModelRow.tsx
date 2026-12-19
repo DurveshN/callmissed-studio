@@ -82,10 +82,13 @@ export function ModelRow({ status, selectable }: Props) {
           )}
           {status.state === 'installed' && (
             <>
-              <button className={ui.button} disabled={testing} onClick={() => void test()}>
-                {testing ? <Loader2 size={14} className={styles.spin} /> : <FlaskConical size={14} />}{' '}
-                {t('models.row.test')}
-              </button>
+              {/* Fonts have no model to load. */}
+              {status.kind !== 'font' && (
+                <button className={ui.button} disabled={testing} onClick={() => void test()}>
+                  {testing ? <Loader2 size={14} className={styles.spin} /> : <FlaskConical size={14} />}{' '}
+                  {t('models.row.test')}
+                </button>
+              )}
               <button
                 className={ui.iconButton}
                 aria-label={t('models.row.removeNamed', { name })}

@@ -8,6 +8,7 @@ import { pdfPageInfo } from '../assets/pdf'
 import { textLayout } from '../canvas/text-metrics'
 import { MlError, runJob } from '../ml/ml-client'
 import { encodePng, snapshot } from '../raster/raster-target'
+import { installedOcrPackFor } from '../text-detect/ocr-language'
 
 export interface PlanOptions {
   /** Add invisible recognized text to pages that show no real text (scans, photos). */
@@ -91,7 +92,7 @@ async function recognize(doc: StudioDocument, page: Page, signal?: AbortSignal):
   const { width, height, data } = snap.image
   const result = await runJob(
     'ocr',
-    { width, height, pixels: new Uint8Array(data.buffer.slice(0)) },
+    { width, height, pixels: new Uint8Array(data.buffer.slice(0)), pack: installedOcrPackFor(doc) },
     signal ? { signal } : {}
   )
   return result.lines.map((line) => ({ text: line.text, ...line.rect }))
