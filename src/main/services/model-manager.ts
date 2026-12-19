@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { z } from 'zod'
 import {
   packBytes,
+  packKind,
   type ModelFile,
   type ModelId,
   type ModelManifest,
@@ -99,6 +100,9 @@ export class ModelManager {
         name: pack.name,
         description: pack.description,
         group: pack.group,
+        kind: packKind(pack),
+        languages: pack.languages ?? [],
+        scripts: pack.scripts ?? [],
         license: pack.license,
         totalBytes: packBytes(pack),
         ...rt
@@ -108,6 +112,8 @@ export class ModelManager {
 
   download(ids: ModelId[]): void {
     for (const id of ids) {
+      // Ids come from the renderer; only manifest packs can be downloaded.
+      if (!this.deps.manifest.packs.some((p) => p.id === id)) continue
       const state = this.runtime.get(id)?.state
       if (state === 'installed' || state === 'queued' || state === 'downloading' || state === 'verifying')
         continue

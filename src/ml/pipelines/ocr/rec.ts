@@ -1,3 +1,4 @@
+import { ModelLoadError } from '../../session-pool'
 import { rectCorners, type RotatedRect } from '../../image/geometry'
 import { resize, rotate90ccw, warpQuad, type Rgba } from '../../image/raster'
 
@@ -64,6 +65,12 @@ export interface Recognized {
  */
 export function ctcDecode(probs: Float32Array, dims: readonly number[], dict: string[]): Recognized[] {
   const [batch, steps, classes] = dims as [number, number, number]
+  // A recognizer paired with another model's dictionary would decode into wrong characters.
+  if (classes !== dict.length + 2) {
+    throw new ModelLoadError(
+      `The text recognizer has ${classes} classes but its dictionary ${dict.length} characters`
+    )
+  }
   const out: Recognized[] = []
   for (let n = 0; n < batch; n++) {
     const chars: { ch: string; step: number }[] = []
@@ -96,9 +103,71 @@ export function ctcDecode(probs: Float32Array, dims: readonly number[], dict: st
   return out
 }
 
-/** NFKC turns presentation forms (ligatures such as 'ﬂ', full-width letters) into plain text. */
+/** Chinese and Japanese characters: written without spaces between them. */
+const SPACELESS =
+  /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303F\uFF01-\uFF0F\uFF1A-\uFF20\uFF3B-\uFF40\uFF5B-\uFF65]/u
+const HAN_KANA = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u
+/** CJK punctuation and full-width punctuation, kept as written in Chinese and Japanese text. */
+const WIDE_PUNCTUATION = /[\u3000-\u303F\uFF01-\uFF0F\uFF1A-\uFF20\uFF3B-\uFF40\uFF5B-\uFF65]/u
+
+const WIDE: Record<string, string> = {
+  ',': '，',
+  ':': '：',
+  ';': '；',
+  '!': '！',
+  '?': '？',
+  '(': '（',
+  ')': '）'
+}
+
+/**
+ * Chinese and Japanese typesetting uses full-width punctuation next to Han and kana; the recognizer
+ * often reads it as ASCII. ASCII `,:;!?(` touching a Han/kana character (spaces aside) becomes
+ * full-width, and a widened `(` takes its closing `)` with it. A heuristic: ASCII punctuation between
+ * Latin words is left alone.
+ */
+function widenPunctuation(text: string): string {
+  const chars = [...text]
+  const touchesHan = (i: number, dir: -1 | 1) => {
+    let j = i + dir
+    while (chars[j] === ' ') j += dir
+    return HAN_KANA.test(chars[j] ?? '')
+  }
+  let open = 0
+  return chars
+    .map((ch, i) => {
+      if (ch === ')' && open > 0) {
+        open--
+        return WIDE[ch] as string
+      }
+      if (!(ch in WIDE) || ch === ')') return ch
+      if (ch === '(' ? !touchesHan(i, -1) && !touchesHan(i, 1) : !touchesHan(i, -1)) return ch
+      if (ch === '(') open++
+      return WIDE[ch] as string
+    })
+    .join('')
+}
+
+/** Whether no space belongs between `a` and `b` (both Chinese/Japanese characters or punctuation). */
+export const joinsWithoutSpace = (a: string, b: string): boolean => SPACELESS.test(a) && SPACELESS.test(b)
+
+/**
+ * NFKC turns presentation forms (ligatures such as 'ﬂ', full-width letters) into plain text. In
+ * Chinese and Japanese lines, full-width punctuation (，。！？：（）) is kept and spaces between their
+ * characters are dropped; Korean uses ASCII punctuation and spaces, so it normalizes as before.
+ */
 export function normalizeText(text: string): string {
-  return text.normalize('NFKC').replace(/ {2,}/g, ' ').trim()
+  const cjk = HAN_KANA.test(text)
+  const normalized = cjk
+    ? widenPunctuation(
+        [...text].map((ch) => (WIDE_PUNCTUATION.test(ch) ? ch : ch.normalize('NFKC'))).join('')
+      )
+    : text.normalize('NFKC')
+  const chars = [...normalized.replace(/ {2,}/g, ' ')]
+  const kept = cjk
+    ? chars.filter((ch, i) => ch !== ' ' || !joinsWithoutSpace(chars[i - 1] ?? '', chars[i + 1] ?? ''))
+    : chars
+  return kept.join('').trim()
 }
 
 /** A space needs an empty gap in the ink at least this wide (fraction of the ink height). */
@@ -123,17 +192,54 @@ export function dropFalseSpaces(
   const inked = [...inkPerColumn].filter((v) => v >= 0.5).sort((x, y) => x - y)
   const typical = inked[Math.floor(inked.length / 2)] ?? 0
   const empty = Math.max(0.5, typical * EMPTY_COLUMN)
+  const longestGap = (from: number, to: number) => {
+    let run = 0
+    let best = 0
+    for (let c = Math.max(0, Math.floor(from)); c <= Math.min(inkPerColumn.length - 1, Math.ceil(to)); c++) {
+      run = (inkPerColumn[c] as number) < empty ? run + 1 : 0
+      best = Math.max(best, run)
+    }
+    return best
+  }
   const kept = read.chars.filter(({ ch, step }) => {
     if (ch !== ' ') return true
     const x = toCrop(step)
-    const from = Math.max(0, Math.floor(x - layout.inkHeight * 0.6))
-    const to = Math.min(inkPerColumn.length - 1, Math.ceil(x + layout.inkHeight * 0.6))
-    let run = 0
-    for (let c = from; c <= to; c++) {
-      run = (inkPerColumn[c] as number) < empty ? run + 1 : 0
-      if (run >= need) return true
-    }
-    return false
+    return longestGap(x - layout.inkHeight * 0.6, x + layout.inkHeight * 0.6) >= need
   })
-  return normalizeText(kept.map((c) => c.ch).join(''))
+
+  // The CJK and Korean recognizers leave out spaces where the script changes ("支持 PDF", "PDF 편집기
+  // 2026") and after ASCII punctuation ("세요, 세계"). Put one back where the ink shows a word gap.
+  const out: { ch: string; step: number }[] = []
+  const insert = SPACED_SCRIPT.test(read.text)
+  kept.forEach((c, i) => {
+    const previous = kept[i - 1]
+    if (insert && previous && c.ch !== ' ' && previous.ch !== ' ' && wordBoundary(previous.ch, c.ch)) {
+      if (longestGap(toCrop(previous.step), toCrop(c.step)) >= layout.inkHeight * MIN_INSERTED_GAP)
+        out.push({ ch: ' ', step: c.step })
+    }
+    out.push(c)
+  })
+  return normalizeText(out.map((c) => c.ch).join(''))
+}
+
+/** Lines in these scripts get missing spaces restored; Latin-only lines are left as recognized. */
+const SPACED_SCRIPT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u
+/** An inserted space needs a wider gap than a kept one: a quarter of the ink height (about a space). */
+const MIN_INSERTED_GAP = 0.25
+
+/** Letter classes whose meeting may hide a space: Latin/digits, Hangul, Han/kana. */
+function letterClass(ch: string): 'latin' | 'hangul' | 'han' | null {
+  if (/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(ch)) return 'han'
+  if (/\p{Script=Hangul}/u.test(ch)) return 'hangul'
+  if (/[\p{L}\p{N}]/u.test(ch)) return 'latin'
+  return null
+}
+
+/** Where a space may be missing: a change of letter class (not Han to Han), or after , . ! ? ; : %. */
+function wordBoundary(a: string, b: string): boolean {
+  const to = letterClass(b)
+  if (!to) return false
+  if (/[,.!?;:%]/.test(a)) return true
+  const from = letterClass(a)
+  return from !== null && from !== to
 }

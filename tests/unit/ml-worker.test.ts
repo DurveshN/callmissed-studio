@@ -116,12 +116,32 @@ describe('models.manifest.json', () => {
 
   it('pins every download to an immutable commit', () => {
     for (const file of manifest.packs.flatMap((p) => p.files)) {
-      for (const url of file.urls) expect(url).toMatch(/\/resolve\/[0-9a-f]{40}\//)
+      for (const url of file.urls)
+        expect(url).toMatch(
+          /\/resolve\/[0-9a-f]{40}\/|^https:\/\/raw\.githubusercontent\.com\/google\/fonts\/[0-9a-f]{40}\//
+        )
     }
   })
 
-  it('only lists permissively licensed models', () => {
-    for (const pack of manifest.packs) expect(['Apache-2.0', 'MIT', 'BSD-3-Clause']).toContain(pack.license)
+  it('only lists permissively licensed models and fonts', () => {
+    for (const pack of manifest.packs) {
+      const allowed = pack.kind === 'font' ? ['OFL-1.1'] : ['Apache-2.0', 'MIT', 'BSD-3-Clause']
+      expect(allowed).toContain(pack.license)
+    }
+  })
+
+  it('describes language and font packs completely', () => {
+    for (const pack of manifest.packs) {
+      if (pack.kind === 'ocr-language' || pack.id === 'ocr') expect(pack.languages?.length).toBeGreaterThan(0)
+      if (pack.kind === 'ocr-language')
+        expect(pack.files.map((f) => f.name).sort()).toEqual(['rec.onnx', 'rec.yml'])
+      if (pack.kind === 'font') {
+        expect(pack.scripts?.length).toBeGreaterThan(0)
+        const files = pack.files.map((f) => f.name)
+        for (const font of pack.fonts ?? []) expect(files).toContain(font.file)
+        expect(pack.fonts?.length).toBeGreaterThan(0)
+      }
+    }
   })
 
   it('keeps ONNX external-data files next to their graph', () => {

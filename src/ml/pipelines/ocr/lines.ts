@@ -1,4 +1,5 @@
 import { rectAtAngle, rectCorners, type RotatedRect } from '../../image/geometry'
+import { joinsWithoutSpace, normalizeText } from './rec'
 
 export interface Word {
   text: string
@@ -37,7 +38,7 @@ function joinable(a: RotatedRect, b: RotatedRect): boolean {
 
 /**
  * Groups detected word boxes into text lines (single-linkage on `joinable`), orders words along
- * the reading direction and joins their text with spaces.
+ * the reading direction and joins their text with spaces (none between Chinese/Japanese characters).
  */
 export function groupLines(
   words: Word[],
@@ -73,7 +74,15 @@ export function groupLines(
     )
     const chars = ordered.reduce((sum, w) => sum + w.text.length, 0)
     lines.push({
-      text: ordered.map((w) => w.text).join(' '),
+      text: normalizeText(
+        ordered.reduce(
+          (text, w) =>
+            text && !joinsWithoutSpace(text.at(-1) ?? '', w.text[0] ?? '')
+              ? `${text} ${w.text}`
+              : text + w.text,
+          ''
+        )
+      ),
       words: ordered.length,
       confidence: ordered.reduce((s, w) => s + w.confidence * w.text.length, 0) / Math.max(1, chars),
       rect: merged

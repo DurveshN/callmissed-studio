@@ -10,7 +10,7 @@ import { dilate, otsu } from '../../src/ml/image/morphology'
 import { createRgba, resize, warpQuad } from '../../src/ml/image/raster'
 import { parseCharacterDict } from '../../src/ml/pipelines/ocr/dict'
 import { groupLines } from '../../src/ml/pipelines/ocr/lines'
-import { ctcDecode } from '../../src/ml/pipelines/ocr/rec'
+import { ctcDecode, joinsWithoutSpace, normalizeText } from '../../src/ml/pipelines/ocr/rec'
 import { inpaintTelea } from '../../src/ml/pipelines/inpaint/telea'
 
 describe('geometry', () => {
@@ -119,6 +119,46 @@ describe('line grouping', () => {
   it('does not join words separated by a wide gap or of very different size', () => {
     expect(groupLines([word('Left', 50, 50, 60), word('Right', 400, 50, 60)])).toHaveLength(2)
     expect(groupLines([word('Big', 50, 50, 60, 60), word('small', 120, 50, 40, 15)])).toHaveLength(2)
+  })
+})
+
+describe('Chinese, Japanese and Korean text', () => {
+  const word = (text: string, cx: number) => ({
+    text,
+    confidence: 0.9,
+    rect: { cx, cy: 50, width: 60, height: 20, angle: 0 }
+  })
+
+  it('keeps full-width punctuation in Chinese and Japanese lines', () => {
+    expect(normalizeText('你好，世界！（测试）：完成。')).toBe('你好，世界！（测试）：完成。')
+    expect(normalizeText('こんにちは、世界。')).toBe('こんにちは、世界。')
+    // Full-width letters and digits still become plain ones.
+    expect(normalizeText('第１２３页 ＰＤＦ')).toBe('第123页 PDF')
+  })
+
+  it('widens ASCII punctuation that touches Chinese text', () => {
+    expect(normalizeText('支持 PDF 和图片(PNG、JPEG)')).toBe('支持 PDF 和图片（PNG、JPEG）')
+    expect(normalizeText('你好,世界!')).toBe('你好，世界！')
+    // Between Latin words inside a Chinese line, ASCII stays.
+    expect(normalizeText('版本 v1.2, build 3')).toBe('版本 v1.2, build 3')
+  })
+
+  it('drops spaces between Chinese characters but keeps them around Latin words', () => {
+    expect(normalizeText('你 好 ， 世界')).toBe('你好，世界')
+    expect(normalizeText('使用 PDF 文件')).toBe('使用 PDF 文件')
+  })
+
+  it('normalizes Korean and Latin text as before', () => {
+    expect(normalizeText('안녕하세요, 세계!')).toBe('안녕하세요, 세계!')
+    expect(normalizeText('Ｆｕｌｌ，width')).toBe('Full,width')
+    expect(normalizeText('ﬂags  here ')).toBe('flags here')
+  })
+
+  it('joins Chinese words without spaces', () => {
+    expect(groupLines([word('世界', 130), word('你好', 60)]).map((l) => l.text)).toEqual(['你好世界'])
+    expect(groupLines([word('PDF', 130), word('使用', 60)]).map((l) => l.text)).toEqual(['使用 PDF'])
+    expect(joinsWithoutSpace('好', '，')).toBe(true)
+    expect(joinsWithoutSpace('好', 'P')).toBe(false)
   })
 })
 

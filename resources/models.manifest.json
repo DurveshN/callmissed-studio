@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "packs": [
     {
       "id": "ocr",
@@ -34,7 +34,8 @@
           "sha256": "5dfeb2777f6d0db8177d8128a8acfcf6e6276dc4ac73ea3bf0dc06d6a5e85d8e",
           "bytes": 148345
         }
-      ]
+      ],
+      "languages": ["zh-Hans", "zh-Hant", "en", "ja"]
     },
     {
       "id": "segment",
@@ -115,6 +116,397 @@
           ],
           "sha256": "5600024376f572a557870a5eb0afb1e5961636bef4e1e22132025467d0f03333",
           "bytes": 224005088
+        }
+      ]
+    },
+    {
+      "id": "ocr-ko",
+      "kind": "ocr-language",
+      "name": "Korean",
+      "description": "Reads Korean (and English) text (PaddleOCR PP-OCRv5 Korean recognizer).",
+      "group": "optional",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx",
+      "version": "pp-ocrv5-mobile-korean-1",
+      "languages": ["ko", "en"],
+      "files": [
+        {
+          "name": "rec.onnx",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx/resolve/5c6f574b8e2230adf4287b33e736d71b9fabd28e/inference.onnx"
+          ],
+          "sha256": "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08",
+          "bytes": 13418787
+        },
+        {
+          "name": "rec.yml",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx/resolve/5c6f574b8e2230adf4287b33e736d71b9fabd28e/inference.yml"
+          ],
+          "sha256": "f757fa1c40e99edcf27e9cce879b93eb2a51fa46f5ef39095689b8c37dd75998",
+          "bytes": 96039
+        }
+      ]
+    },
+    {
+      "id": "ocr-latin",
+      "kind": "ocr-language",
+      "name": "Latin-script languages",
+      "description": "Reads French, German, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Vietnamese and other Latin-script languages (PaddleOCR PP-OCRv5).",
+      "group": "optional",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec_onnx",
+      "version": "pp-ocrv5-mobile-latin-1",
+      "languages": [
+        "fr",
+        "de",
+        "es",
+        "it",
+        "pt",
+        "nl",
+        "pl",
+        "tr",
+        "vi",
+        "cs",
+        "sv",
+        "da",
+        "no",
+        "fi",
+        "ro",
+        "hu",
+        "id",
+        "ms"
+      ],
+      "files": [
+        {
+          "name": "rec.onnx",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec_onnx/resolve/89d3a50e2c27e2e7cceeab0e944c25c807d5db4f/inference.onnx"
+          ],
+          "sha256": "7888113072263cb471b93f66dd5e2ad70548dc526fa1ace760d0d973dd121498",
+          "bytes": 8042023
+        },
+        {
+          "name": "rec.yml",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec_onnx/resolve/89d3a50e2c27e2e7cceeab0e944c25c807d5db4f/inference.yml"
+          ],
+          "sha256": "0bbe984570f597af3638e50bdf2e8276f3ab26a61966096538b3b0d1849f5c84",
+          "bytes": 6817
+        }
+      ]
+    },
+    {
+      "id": "ocr-cyrillic",
+      "kind": "ocr-language",
+      "name": "Cyrillic-script languages",
+      "description": "Reads Russian, Ukrainian, Belarusian, Bulgarian, Serbian, Kazakh, Mongolian and other Cyrillic-script languages (PaddleOCR PP-OCRv5).",
+      "group": "optional",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/PaddlePaddle/cyrillic_PP-OCRv5_mobile_rec_onnx",
+      "version": "pp-ocrv5-mobile-cyrillic-1",
+      "languages": ["ru", "uk", "be", "bg", "sr", "kk", "mn", "mk", "ky", "tg"],
+      "files": [
+        {
+          "name": "rec.onnx",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/cyrillic_PP-OCRv5_mobile_rec_onnx/resolve/2cef88145434beb8afa9dd82d77d799eb1ad7b29/inference.onnx"
+          ],
+          "sha256": "5371ee1ddaa7983cc62d0818d99e982b6804638c85e4f960d59a574094e172e5",
+          "bytes": 8048799
+        },
+        {
+          "name": "rec.yml",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/cyrillic_PP-OCRv5_mobile_rec_onnx/resolve/2cef88145434beb8afa9dd82d77d799eb1ad7b29/inference.yml"
+          ],
+          "sha256": "5c76cc91fa98410178a09f498db10050d0ec1634a660053d3005ab7be581f501",
+          "bytes": 6991
+        }
+      ]
+    },
+    {
+      "id": "ocr-devanagari",
+      "kind": "ocr-language",
+      "name": "Devanagari-script languages",
+      "description": "Reads Hindi, Marathi, Nepali, Sanskrit and other Devanagari-script languages (PaddleOCR PP-OCRv5).",
+      "group": "optional",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/PaddlePaddle/devanagari_PP-OCRv5_mobile_rec_onnx",
+      "version": "pp-ocrv5-mobile-devanagari-1",
+      "languages": ["hi", "mr", "ne", "sa"],
+      "files": [
+        {
+          "name": "rec.onnx",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/devanagari_PP-OCRv5_mobile_rec_onnx/resolve/251aec19e36739540d35e2cc943f6aa7503b98e5/inference.onnx"
+          ],
+          "sha256": "cb789212ce96c69d3e74728ae4309d179281d68cb3945d0616b67cafab41c986",
+          "bytes": 7912311
+        },
+        {
+          "name": "rec.yml",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/devanagari_PP-OCRv5_mobile_rec_onnx/resolve/251aec19e36739540d35e2cc943f6aa7503b98e5/inference.yml"
+          ],
+          "sha256": "9bd172dd26440c8ce94d1cde5d5baea6aefdc7cf3c5c8492e0beedef656d4e54",
+          "bytes": 5027
+        }
+      ]
+    },
+    {
+      "id": "ocr-th",
+      "kind": "ocr-language",
+      "name": "Thai",
+      "description": "Reads Thai (and English) text (PaddleOCR PP-OCRv5).",
+      "group": "optional",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/PaddlePaddle/th_PP-OCRv5_mobile_rec_onnx",
+      "version": "pp-ocrv5-mobile-th-1",
+      "languages": ["th", "en"],
+      "files": [
+        {
+          "name": "rec.onnx",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/th_PP-OCRv5_mobile_rec_onnx/resolve/1d4adbbafb1034a2fd6618498575b81ea7b69f69/inference.onnx"
+          ],
+          "sha256": "27618be66018f8598ac0a526a593f9f1cebf794e7eded93428e8fb016e537f5f",
+          "bytes": 7891015
+        },
+        {
+          "name": "rec.yml",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/th_PP-OCRv5_mobile_rec_onnx/resolve/1d4adbbafb1034a2fd6618498575b81ea7b69f69/inference.yml"
+          ],
+          "sha256": "f6ba7fefc38ca1ff398ddafa75d67d16e0b3757c4e6c833adffee98a981766c9",
+          "bytes": 4667
+        }
+      ]
+    },
+    {
+      "id": "ocr-el",
+      "kind": "ocr-language",
+      "name": "Greek",
+      "description": "Reads Greek (and English) text (PaddleOCR PP-OCRv5).",
+      "group": "optional",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/PaddlePaddle/el_PP-OCRv5_mobile_rec_onnx",
+      "version": "pp-ocrv5-mobile-el-1",
+      "languages": ["el", "en"],
+      "files": [
+        {
+          "name": "rec.onnx",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/el_PP-OCRv5_mobile_rec_onnx/resolve/8152b89d2ee0e1d4c92decab75fe75e5e3d836b6/inference.onnx"
+          ],
+          "sha256": "2acf17fcaea2bc81b878e311e6263b8885f48bb03796f75f9f30ed3242bbaa6d",
+          "bytes": 7808735
+        },
+        {
+          "name": "rec.yml",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/el_PP-OCRv5_mobile_rec_onnx/resolve/8152b89d2ee0e1d4c92decab75fe75e5e3d836b6/inference.yml"
+          ],
+          "sha256": "17d85b2fe2d2f24cd4ab07bcbc33e0c126859b956ced36e281dc65e2d0c1f0bf",
+          "bytes": 3317
+        }
+      ]
+    },
+    {
+      "id": "ocr-ta",
+      "kind": "ocr-language",
+      "name": "Tamil",
+      "description": "Reads Tamil (and English) text (PaddleOCR PP-OCRv5).",
+      "group": "optional",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/PaddlePaddle/ta_PP-OCRv5_mobile_rec_onnx",
+      "version": "pp-ocrv5-mobile-ta-1",
+      "languages": ["ta", "en"],
+      "files": [
+        {
+          "name": "rec.onnx",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/ta_PP-OCRv5_mobile_rec_onnx/resolve/0db89798af0d5218fad9ea7ace0557526e9077f1/inference.onnx"
+          ],
+          "sha256": "c6d2b682d2a0ea4cb1fccdba295976f93fd439964d16cdc666cadef531accbee",
+          "bytes": 7885691
+        },
+        {
+          "name": "rec.yml",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/ta_PP-OCRv5_mobile_rec_onnx/resolve/0db89798af0d5218fad9ea7ace0557526e9077f1/inference.yml"
+          ],
+          "sha256": "88a28f5a1bb30cabe38a0985cb5e6619fa4f0c7c78e57a08274674228c5219a6",
+          "bytes": 4579
+        }
+      ]
+    },
+    {
+      "id": "ocr-te",
+      "kind": "ocr-language",
+      "name": "Telugu",
+      "description": "Reads Telugu (and English) text (PaddleOCR PP-OCRv5).",
+      "group": "optional",
+      "license": "Apache-2.0",
+      "source": "https://huggingface.co/PaddlePaddle/te_PP-OCRv5_mobile_rec_onnx",
+      "version": "pp-ocrv5-mobile-te-1",
+      "languages": ["te", "en"],
+      "files": [
+        {
+          "name": "rec.onnx",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/te_PP-OCRv5_mobile_rec_onnx/resolve/f1197c83430241c58c64b0952b3a80366d04eeba/inference.onnx"
+          ],
+          "sha256": "8238bfc46d4cffe720ed6706e3842802467343497428693ff2bfb4e6b3caa36b",
+          "bytes": 7898759
+        },
+        {
+          "name": "rec.yml",
+          "urls": [
+            "https://huggingface.co/PaddlePaddle/te_PP-OCRv5_mobile_rec_onnx/resolve/f1197c83430241c58c64b0952b3a80366d04eeba/inference.yml"
+          ],
+          "sha256": "acebbe53f1831bf28ddfed75aedf58225d7aa5d09100c1d5a9140a2a53b137ce",
+          "bytes": 4795
+        }
+      ]
+    },
+    {
+      "id": "font-sc",
+      "kind": "font",
+      "name": "Chinese font (Simplified), sans-serif",
+      "description": "Noto Sans SC for Simplified Chinese text.",
+      "group": "optional",
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts",
+      "version": "google-fonts-ba5b6e57-1",
+      "scripts": ["Hans"],
+      "fonts": [
+        {
+          "file": "NotoSansSC[wght].ttf",
+          "family": "Noto Sans SC",
+          "weight": [100, 900]
+        }
+      ],
+      "files": [
+        {
+          "name": "NotoSansSC[wght].ttf",
+          "urls": [
+            "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf"
+          ],
+          "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da",
+          "bytes": 17772300
+        }
+      ]
+    },
+    {
+      "id": "font-sc-serif",
+      "kind": "font",
+      "name": "Chinese font (Simplified), serif",
+      "description": "Noto Serif SC for Simplified Chinese text.",
+      "group": "optional",
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts",
+      "version": "google-fonts-ba5b6e57-1",
+      "scripts": ["Hans"],
+      "fonts": [
+        {
+          "file": "NotoSerifSC[wght].ttf",
+          "family": "Noto Serif SC",
+          "weight": [200, 900]
+        }
+      ],
+      "files": [
+        {
+          "name": "NotoSerifSC[wght].ttf",
+          "urls": [
+            "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf"
+          ],
+          "sha256": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9",
+          "bytes": 25125512
+        }
+      ]
+    },
+    {
+      "id": "font-tc",
+      "kind": "font",
+      "name": "Chinese font (Traditional), sans-serif",
+      "description": "Noto Sans TC for Traditional Chinese text.",
+      "group": "optional",
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts",
+      "version": "google-fonts-ba5b6e57-1",
+      "scripts": ["Hant"],
+      "fonts": [
+        {
+          "file": "NotoSansTC[wght].ttf",
+          "family": "Noto Sans TC",
+          "weight": [100, 900]
+        }
+      ],
+      "files": [
+        {
+          "name": "NotoSansTC[wght].ttf",
+          "urls": [
+            "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf"
+          ],
+          "sha256": "864727d210d54f2537bbe23b3a839436c3992af72de9322af5270897246bd44f",
+          "bytes": 11941968
+        }
+      ]
+    },
+    {
+      "id": "font-jp",
+      "kind": "font",
+      "name": "Japanese font, sans-serif",
+      "description": "Noto Sans JP for Japanese text.",
+      "group": "optional",
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts",
+      "version": "google-fonts-ba5b6e57-1",
+      "scripts": ["Jpan"],
+      "fonts": [
+        {
+          "file": "NotoSansJP[wght].ttf",
+          "family": "Noto Sans JP",
+          "weight": [100, 900]
+        }
+      ],
+      "files": [
+        {
+          "name": "NotoSansJP[wght].ttf",
+          "urls": [
+            "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf"
+          ],
+          "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f",
+          "bytes": 9589900
+        }
+      ]
+    },
+    {
+      "id": "font-kr",
+      "kind": "font",
+      "name": "Korean font, sans-serif",
+      "description": "Noto Sans KR for Korean text.",
+      "group": "optional",
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts",
+      "version": "google-fonts-ba5b6e57-1",
+      "scripts": ["Kore"],
+      "fonts": [
+        {
+          "file": "NotoSansKR[wght].ttf",
+          "family": "Noto Sans KR",
+          "weight": [100, 900]
+        }
+      ],
+      "files": [
+        {
+          "name": "NotoSansKR[wght].ttf",
+          "urls": [
+            "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf"
+          ],
+          "sha256": "194018e6b2b293a7964f037b25c0249ce1418bc9ab3c971060a03aa57861e252",
+          "bytes": 10414588
         }
       ]
     }

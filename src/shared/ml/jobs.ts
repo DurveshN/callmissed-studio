@@ -78,7 +78,13 @@ export const jobs = {
     })
   },
   ocr: {
-    input: Image,
+    input: z
+      .object({
+        ...ImageFields,
+        /** The text recognizer: `ocr` (default) or a language pack. Detection always uses `ocr`. */
+        pack: ModelId.optional()
+      })
+      .refine(pixelsMatch, { message: 'pixels must be width × height × 4 bytes' }),
     result: z.object({ lines: z.array(OcrLine), provider: Provider })
   },
   inpaint: {

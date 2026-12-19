@@ -4,6 +4,7 @@ import { throwIfCancelled } from '../job-queue'
 import { parseCharacterDict } from '../pipelines/ocr/dict'
 import { runOcr, sessionInfer, type Infer } from '../pipelines/ocr/ocr'
 import type { HandlerContext } from './context'
+import { ModelMissingError } from '../session-pool'
 
 let dictionary: { path: string; dict: string[] } | null = null
 
@@ -13,13 +14,18 @@ async function loadDict(path: string): Promise<string[]> {
 }
 
 export async function ocr(input: JobInput<'ocr'>, ctx: HandlerContext): Promise<JobResult<'ocr'>> {
-  const dict = await loadDict(ctx.pool.filePath('ocr', 'rec.yml'))
+  // Detection is shared by every language; recognition comes from the chosen pack.
+  const recognizer = input.pack ?? 'ocr'
+  const dict = await loadDict(ctx.pool.filePath(recognizer, 'rec.yml')).catch(() => {
+    throw new ModelMissingError(`${recognizer}/rec.yml`)
+  })
   let provider: 'dml' | 'cpu' = 'cpu'
   // Each model call goes through the pool so a DirectML failure falls back to CPU and retries.
   const infer =
     (file: string): Infer =>
     async (data, dims) => {
-      const { result, provider: used } = await ctx.pool.run('ocr', file, (s) => sessionInfer(s)(data, dims))
+      const pack = file === 'det.onnx' ? 'ocr' : recognizer
+      const { result, provider: used } = await ctx.pool.run(pack, file, (s) => sessionInfer(s)(data, dims))
       if (file === 'det.onnx') provider = used
       return result
     }
