@@ -1,4 +1,6 @@
 import { Plus, Trash2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { i18n } from '../../i18n'
 import type { LibraryFace } from '@shared/fonts/added'
 import { addFontFile, removeLibraryFace, useAddedFonts } from '../fonts/added-fonts'
 import { formatBytes } from '../models/models-store'
@@ -7,31 +9,28 @@ import ui from '../../ui/ui.module.css'
 import rows from '../models/Models.module.css'
 import styles from './SettingsDialog.module.css'
 
+/** "400", "100–900", "700 italic" (the weight numbers are the same in every language). */
 const style = (face: LibraryFace) => {
   const weight = Array.isArray(face.weight) ? `${face.weight[0]}–${face.weight[1]}` : String(face.weight)
-  return `${weight}${face.italic ? ' italic' : ''}`
+  return face.italic ? i18n.t('fonts.settings.italicStyle', { weight }) : weight
 }
 
 /** Settings → Fonts: the font library (projects keep their own copies of the fonts they use). */
 export function FontsSection() {
+  const { t } = useTranslation()
   const library = useAddedFonts((s) => s.library)
 
   const add = () =>
     void addFontFile()
-      .then((family) => family && notify.info(`Added “${family}”.`))
-      .catch((error: unknown) => notify.error(error, 'Could not add the font'))
+      .then((family) => family && notify.info(t('fonts.settings.added', { family })))
+      .catch((error: unknown) => notify.error(error, t('fonts.errors.add')))
   const remove = (face: LibraryFace) =>
-    void removeLibraryFace(face.id).catch((error: unknown) =>
-      notify.error(error, 'Could not remove the font')
-    )
+    void removeLibraryFace(face.id).catch((error: unknown) => notify.error(error, t('fonts.errors.remove')))
 
   return (
     <section className={styles.section} data-testid="fonts-section">
-      <h3 className={styles.heading}>Fonts</h3>
-      <p className={styles.hint}>
-        Fonts you add are available in every project. A project keeps its own copy of the fonts it uses, so it
-        looks the same on another computer. Only add fonts you are allowed to use and embed.
-      </p>
+      <h3 className={styles.heading}>{t('fonts.settings.heading')}</h3>
+      <p className={styles.hint}>{t('fonts.settings.hint')}</p>
       {library.length > 0 && (
         <ul className={styles.list}>
           {library.map((face) => (
@@ -40,14 +39,14 @@ export function FontsSection() {
                 <strong style={{ fontFamily: `"${face.family}"` }}>{face.family}</strong>
                 <p className={rows.meta}>
                   {style(face)} · {formatBytes(face.bytes)}
-                  {!face.embeddable && ' · Cannot be embedded in PDFs'}
+                  {!face.embeddable && ` · ${t('fonts.settings.notEmbeddable')}`}
                 </p>
               </div>
               <div className={rows.actions}>
                 <button
                   className={ui.iconButton}
-                  aria-label={`Remove ${face.family} ${style(face)}`}
-                  title="Remove"
+                  aria-label={t('fonts.settings.removeNamed', { family: face.family, style: style(face) })}
+                  title={t('common.remove')}
                   onClick={() => remove(face)}
                 >
                   <Trash2 size={16} />
@@ -59,7 +58,7 @@ export function FontsSection() {
       )}
       <div>
         <button className={ui.button} onClick={add}>
-          <Plus size={14} /> Add font file…
+          <Plus size={14} /> {t('fonts.addFile')}
         </button>
       </div>
     </section>

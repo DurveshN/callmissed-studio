@@ -1,1 +1,19 @@
-{}
+{
+  "menu": {
+    "setAsBackground": "设为背景",
+    "lock": "锁定",
+    "unlock": "解锁",
+    "show": "显示",
+    "hide": "隐藏"
+  },
+  "undo": {
+    "rename": "重命名图层",
+    "lock": "锁定图层",
+    "unlock": "解锁图层",
+    "hide": "隐藏图层",
+    "show": "显示图层"
+  },
+  "deleteLayer": "删除图层",
+  "empty": "还没有图层。可从工具栏添加文字、形状或图片。",
+  "background": "背景"
+}

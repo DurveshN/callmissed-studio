@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { InspectorPanel } from '../inspector/InspectorPanel'
 import { LayersPanel } from '../layers/LayersPanel'
 import { PagesPanel } from '../pages/PagesPanel'
@@ -10,6 +11,7 @@ import styles from './Editor.module.css'
 type Tab = 'pages' | 'layers' | 'inspector' | 'ai'
 
 export function RightPanel() {
+  const { t } = useTranslation()
   const pageCount = useDocumentStore((s) => s.doc?.pages.length ?? 0)
   const docId = useDocumentStore((s) => s.docId)
   const generationCount = useDocumentStore((s) => s.doc?.generations?.length ?? 0)
@@ -28,26 +30,32 @@ export function RightPanel() {
     if (latest) setTab('ai')
   }
   const tabs: { id: Tab; label: string }[] = [
-    { id: 'inspector', label: 'Inspector' },
-    { id: 'layers', label: 'Layers' },
+    { id: 'inspector', label: t('editor.tabs.inspector') },
+    { id: 'layers', label: t('editor.tabs.layers') },
     // Always there: pages can be added, inserted from other files and reordered.
-    { id: 'pages', label: pageCount > 1 ? `Pages (${pageCount})` : 'Pages' },
-    { id: 'ai', label: generationCount ? `AI (${generationCount})` : 'AI' }
+    {
+      id: 'pages',
+      label: pageCount > 1 ? t('editor.tabs.pagesCount', { n: pageCount }) : t('editor.tabs.pages')
+    },
+    {
+      id: 'ai',
+      label: generationCount ? t('editor.tabs.aiCount', { n: generationCount }) : t('editor.tabs.ai')
+    }
   ]
-  const active = tabs.some((t) => t.id === tab) ? tab : 'inspector'
+  const active = tabs.some((x) => x.id === tab) ? tab : 'inspector'
 
   return (
     <aside className={styles.rightPanel}>
       <div className={styles.tabs} role="tablist">
-        {tabs.map((t) => (
+        {tabs.map((x) => (
           <button
-            key={t.id}
+            key={x.id}
             role="tab"
-            aria-selected={active === t.id}
+            aria-selected={active === x.id}
             className={styles.tab}
-            onClick={() => setTab(t.id)}
+            onClick={() => setTab(x.id)}
           >
-            {t.label}
+            {x.label}
           </button>
         ))}
       </div>

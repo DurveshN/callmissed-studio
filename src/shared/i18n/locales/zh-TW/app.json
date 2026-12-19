@@ -1,1 +1,18 @@
-{}
+{
+  "crash": {
+    "text": "你的工作已自動儲存。重新載入即可繼續——未儲存的變更會提供復原。",
+    "reload": "重新載入"
+  },
+  "dropToOpen": "放開以開啟",
+  "untitled": "未命名",
+  "errorWithReason": "{{message}}：{{reason}}",
+  "task": {
+    "busy": "請等待目前的工作完成。"
+  },
+  "color": {
+    "hue": "色相",
+    "hex": "十六進位色碼",
+    "eyedropper": "從螢幕上取色",
+    "inDocument": "本文件中的顏色"
+  }
+}

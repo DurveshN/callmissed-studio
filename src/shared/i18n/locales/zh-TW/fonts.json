@@ -1,1 +1,21 @@
-{}
+{
+  "addFile": "新增字型檔案…",
+  "picker": {
+    "label": "字型",
+    "included": "內建字型",
+    "windows": "Windows 字型",
+    "added": "已新增的字型"
+  },
+  "errors": {
+    "add": "無法新增字型",
+    "remove": "無法移除字型"
+  },
+  "settings": {
+    "heading": "字型",
+    "hint": "你新增的字型可在所有專案中使用。專案會保留其所用字型的副本，因此在其他電腦上顯示效果相同。請只新增你有權使用和嵌入的字型。",
+    "added": "已新增「{{family}}」。",
+    "italicStyle": "{{weight}} 斜體",
+    "notEmbeddable": "無法嵌入 PDF",
+    "removeNamed": "移除 {{family}} {{style}}"
+  }
+}

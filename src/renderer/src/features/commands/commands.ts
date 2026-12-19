@@ -1,4 +1,5 @@
 import { call } from '../../lib/ipc'
+import { i18n } from '../../i18n'
 import { confirm } from '../../ui/confirm'
 import { attempt, notify } from '../../ui/notify'
 import { loadAssetImage } from '../assets/asset-cache'
@@ -16,12 +17,14 @@ import { useViewportStore } from '../canvas/viewport-store'
 async function resolveUnsaved(): Promise<boolean> {
   if (!selectIsDirty(useDocumentStore.getState())) return true
   const choice = await confirm({
-    title: 'Unsaved changes',
-    message: `Save changes to “${useDocumentStore.getState().doc?.name ?? 'document'}” first?`,
+    title: i18n.t('editor.unsaved.title'),
+    message: i18n.t('editor.unsaved.message', {
+      name: useDocumentStore.getState().doc?.name ?? i18n.t('editor.unsaved.document')
+    }),
     choices: [
-      { id: 'save', label: 'Save' },
-      { id: 'discard', label: 'Don’t save' },
-      { id: 'cancel', label: 'Cancel' }
+      { id: 'save', label: i18n.t('common.save') },
+      { id: 'discard', label: i18n.t('editor.unsaved.discard') },
+      { id: 'cancel', label: i18n.t('common.cancel') }
     ] as const,
     cancel: 'cancel'
   })
@@ -42,11 +45,11 @@ export const commands = {
     await attempt(async () => {
       if (!(await resolveUnsaved())) return
       await openPath(path)
-    }, 'Could not open the file')
+    }, i18n.t('editor.commands.openFailed'))
   },
 
   async recover(docId: string): Promise<void> {
-    await attempt(() => recoverDocument(docId), 'Could not recover the document')
+    await attempt(() => recoverDocument(docId), i18n.t('editor.commands.recoverFailed'))
   },
 
   async discardRecovery(docId: string): Promise<void> {
@@ -57,8 +60,8 @@ export const commands = {
     let saved = false
     await attempt(async () => {
       saved = await saveDocument(saveAs)
-      if (saved) notify.info('Saved')
-    }, 'Could not save the project')
+      if (saved) notify.info(i18n.t('editor.commands.saved'))
+    }, i18n.t('editor.commands.saveFailed'))
     return saved
   },
 
@@ -87,10 +90,10 @@ export const commands = {
         imported.fileName.replace(/\.[^.]+$/, ''),
         fitCentered(img.naturalWidth, img.naturalHeight, page.width, page.height)
       )
-      addLayer(layer, 'Insert image', (d) => {
+      addLayer(layer, i18n.t('editor.commands.insertImage'), (d) => {
         d.assets[imported.assetId] = { mime: imported.mime }
       })
-    }, 'Could not insert the image')
+    }, i18n.t('editor.commands.insertImageFailed'))
   },
 
   async exportPage(format: ExportFormat, scale: number, quality: number): Promise<void> {
@@ -101,8 +104,8 @@ export const commands = {
       const page = doc.pages.findIndex((p) => p.id === useDocumentStore.getState().activePageId)
       const suffix = doc.pages.length > 1 ? `-page-${page + 1}` : ''
       const path = await call('export:save-image', { bytes, suggestedName: `${doc.name}${suffix}`, format })
-      if (path) notify.info('Exported')
-    }, 'Export failed')
+      if (path) notify.info(i18n.t('editor.commands.exported'))
+    }, i18n.t('editor.commands.exportFailed'))
   },
 
   /**
@@ -115,22 +118,23 @@ export const commands = {
     if (!doc) return
     const path = await call('export:choose-pdf-path', { suggestedName: doc.name })
     if (!path) return
-    const ocr = searchable && (await ensureModel('ocr', 'Making scanned pages searchable'))
-    await runTask('Exporting PDF…', async (signal, report) => {
+    const ocr = searchable && (await ensureModel('ocr', i18n.t('editor.commands.searchablePurpose')))
+    await runTask(i18n.t('editor.commands.exportingPdf'), async (signal, report) => {
       const plan = await buildPdfPlan(doc, {
         searchable: ocr,
         flattenEdited,
         ...(pages ? { pages } : {}),
         signal,
-        progress: (done, total) => report((done / total) * 0.8, `Preparing page ${done} of ${total}…`)
+        progress: (done, total) =>
+          report((done / total) * 0.8, i18n.t('editor.commands.preparingPage', { done, total }))
       })
-      report(0.85, 'Writing the PDF…')
+      report(0.85, i18n.t('editor.commands.writingPdf'))
       await call('export:write-pdf', {
         path,
         docId: doc.id,
         plan
       })
-      notify.info('Exported')
+      notify.info(i18n.t('editor.commands.exported'))
     })
   },
 

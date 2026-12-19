@@ -1,1 +1,96 @@
-{}
+{
+  "credits_other": "{{credits}} 积分",
+  "time": {
+    "justNow": "刚刚",
+    "minutesAgo_other": "{{count}} 分钟前",
+    "hoursAgo_other": "{{count}} 小时前"
+  },
+  "panel": {
+    "label": "AI",
+    "results": "结果",
+    "usage": "用量",
+    "empty": "在画布下方的输入栏中描述要做的修改。包含你编辑内容的页面会发送给 CallMissed，结果会显示在这里，可用于对比、用作页面或添加为图层。"
+  },
+  "results": {
+    "page": "第 {{page}} 页",
+    "compareTitle": "与页面对比",
+    "compare": "对比",
+    "useAsPage": "用作页面",
+    "addAsLayer": "添加为图层",
+    "export": "导出",
+    "undoUseAsPage": "将 AI 结果用作页面",
+    "useError": "无法使用该结果",
+    "layerName": "AI 结果",
+    "undoAddLayer": "添加 AI 结果",
+    "addError": "无法添加该结果",
+    "exported": "已导出",
+    "exportError": "导出失败",
+    "deleteTitle": "删除此 AI 结果？",
+    "deleteMessage": "它将从此项目中移除，且无法撤销。"
+  },
+  "compare": {
+    "hint": "之前 | 之后：拖动分隔线",
+    "close": "关闭对比"
+  },
+  "plans": {
+    "free": "免费版",
+    "starter": "Starter+",
+    "pro": "Pro+",
+    "enterprise": "企业版"
+  },
+  "picker": {
+    "perImage_other": "每张图片 {{credits}} 积分",
+    "unavailable": "不可用",
+    "label": "AI 模型",
+    "loading": "正在加载模型…",
+    "choose": "选择模型",
+    "heading": "你的密钥可用的图像模型",
+    "refreshTitle": "重新从 CallMissed 获取模型",
+    "refresh": "刷新模型",
+    "noKey": "添加你的 CallMissed API 密钥，即可查看它能使用的模型。",
+    "openSettings": "打开设置",
+    "none": "未找到图像编辑模型。",
+    "listLabel": "AI 模型",
+    "updated": "来自 CallMissed · 更新于{{when}}",
+    "notChecked": "未按你的密钥核对",
+    "loadError": "无法加载图像模型"
+  },
+  "prompt": {
+    "pageChipTitle": "此页面（包含你的编辑）会作为要修改的图片发送给 CallMissed",
+    "page": "第 {{page}} 页",
+    "placeholder": "描述 AI 应如何修改此页面 — 例如“把背景改成夕阳下的海滩”",
+    "label": "AI 提示词",
+    "imageCount": "图片数量",
+    "images_other": "{{count}} 张图片",
+    "generating": "正在生成… {{seconds}} 秒",
+    "hint": "按 Enter 生成 · Shift+Enter 换行",
+    "costTitle": "由 CallMissed 收费（1 积分 = ₹1）",
+    "cancel": "取消生成",
+    "addKey": "添加 API 密钥",
+    "generate": "生成"
+  },
+  "usage": {
+    "imported": "已导入到结果",
+    "importError": "无法导入该图片",
+    "readError": "无法读取用量",
+    "historyError": "无法加载账户历史记录",
+    "spent": "本应用的花费",
+    "creditsUnit_other": "积分",
+    "imagesUnit_other": "张图片",
+    "generationsUnit_other": "次生成",
+    "failedUnit_other": "次失败（未收费）",
+    "byModel": "{{images}} · {{credits}}",
+    "estimateNote": "积分根据 CallMissed 价格表估算（1 积分 = ₹1）。你的余额显示在 CallMissed 控制台中。",
+    "accountImages": "你 CallMissed 账户中的图片",
+    "noKey": "在设置中添加你的 API 密钥，即可查看用它生成的图片。",
+    "show": "显示账户图片",
+    "empty": "此账户中还没有图片。",
+    "noPrompt": "（无提示词）",
+    "import": "导入",
+    "loadMore": "加载更多"
+  },
+  "generate": {
+    "ready_other": "{{count}} 个 AI 结果已在 AI 选项卡中准备就绪。",
+    "failed": "生成失败"
+  }
+}

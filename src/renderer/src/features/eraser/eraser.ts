@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { notify } from '../../ui/notify'
+import { i18n } from '../../i18n'
 import { selectActivePage, useDocumentStore } from '../document/store'
 import { strokeMask, type Point } from '../raster/mask'
 import { eraseMask, suggestQualityEraser, writeRaster } from '../raster/raster-edit'
@@ -47,10 +48,10 @@ export function eraseStroke(points: Point[], radius: number): void {
         onProgress: (progress) => useEraserStore.setState({ progress })
       })
       const write = await writeRaster(docId, snap, erased.pixels, [erased.region])
-      useDocumentStore.getState().commit('Erase', (d) => void write(d))
+      useDocumentStore.getState().commit(i18n.t('objects.eraser.undo'), (d) => void write(d))
       if (erased.method === 'telea' && quality === 'auto') suggestQualityEraser()
     } catch (error) {
-      notify.error(error, 'Could not erase')
+      notify.error(error, i18n.t('objects.eraser.error'))
     } finally {
       useEraserStore.setState({ status: 'idle', progress: null })
     }

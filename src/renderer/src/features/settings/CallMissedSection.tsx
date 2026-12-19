@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { i18n } from '../../i18n'
 import { call } from '../../lib/ipc'
 import { notify } from '../../ui/notify'
 import ui from '../../ui/ui.module.css'
@@ -6,16 +8,23 @@ import { refreshKeyStatus, removeKey, saveKey, useAiKey } from '../ai/ai-key'
 import { loadAiModels } from '../ai/ai-models'
 import styles from './SettingsDialog.module.css'
 
+/** The shape of a CallMissed key (the same in every language). */
+const KEY_PLACEHOLDER = 'cm_…'
+
 type Check = { state: 'idle' | 'busy' } | { state: 'ok' } | { state: 'failed'; message: string }
 
 /** CallMissed API key: set, test, remove. The key is stored encrypted by main and never shown again. */
 export function CallMissedSection() {
+  const { t } = useTranslation()
   const { configured, hint, secureStorage } = useAiKey()
   const [draft, setDraft] = useState('')
   const [check, setCheck] = useState<Check>({ state: 'idle' })
 
   useEffect(
-    () => void refreshKeyStatus().catch((e: unknown) => notify.error(e, 'Could not read the API key')),
+    () =>
+      void refreshKeyStatus().catch((e: unknown) =>
+        notify.error(e, i18n.t('settings.callmissed.errors.read'))
+      ),
     []
   )
 
@@ -37,24 +46,21 @@ export function CallMissedSection() {
       // A new key may see different models (plan, key restrictions): fetch its list.
       void loadAiModels()
     } catch (error) {
-      notify.error(error, 'Could not save the key')
+      notify.error(error, t('settings.callmissed.errors.save'))
     }
   }
 
   return (
     <section className={styles.section} data-testid="callmissed-settings">
-      <h3 className={styles.heading}>CallMissed (AI generation)</h3>
-      <p className={styles.hint}>
-        AI generation uses your own CallMissed API key (it needs the &quot;image&quot; permission). It is
-        stored encrypted on this PC and only sent to CallMissed. Create one in the CallMissed console.
-      </p>
+      <h3 className={styles.heading}>{t('settings.callmissed.heading')}</h3>
+      <p className={styles.hint}>{t('settings.callmissed.hint')}</p>
       {configured ? (
         <div className={styles.keyRow}>
           <span>
-            Key <code className={ui.mono}>{hint}</code>
+            {t('settings.callmissed.key')} <code className={ui.mono}>{hint}</code>
           </span>
           <button className={ui.button} disabled={check.state === 'busy'} onClick={() => void test()}>
-            Test
+            {t('settings.callmissed.test')}
           </button>
           <button
             className={ui.button}
@@ -62,10 +68,10 @@ export function CallMissedSection() {
               setCheck({ state: 'idle' })
               void removeKey()
                 .then(() => loadAiModels())
-                .catch((e: unknown) => notify.error(e, 'Could not remove the key'))
+                .catch((e: unknown) => notify.error(e, t('settings.callmissed.errors.remove')))
             }}
           >
-            Remove
+            {t('common.remove')}
           </button>
         </div>
       ) : (
@@ -81,23 +87,19 @@ export function CallMissedSection() {
             type="password"
             autoComplete="off"
             spellCheck={false}
-            placeholder="cm_…"
-            aria-label="CallMissed API key"
+            placeholder={KEY_PLACEHOLDER}
+            aria-label={t('settings.callmissed.keyLabel')}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
           />
           <button className={ui.primaryButton} type="submit" disabled={!draft.trim() || !secureStorage}>
-            Save key
+            {t('settings.callmissed.saveKey')}
           </button>
         </form>
       )}
-      {!secureStorage && (
-        <p className={styles.error}>
-          Secure storage is unavailable on this PC, so a key cannot be saved safely.
-        </p>
-      )}
-      {check.state === 'busy' && <p className={styles.hint}>Checking the key…</p>}
-      {check.state === 'ok' && <p className={styles.success}>The key works.</p>}
+      {!secureStorage && <p className={styles.error}>{t('settings.callmissed.noSecureStorage')}</p>}
+      {check.state === 'busy' && <p className={styles.hint}>{t('settings.callmissed.checking')}</p>}
+      {check.state === 'ok' && <p className={styles.success}>{t('settings.callmissed.works')}</p>}
       {check.state === 'failed' && <p className={styles.error}>{check.message}</p>}
     </section>
   )

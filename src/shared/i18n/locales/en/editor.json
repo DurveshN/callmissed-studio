@@ -1,1 +1,75 @@
-{}
+{
+  "tools": {
+    "select": "Select",
+    "hand": "Hand",
+    "text": "Text",
+    "rect": "Rectangle",
+    "ellipse": "Ellipse",
+    "line": "Line",
+    "magic": "Magic select — click an object",
+    "erase": "Eraser — paint over what to remove",
+    "crop": "Crop — the selected image, or the page"
+  },
+  "topBar": {
+    "open": "Open… (Ctrl+O)",
+    "save": "Save (Ctrl+S)",
+    "export": "Export (Ctrl+E)",
+    "unsaved": "Unsaved changes",
+    "tools": "Tools",
+    "withKey": "{{label}} ({{key}})",
+    "insertImage": "Insert image (I)",
+    "detectText": "Detect text (D) — on the selected image, or the whole page",
+    "removeBackground": "Remove background — of the selected image, or the whole page",
+    "undo": "Undo {{label}} (Ctrl+Z)",
+    "redo": "Redo {{label}} (Ctrl+Y)",
+    "zoomOut": "Zoom out (Ctrl+-)",
+    "actualSize": "Actual size (Ctrl+1)",
+    "zoomIn": "Zoom in (Ctrl+=)",
+    "fit": "Fit to screen (Ctrl+0)",
+    "settings": "Settings",
+    "close": "Close document"
+  },
+  "tabs": {
+    "inspector": "Inspector",
+    "layers": "Layers",
+    "pages": "Pages",
+    "pagesCount": "Pages ({{n}})",
+    "ai": "AI",
+    "aiCount": "AI ({{n}})"
+  },
+  "unsaved": {
+    "title": "Unsaved changes",
+    "message": "Save changes to “{{name}}” first?",
+    "document": "document",
+    "discard": "Don’t save"
+  },
+  "commands": {
+    "openFailed": "Could not open the file",
+    "recoverFailed": "Could not recover the document",
+    "saved": "Saved",
+    "saveFailed": "Could not save the project",
+    "insertImage": "Insert image",
+    "insertImageFailed": "Could not insert the image",
+    "exported": "Exported",
+    "exportFailed": "Export failed",
+    "searchablePurpose": "Making scanned pages searchable",
+    "exportingPdf": "Exporting PDF…",
+    "preparingPage": "Preparing page {{done}} of {{total}}…",
+    "writingPdf": "Writing the PDF…"
+  },
+  "undo": {
+    "addLayer": "Add {{name}}",
+    "deleteLayers_one": "Delete layer",
+    "deleteLayers_other": "Delete {{count}} layers",
+    "copyName": "{{name}} copy",
+    "reorderLayers": "Reorder layers",
+    "nudge": "Nudge",
+    "renameDocument": "Rename document"
+  },
+  "arrange": {
+    "front": "Bring to front",
+    "forward": "Bring forward",
+    "backward": "Send backward",
+    "back": "Send to back"
+  }
+}

@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { i18n } from '../../i18n'
 import { notify } from '../../ui/notify'
 import { MlError } from '../ml/ml-client'
 
@@ -20,7 +21,7 @@ export async function runTask(
   work: (signal: AbortSignal, report: (progress: number | null, label?: string) => void) => Promise<void>
 ): Promise<void> {
   if (useTaskStore.getState().label) {
-    notify.info('Please wait for the current task to finish.')
+    notify.info(i18n.t('app.task.busy'))
     return
   }
   const controller = new AbortController()

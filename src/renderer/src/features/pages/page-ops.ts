@@ -1,6 +1,7 @@
 import { PDF_RENDER_SCALE, type AssetMime, type Page } from '@shared/document/model'
 import { call } from '../../lib/ipc'
 import { attempt, notify } from '../../ui/notify'
+import { i18n } from '../../i18n'
 import { loadAssetImage } from '../assets/asset-cache'
 import { pdfAssetPageSizes } from '../assets/pdf'
 import { useDocumentStore } from '../document/store'
@@ -12,7 +13,7 @@ export function movePage(pageId: string, to: number): void {
   if (!doc || from < 0) return
   const target = Math.max(0, Math.min(doc.pages.length - 1, to))
   if (target === from) return
-  useDocumentStore.getState().commit('Move page', (d) => {
+  useDocumentStore.getState().commit(i18n.t('pages.undo.move'), (d) => {
     const [page] = d.pages.splice(from, 1)
     if (page) d.pages.splice(target, 0, page)
   })
@@ -24,7 +25,7 @@ export function deletePage(pageId: string): void {
   const index = doc?.pages.findIndex((p) => p.id === pageId) ?? -1
   if (!doc || index < 0 || doc.pages.length <= 1) return
   const next = doc.pages[index + 1] ?? doc.pages[index - 1]
-  useDocumentStore.getState().commit('Delete page', (d) => {
+  useDocumentStore.getState().commit(i18n.t('pages.undo.delete'), (d) => {
     d.pages.splice(index, 1)
   })
   if (activePageId === pageId && next) useDocumentStore.getState().setActivePage(next.id)
@@ -81,8 +82,8 @@ export function insertBlankPage(index: number): void {
       patches: [],
       layers: []
     }
-    insertPages(index + 1, [page], 'Add blank page', { [assetId]: { mime: 'image/png' } })
-  }, 'Could not add a page')
+    insertPages(index + 1, [page], i18n.t('pages.undo.blank'), { [assetId]: { mime: 'image/png' } })
+  }, i18n.t('pages.errors.add'))
 }
 
 /** A copy of page `pageId` (its layers get new ids), inserted after it. */
@@ -95,7 +96,7 @@ export function duplicatePage(pageId: string): void {
   const copy: Page = structuredClone(page)
   copy.id = crypto.randomUUID()
   for (const item of [...copy.layers, ...copy.patches]) item.id = crypto.randomUUID()
-  insertPages(index + 1, [copy], 'Duplicate page')
+  insertPages(index + 1, [copy], i18n.t('pages.undo.duplicate'))
 }
 
 /**
@@ -136,7 +137,7 @@ export async function insertPagesFromFiles(index: number): Promise<void> {
         })
       }
     }
-    insertPages(index, pages, pages.length === 1 ? 'Insert page' : `Insert ${pages.length} pages`, assets)
-    notify.info(pages.length === 1 ? 'Inserted 1 page' : `Inserted ${pages.length} pages`)
-  }, 'Could not insert the pages')
+    insertPages(index, pages, i18n.t('pages.undo.insert', { count: pages.length }), assets)
+    notify.info(i18n.t('pages.inserted', { count: pages.length }))
+  }, i18n.t('pages.errors.insert'))
 }

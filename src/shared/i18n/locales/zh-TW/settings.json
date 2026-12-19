@@ -2,5 +2,31 @@
   "general": {
     "heading": "一般",
     "language": "語言"
+  },
+  "title": "設定",
+  "models": {
+    "heading": "AI 模型",
+    "hint": "模型在這台電腦上執行。下載中斷後會繼續。"
+  },
+  "performance": {
+    "heading": "效能",
+    "gpu": "可用時使用 GPU 加速",
+    "gpuHint": "在支援的顯示卡上使用 DirectML，無法使用時自動改用 CPU。如果出現顯示異常或驅動程式錯誤，請關閉此選項。"
+  },
+  "callmissed": {
+    "heading": "CallMissed（AI 生成）",
+    "hint": "AI 生成使用你自己的 CallMissed API 金鑰（需要「image」權限）。金鑰加密儲存在這台電腦上，只會傳送給 CallMissed。可以在 CallMissed 主控台中建立。",
+    "key": "金鑰",
+    "test": "測試",
+    "keyLabel": "CallMissed API 金鑰",
+    "saveKey": "儲存金鑰",
+    "noSecureStorage": "這台電腦無法使用安全儲存空間，因此無法安全地儲存金鑰。",
+    "checking": "正在檢查金鑰…",
+    "works": "金鑰有效。",
+    "errors": {
+      "read": "無法讀取 API 金鑰",
+      "save": "無法儲存金鑰",
+      "remove": "無法移除金鑰"
+    }
   }
 }

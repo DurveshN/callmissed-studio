@@ -1,6 +1,7 @@
 import { PDF_RENDER_SCALE, type Page, type StudioDocument } from '@shared/document/model'
 import type { OpenedProject, OpenedSource } from '@shared/ipc/contracts'
 import { call } from '../../lib/ipc'
+import { i18n } from '../../i18n'
 import { clearAssetCache, loadAssetImage } from '../assets/asset-cache'
 import { clearPdfCache, openPdf, pdfPageSizes } from '../assets/pdf'
 import { getHistory, useDocumentStore } from '../document/store'
@@ -10,7 +11,7 @@ import { flushAutosave } from './autosave'
 import { registerDocumentFonts } from '../fonts/added-fonts'
 
 async function documentFromSource(opened: OpenedSource): Promise<StudioDocument> {
-  const name = opened.fileName.replace(/\.[^.]+$/, '') || 'Untitled'
+  const name = opened.fileName.replace(/\.[^.]+$/, '') || i18n.t('app.untitled')
   const blankPage = (width: number, height: number): Omit<Page, 'background'> => ({
     id: crypto.randomUUID(),
     width,

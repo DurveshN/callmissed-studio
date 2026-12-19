@@ -5,6 +5,7 @@ import type { EventPayload } from '@shared/ipc/contracts'
 import { APP_ORIGIN } from './app-protocol'
 import { resourcePath } from './paths'
 import { rendererOrigin } from './security'
+import { tMain } from './i18n'
 
 /** Per-window state the close guard needs. */
 const dirtyWindows = new WeakSet<BrowserWindow>()
@@ -56,10 +57,10 @@ function guardUnsavedChanges(window: BrowserWindow): void {
     event.preventDefault()
     const choice = dialog.showMessageBoxSync(window, {
       type: 'warning',
-      title: 'Unsaved changes',
-      message: 'Save changes before closing?',
-      detail: 'Your changes will be lost if you don’t save them.',
-      buttons: ['Save', 'Don’t save', 'Cancel'],
+      title: tMain('main.unsaved.title'),
+      message: tMain('main.unsaved.message'),
+      detail: tMain('main.unsaved.detail'),
+      buttons: [tMain('main.unsaved.save'), tMain('main.unsaved.dontSave'), tMain('main.unsaved.cancel')],
       defaultId: 0,
       cancelId: 2,
       noLink: true

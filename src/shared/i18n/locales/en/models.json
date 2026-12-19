@@ -1,1 +1,59 @@
-{}
+{
+  "download": "Download",
+  "gpuUnavailable": "GPU acceleration is unavailable on this device, so AI features will run on the CPU.",
+  "errors": {
+    "status": "Could not read AI model status",
+    "download": "Could not start the download",
+    "remove": "Could not remove the model",
+    "settings": "Could not save settings"
+  },
+  "ensure": {
+    "anyModel": "AI",
+    "title": "Download {{name}}?",
+    "message": "{{purpose}} needs the {{name}} model (about {{size}}). It is downloaded once and then works offline."
+  },
+  "setup": {
+    "title": "Set up AI features",
+    "text": "CallMissed Studio detects text and objects on your computer — nothing is uploaded. These models are downloaded once and then work offline. You can change this later in Settings.",
+    "continueInBackground": "Continue in background",
+    "skip": "Skip for now",
+    "downloadSize": "Download ({{size}})"
+  },
+  "state": {
+    "missing": "Not installed",
+    "queued": "Waiting…",
+    "downloading": "Downloading",
+    "verifying": "Verifying…",
+    "installed": "Installed",
+    "error": "Failed"
+  },
+  "row": {
+    "optional": "Optional",
+    "progress": "Download progress",
+    "test": "Test",
+    "downloadNamed": "Download {{name}}",
+    "removeNamed": "Remove {{name}}",
+    "deviceGpu": "GPU (DirectML)",
+    "deviceCpu": "CPU",
+    "testOk": "{{name}} works — loaded on {{device}} in {{ms}} ms.",
+    "testFailed": "{{name}} could not be loaded"
+  },
+  "packs": {
+    "ocr": {
+      "name": "Text detection",
+      "description": "Finds and reads text in images and scanned pages (PaddleOCR PP-OCRv5 mobile)."
+    },
+    "segment": {
+      "name": "Object selection",
+      "description": "Selects any object you click (Meta SAM 2.1 tiny, ONNX conversion by onnx-community)."
+    },
+    "inpaint": {
+      "name": "High-quality eraser",
+      "description": "Fills erased areas realistically (LaMa big, ONNX export by Carve). Without it, a fast basic fill is used."
+    },
+    "remove-bg": {
+      "name": "Background removal",
+      "description": "Cuts the main subject out of a photo (BiRefNet lite, ONNX conversion by onnx-community)."
+    }
+  }
+}

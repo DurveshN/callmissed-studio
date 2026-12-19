@@ -1,1 +1,41 @@
-{}
+{
+  "bar": {
+    "preparing": "Preparing…",
+    "findingLayer": "Finding text in the selected image…",
+    "findingPage": "Finding text on this page…",
+    "converting": "Converting to editable text…",
+    "failed": "Text detection failed.",
+    "noText": "No text found.",
+    "foundLayer_one": "{{count}} text line found in the selected image",
+    "foundLayer_other": "{{count}} text lines found in the selected image",
+    "foundPage_one": "{{count}} text line found on this page",
+    "foundPage_other": "{{count}} text lines found on this page",
+    "foundHandwritten": "{{found}} · {{count}} handwritten",
+    "foundClick": "{{found}} — click one to edit it",
+    "close": "Close text detection",
+    "liftTitle": "Move signatures and handwriting to image layers you can move and resize (click one to make it text instead)",
+    "lift": "Lift handwriting",
+    "convertAll": "Convert all"
+  },
+  "messages": {
+    "allEdited": "All text on this page has been edited already.",
+    "purpose": "Detecting text",
+    "downloading": "Downloading the text detection model…",
+    "analyzingFonts": "Analyzing fonts…",
+    "noTextHere": "No text found here."
+  },
+  "undo": {
+    "convert_one": "Convert text",
+    "convert_other": "Convert {{count}} text lines",
+    "lift_one": "Lift handwriting",
+    "lift_other": "Lift {{count}} handwriting items"
+  },
+  "errors": {
+    "convert": "Could not convert the text",
+    "lift": "Could not lift the handwriting"
+  },
+  "layers": {
+    "handwriting": "Handwriting",
+    "handwritingNumbered": "Handwriting {{number}}"
+  }
+}

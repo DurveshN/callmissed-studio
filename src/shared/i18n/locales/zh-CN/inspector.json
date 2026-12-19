@@ -1,1 +1,93 @@
-{}
+{
+  "geometry": {
+    "heading": "位置和大小",
+    "x": "X",
+    "y": "Y",
+    "length": "长度",
+    "width": "宽度",
+    "height": "高度",
+    "rotation": "旋转",
+    "opacity": "不透明度"
+  },
+  "undo": {
+    "move": "移动",
+    "resize": "调整大小",
+    "rotate": "旋转",
+    "editText": "编辑文字",
+    "changeFont": "更改字体",
+    "fontSize": "字号",
+    "fontWeight": "字重",
+    "textColor": "文字颜色",
+    "alignText": "对齐文字"
+  },
+  "text": {
+    "heading": "文字",
+    "content": "内容",
+    "font": "字体",
+    "size": "字号",
+    "weight": "字重",
+    "lineHeight": "行高",
+    "color": "颜色",
+    "align": {
+      "left": "左对齐",
+      "center": "居中对齐",
+      "right": "右对齐"
+    },
+    "italic": "斜体"
+  },
+  "weights": {
+    "100": "极细",
+    "300": "细体",
+    "400": "常规",
+    "500": "中等",
+    "600": "半粗",
+    "700": "粗体",
+    "900": "特粗"
+  },
+  "shape": {
+    "heading": "外观",
+    "fill": "填充",
+    "hasFill": "使用填充",
+    "fillColor": "填充颜色",
+    "stroke": "描边",
+    "hasStroke": "使用描边",
+    "strokeColor": "描边颜色",
+    "strokeWidth": "描边宽度"
+  },
+  "document": {
+    "heading": "文档",
+    "name": "名称",
+    "source": "来源",
+    "pageSize": "页面尺寸",
+    "pages": "页数"
+  },
+  "arrange": {
+    "heading": "排列"
+  },
+  "page": {
+    "heading": "页面",
+    "rotateLeft": "向左旋转页面",
+    "rotateRight": "向右旋转页面",
+    "crop": "裁剪页面",
+    "detachHint": "将页面图片移到可移动和缩放的图层，置于空白页面上",
+    "detach": "将背景转为图层"
+  },
+  "multi": {
+    "selected_other": "已选择 {{count}} 个图层",
+    "delete": "删除所选"
+  },
+  "image": {
+    "heading": "图片",
+    "crop": "裁剪图片",
+    "setAsBackgroundHint": "将此图片设为页面；当前背景将成为一个图层",
+    "setAsBackground": "设为背景"
+  },
+  "adjust": {
+    "heading": "调整",
+    "brightness": "亮度",
+    "contrast": "对比度",
+    "saturation": "饱和度",
+    "reset": "重置",
+    "undo": "调整"
+  }
+}

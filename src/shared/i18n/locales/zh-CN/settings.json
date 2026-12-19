@@ -2,5 +2,31 @@
   "general": {
     "heading": "常规",
     "language": "语言"
+  },
+  "title": "设置",
+  "models": {
+    "heading": "AI 模型",
+    "hint": "模型在这台电脑上运行。下载中断后会继续。"
+  },
+  "performance": {
+    "heading": "性能",
+    "gpu": "可用时使用 GPU 加速",
+    "gpuHint": "在支持的显卡上使用 DirectML，不可用时自动改用 CPU。如果出现显示异常或驱动错误，请关闭此项。"
+  },
+  "callmissed": {
+    "heading": "CallMissed（AI 生成）",
+    "hint": "AI 生成使用你自己的 CallMissed API 密钥（需要“image”权限）。密钥加密保存在这台电脑上，只会发送给 CallMissed。可以在 CallMissed 控制台中创建。",
+    "key": "密钥",
+    "test": "测试",
+    "keyLabel": "CallMissed API 密钥",
+    "saveKey": "保存密钥",
+    "noSecureStorage": "这台电脑无法使用安全存储，因此无法安全地保存密钥。",
+    "checking": "正在检查密钥…",
+    "works": "密钥有效。",
+    "errors": {
+      "read": "无法读取 API 密钥",
+      "save": "无法保存密钥",
+      "remove": "无法移除密钥"
+    }
   }
 }

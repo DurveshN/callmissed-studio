@@ -1,1 +1,19 @@
-{}
+{
+  "menu": {
+    "setAsBackground": "設為背景",
+    "lock": "鎖定",
+    "unlock": "解除鎖定",
+    "show": "顯示",
+    "hide": "隱藏"
+  },
+  "undo": {
+    "rename": "重新命名圖層",
+    "lock": "鎖定圖層",
+    "unlock": "解除鎖定圖層",
+    "hide": "隱藏圖層",
+    "show": "顯示圖層"
+  },
+  "deleteLayer": "刪除圖層",
+  "empty": "尚無圖層。可從工具列新增文字、形狀或影像。",
+  "background": "背景"
+}

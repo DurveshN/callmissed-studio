@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { ModelId } from '@shared/ml/models'
 import ui from '../../ui/ui.module.css'
 import { ModelRow } from './ModelRow'
@@ -7,6 +8,7 @@ import styles from './Models.module.css'
 
 /** First-run screen: choose which AI model packs to download (all pre-selected), or skip. */
 export function ModelSetupScreen() {
+  const { t } = useTranslation()
   const statuses = useModelsStore((s) => s.statuses)
   const [selected, setSelected] = useState<Set<ModelId>>(() => new Set(statuses.map((s) => s.id)))
   const pending = statuses.filter((s) => s.state !== 'installed')
@@ -20,11 +22,8 @@ export function ModelSetupScreen() {
   return (
     <div className={styles.setup} data-testid="model-setup">
       <div className={styles.setupCard}>
-        <h1 className={styles.setupTitle}>Set up AI features</h1>
-        <p className={styles.setupText}>
-          CallMissed Studio detects text and objects on your computer — nothing is uploaded. These models are
-          downloaded once and then work offline. You can change this later in Settings.
-        </p>
+        <h1 className={styles.setupTitle}>{t('models.setup.title')}</h1>
+        <p className={styles.setupText}>{t('models.setup.text')}</p>
         <ul className={styles.list}>
           {statuses.map((status) => (
             <ModelRow
@@ -46,19 +45,21 @@ export function ModelSetupScreen() {
         <div className={styles.setupActions}>
           {allInstalled ? (
             <button className={ui.primaryButton} onClick={finish}>
-              Continue
+              {t('common.continue')}
             </button>
           ) : (
             <>
               <button className={ui.button} onClick={finish}>
-                {busy ? 'Continue in background' : 'Skip for now'}
+                {busy ? t('models.setup.continueInBackground') : t('models.setup.skip')}
               </button>
               <button
                 className={ui.primaryButton}
                 disabled={busy || chosen.length === 0}
                 onClick={() => void modelActions.download(chosen.map((s) => s.id))}
               >
-                Download {chosen.length > 0 && `(${formatBytes(total)})`}
+                {chosen.length > 0
+                  ? t('models.setup.downloadSize', { size: formatBytes(total) })
+                  : t('models.download')}
               </button>
             </>
           )}

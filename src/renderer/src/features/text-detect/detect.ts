@@ -2,6 +2,7 @@ import type { Draft } from 'immer'
 import type { Layer, StudioDocument, TextLayer } from '@shared/document/model'
 import { rectCorners, type Point, type RotatedRect } from '@shared/geometry/rotated-rect'
 import { notify } from '../../ui/notify'
+import { i18n } from '../../i18n'
 import { measureTextHeight } from '../canvas/text-metrics'
 import { DEFAULT_FONT } from '../fonts/catalog'
 import { chooseFonts } from '../fonts/font-consensus'
@@ -49,14 +50,14 @@ export async function detectText(): Promise<void> {
         status: 'ready',
         lines: native?.lines ?? [],
         provider: null,
-        message: native?.lines.length ? null : 'All text on this page has been edited already.'
+        message: native?.lines.length ? null : i18n.t('detect.messages.allEdited')
       })
     if (native && !native.hasImages) return showNative()
-    const ready = await ensureModel('ocr', 'Detecting text', (progress) =>
+    const ready = await ensureModel('ocr', i18n.t('detect.messages.purpose'), (progress) =>
       useDetectStore.setState({
         status: 'preparing',
         progress,
-        message: 'Downloading the text detection model…'
+        message: i18n.t('detect.messages.downloading')
       })
     )
     if (!ready) return native ? showNative() : resetDetect()
@@ -83,7 +84,7 @@ export async function detectText(): Promise<void> {
           )
       )
     // Font matching tells printed text from handwriting, so finish it before showing results.
-    useDetectStore.setState({ message: 'Analyzing fonts…', progress: 1 })
+    useDetectStore.setState({ message: i18n.t('detect.messages.analyzingFonts'), progress: 1 })
     const fonts = await Promise.all(detected.map(matchFor))
     if (signal.aborted) return
     const lines = [
@@ -97,7 +98,7 @@ export async function detectText(): Promise<void> {
       status: 'ready',
       lines,
       provider: result.provider,
-      message: lines.length ? null : 'No text found here.'
+      message: lines.length ? null : i18n.t('detect.messages.noTextHere')
     })
   } catch (error) {
     if (error instanceof MlError && error.code === 'CANCELLED') return
@@ -349,7 +350,7 @@ async function replaceLines(
 export function convertLines(ids: string[]): Promise<void> {
   return replaceLines(
     ids,
-    (n) => (n > 1 ? `Convert ${n} text lines` : 'Convert text'),
+    (count) => i18n.t('detect.undo.convert', { count }),
     async (lines, snap) => {
       const fonts = await fontsFor(lines, snap)
       return lines.map((line) =>
@@ -358,7 +359,7 @@ export function convertLines(ids: string[]): Promise<void> {
           : textLayerFor(line, snap, fonts.get(line.id) ?? null)
       )
     },
-    'Could not convert the text'
+    i18n.t('detect.errors.convert')
   )
 }
 
@@ -366,9 +367,9 @@ export function convertLines(ids: string[]): Promise<void> {
 export function liftLines(ids: string[]): Promise<void> {
   return replaceLines(
     ids,
-    (n) => (n > 1 ? `Lift ${n} handwriting items` : 'Lift handwriting'),
+    (count) => i18n.t('detect.undo.lift', { count }),
     (lines, snap, docId) => liftedLayers(docId, snap, lines),
-    'Could not lift the handwriting'
+    i18n.t('detect.errors.lift')
   )
 }
 

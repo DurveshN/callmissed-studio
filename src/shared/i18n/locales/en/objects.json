@@ -1,1 +1,69 @@
-{}
+{
+  "crop": {
+    "hintPage": "Drag the box or its handles to crop the page",
+    "hintImage": "Drag the box or its handles to crop the image",
+    "cancel": "Cancel crop"
+  },
+  "background": {
+    "tooLarge": "Images larger than {{max}} px on a side can't be the page.",
+    "previousLayer": "Previous background",
+    "undoSet": "Set as background",
+    "errorSet": "Could not set the background",
+    "layer": "Background",
+    "undoMakeLayer": "Make background a layer",
+    "errorMakeLayer": "Could not make the background a layer"
+  },
+  "geometry": {
+    "pageSize": "Pages must be {{min}}–{{max}} px on each side.",
+    "failed": "{{action}} failed",
+    "rotateRight": "Rotate page right",
+    "rotateLeft": "Rotate page left",
+    "resize": "Resize page",
+    "cropPage": "Crop page",
+    "cropImage": "Crop image",
+    "cropFailed": "Crop failed"
+  },
+  "select": {
+    "applying": "Applying…",
+    "selecting": "Selecting…",
+    "refineHint": "Shift+click to add, Alt+click to remove parts",
+    "hint": "Click an object, or drag a box around it",
+    "clear": "Clear selection",
+    "close": "Close Magic Select",
+    "cut": "Cut to layer",
+    "copy": "Copy to layer",
+    "failed": "Selection failed.",
+    "error": "Could not select the object",
+    "analyzing": "Analyzing the image…",
+    "purpose": "Selecting objects",
+    "downloading": "Downloading the object selection model…",
+    "nothingFound": "Nothing found there. Click inside the object, or drag a box around it.",
+    "clickPicture": "Click on the picture to select something.",
+    "undoCopy": "Copy object to layer",
+    "undoCut": "Cut object to layer",
+    "undoRemove": "Remove object",
+    "pictureChanged": "The picture changed, so the selection was cleared. Select the object again.",
+    "layerName": "Object"
+  },
+  "eraser": {
+    "erasing": "Erasing…",
+    "hint": "Paint over what to remove",
+    "close": "Close Eraser",
+    "size": "Size",
+    "bestTitle": "Best result (uses the High-quality eraser when installed)",
+    "fastTitle": "Instant fill, best on plain backgrounds",
+    "best": "Best",
+    "fast": "Fast",
+    "undo": "Erase",
+    "error": "Could not erase",
+    "qualityTip": "Tip: install the High-quality eraser in Settings for cleaner backgrounds where things were removed."
+  },
+  "removeBg": {
+    "working": "Removing the background…",
+    "purpose": "Removing backgrounds",
+    "downloading": "Downloading the background removal model…",
+    "noSubject": "No clear subject was found to keep.",
+    "layerName": "Subject",
+    "undo": "Remove background"
+  }
+}

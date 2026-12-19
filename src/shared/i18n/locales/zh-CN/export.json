@@ -1,1 +1,21 @@
-{}
+{
+  "dialog": {
+    "titleDocument": "导出文档",
+    "titlePage": "导出页面",
+    "format": "格式",
+    "formatPdf": "PDF（文字保留为文字）",
+    "formatPng": "PNG（无损，支持透明）",
+    "pages": "页面",
+    "allPages_other": "全部 {{count}} 页",
+    "currentPage": "当前页（第 {{page}} 页）",
+    "choosePages": "选择页面…",
+    "pageNumbers": "页码（1–{{count}}）",
+    "rangePlaceholder": "例如 1-3, 5",
+    "searchable": "使扫描页面可搜索（识别其中的文字）",
+    "removeReplacedTitle": "不勾选时，被替换的文字会留在文件中的编辑内容下方，仍可被选中和搜索。",
+    "removeReplaced": "移除被替换的文字（编辑过的页面将变为图片）",
+    "size": "尺寸",
+    "quality": "质量 — {{quality}}%",
+    "export": "导出"
+  }
+}

@@ -1,1 +1,37 @@
-{}
+{
+  "bar": {
+    "preparing": "正在准备…",
+    "findingLayer": "正在所选图片中查找文字…",
+    "findingPage": "正在此页面上查找文字…",
+    "converting": "正在转换为可编辑文字…",
+    "failed": "文字检测失败。",
+    "noText": "未找到文字。",
+    "foundLayer_other": "在所选图片中找到 {{count}} 行文字",
+    "foundPage_other": "在此页面上找到 {{count}} 行文字",
+    "foundHandwritten": "{{found}} · {{count}} 处手写",
+    "foundClick": "{{found}} — 单击一行即可编辑",
+    "close": "关闭文字检测",
+    "liftTitle": "将签名和手写内容移到可移动、可调整大小的图片图层（单击某一处可改为文字）",
+    "lift": "提取手写内容",
+    "convertAll": "全部转换"
+  },
+  "messages": {
+    "allEdited": "此页面上的所有文字都已编辑过。",
+    "purpose": "检测文字",
+    "downloading": "正在下载文字检测模型…",
+    "analyzingFonts": "正在分析字体…",
+    "noTextHere": "这里未找到文字。"
+  },
+  "undo": {
+    "convert_other": "转换 {{count}} 行文字",
+    "lift_other": "提取 {{count}} 处手写内容"
+  },
+  "errors": {
+    "convert": "无法转换文字",
+    "lift": "无法提取手写内容"
+  },
+  "layers": {
+    "handwriting": "手写",
+    "handwritingNumbered": "手写 {{number}}"
+  }
+}

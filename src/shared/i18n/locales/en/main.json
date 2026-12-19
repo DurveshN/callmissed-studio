@@ -1,1 +1,70 @@
-{}
+{
+  "unsaved": {
+    "title": "Unsaved changes",
+    "message": "Save changes before closing?",
+    "detail": "Your changes will be lost if you don’t save them.",
+    "save": "Save",
+    "dontSave": "Don’t save",
+    "cancel": "Cancel"
+  },
+  "filters": {
+    "openable": "Images, PDFs and projects",
+    "project": "CallMissed Studio project",
+    "images": "Images",
+    "pdf": "PDF",
+    "pdfsAndImages": "PDFs and images",
+    "fonts": "Fonts"
+  },
+  "ai": {
+    "notOffered": "This model is not offered for image editing. Refresh the model list.",
+    "unavailable": "{{name}} is not available: {{reason}}.",
+    "unknownReason": "unknown reason",
+    "tooLarge": "The page picture is too large for {{name}}."
+  },
+  "pdf": {
+    "chooseFirst": "Choose where to save the PDF first"
+  },
+  "callmissed": {
+    "noKey": "Add your CallMissed API key in Settings → CallMissed first.",
+    "timeout": "CallMissed did not answer in time. The request may still finish on CallMissed; check Usage → account history before trying again.",
+    "offline": "Could not reach CallMissed. Check your internet connection.",
+    "badLink": "Invalid image link",
+    "httpsOnly": "Only https image links can be downloaded",
+    "downloadFailed": "Could not download the image. The link may have expired; refresh the history.",
+    "linkExpired": "The image link has expired. Refresh the history and try again.",
+    "imageTooLarge": "The image is too large to import.",
+    "notImage": "The link did not return a PNG or JPEG image.",
+    "keyFormat": "That does not look like a CallMissed API key (it starts with cm_).",
+    "noSecureStorage": "Secure storage is not available on this PC, so the key cannot be saved safely."
+  },
+  "project": {
+    "tooLarge": "Project file is too large or corrupted",
+    "notProject": "Not a valid CallMissed Studio project",
+    "missingEntry": "Project is missing {{name}}",
+    "corruptEntry": "Project {{name}} is corrupted",
+    "badManifest": "Project manifest is invalid",
+    "newerVersion": "This project was saved by a newer version of CallMissed Studio",
+    "badDocument": "Project document is invalid",
+    "alreadyOpen": "This project is already open"
+  },
+  "file": {
+    "notFound": "File not found",
+    "tooLarge": "File is larger than 1 GB",
+    "unsupported": "Unsupported file. Open a PNG, JPEG, WebP, GIF, BMP or PDF.",
+    "chooseImage": "Choose a PNG, JPEG, WebP, GIF or BMP image",
+    "choosePdfOrImage": "Choose a PDF or a PNG, JPEG, WebP, GIF or BMP image"
+  },
+  "fonts": {
+    "collection": "Font collections (.ttc) are not supported yet. Use a single .ttf or .otf file.",
+    "webFont": "Web fonts (.woff, .woff2) are not supported. Use a .ttf or .otf file.",
+    "notFont": "This file is not a TrueType or OpenType font.",
+    "damaged": "This font file is damaged and cannot be read.",
+    "noFamily": "This font has no family name.",
+    "noCharacters": "This font has no characters it can draw.",
+    "unreadable": "The font file could not be read.",
+    "tooLarge": "This font file is larger than 64 MB.",
+    "alreadyAvailable": "“{{family}}” is already available in the font list.",
+    "notInLibrary": "That font is not in the font library.",
+    "noEmbedding": "“{{family}}” does not allow embedding in PDFs. Choose another font for that text."
+  }
+}

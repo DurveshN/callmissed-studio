@@ -23,6 +23,8 @@ import {
   X
 } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
+import type { TFunction } from 'i18next'
 import { useShallow } from 'zustand/react/shallow'
 import { commands } from '../commands/commands'
 import { selectIsDirty, useDocumentStore } from '../document/store'
@@ -35,20 +37,22 @@ import { useDetectStore } from '../text-detect/detect-store'
 import ui from '../../ui/ui.module.css'
 import styles from './Editor.module.css'
 
-const TOOLS: { tool: Tool; label: string; key: string; icon: ReactNode }[] = [
-  { tool: 'select', label: 'Select', key: 'V', icon: <MousePointer2 size={18} /> },
-  { tool: 'hand', label: 'Hand', key: 'H', icon: <Hand size={18} /> },
-  { tool: 'text', label: 'Text', key: 'T', icon: <Type size={18} /> },
-  { tool: 'rect', label: 'Rectangle', key: 'R', icon: <Square size={18} /> },
-  { tool: 'ellipse', label: 'Ellipse', key: 'E', icon: <Circle size={18} /> },
-  { tool: 'line', label: 'Line', key: 'L', icon: <Slash size={18} /> }
+type ToolButton = { tool: Tool; label: (t: TFunction) => string; key: string; icon: ReactNode }
+
+const TOOLS: ToolButton[] = [
+  { tool: 'select', label: (t) => t('editor.tools.select'), key: 'V', icon: <MousePointer2 size={18} /> },
+  { tool: 'hand', label: (t) => t('editor.tools.hand'), key: 'H', icon: <Hand size={18} /> },
+  { tool: 'text', label: (t) => t('editor.tools.text'), key: 'T', icon: <Type size={18} /> },
+  { tool: 'rect', label: (t) => t('editor.tools.rect'), key: 'R', icon: <Square size={18} /> },
+  { tool: 'ellipse', label: (t) => t('editor.tools.ellipse'), key: 'E', icon: <Circle size={18} /> },
+  { tool: 'line', label: (t) => t('editor.tools.line'), key: 'L', icon: <Slash size={18} /> }
 ]
 
 /** Tools that edit the pixels of the page or of an image layer. */
-const PIXEL_TOOLS: { tool: Tool; label: string; key: string; icon: ReactNode }[] = [
-  { tool: 'magic', label: 'Magic select — click an object', key: 'W', icon: <WandSparkles size={18} /> },
-  { tool: 'erase', label: 'Eraser — paint over what to remove', key: 'B', icon: <Eraser size={18} /> },
-  { tool: 'crop', label: 'Crop — the selected image, or the page', key: 'C', icon: <Crop size={18} /> }
+const PIXEL_TOOLS: ToolButton[] = [
+  { tool: 'magic', label: (t) => t('editor.tools.magic'), key: 'W', icon: <WandSparkles size={18} /> },
+  { tool: 'erase', label: (t) => t('editor.tools.erase'), key: 'B', icon: <Eraser size={18} /> },
+  { tool: 'crop', label: (t) => t('editor.tools.crop'), key: 'C', icon: <Crop size={18} /> }
 ]
 
 function IconButton(props: {
@@ -73,6 +77,7 @@ function IconButton(props: {
 }
 
 export function TopBar({ onExport }: { onExport(): void }) {
+  const { t } = useTranslation()
   const { name, dirty, canUndo, canRedo, undoLabel, redoLabel } = useDocumentStore(
     useShallow((s) => ({
       name: s.doc?.name ?? '',
@@ -92,87 +97,99 @@ export function TopBar({ onExport }: { onExport(): void }) {
     <header className={styles.topBar}>
       <div className={styles.group}>
         <div className={styles.brandMark} aria-hidden />
-        <IconButton label="Open… (Ctrl+O)" onClick={() => void commands.openDialog()}>
+        <IconButton label={t('editor.topBar.open')} onClick={() => void commands.openDialog()}>
           <FolderOpen size={18} />
         </IconButton>
-        <IconButton label="Save (Ctrl+S)" onClick={() => void commands.save()}>
+        <IconButton label={t('editor.topBar.save')} onClick={() => void commands.save()}>
           <Save size={18} />
         </IconButton>
-        <IconButton label="Export (Ctrl+E)" onClick={onExport}>
+        <IconButton label={t('editor.topBar.export')} onClick={onExport}>
           <Download size={18} />
         </IconButton>
         <span className={styles.docName} title={name} data-testid="doc-name">
           {name}
-          {dirty && <span className={styles.dirtyDot} aria-label="Unsaved changes" />}
+          {dirty && <span className={styles.dirtyDot} aria-label={t('editor.topBar.unsaved')} />}
         </span>
       </div>
 
-      <div className={styles.group} role="toolbar" aria-label="Tools">
-        {TOOLS.map((t) => (
+      <div className={styles.group} role="toolbar" aria-label={t('editor.topBar.tools')}>
+        {TOOLS.map((b) => (
           <IconButton
-            key={t.tool}
-            label={`${t.label} (${t.key})`}
-            pressed={tool === t.tool}
-            onClick={() => setTool(t.tool)}
+            key={b.tool}
+            label={t('editor.topBar.withKey', { label: b.label(t), key: b.key })}
+            pressed={tool === b.tool}
+            onClick={() => setTool(b.tool)}
           >
-            {t.icon}
+            {b.icon}
           </IconButton>
         ))}
         <span className={styles.divider} />
-        <IconButton label="Insert image (I)" onClick={() => void commands.insertImage()}>
+        <IconButton label={t('editor.topBar.insertImage')} onClick={() => void commands.insertImage()}>
           <ImagePlus size={18} />
         </IconButton>
         <span className={styles.divider} />
         <IconButton
-          label="Detect text (D) — on the selected image, or the whole page"
+          label={t('editor.topBar.detectText')}
           pressed={detecting}
           onClick={() => void detectText()}
         >
           <ScanText size={18} />
         </IconButton>
-        {PIXEL_TOOLS.map((t) => (
+        {PIXEL_TOOLS.map((b) => (
           <IconButton
-            key={t.tool}
-            label={`${t.label} (${t.key})`}
-            pressed={tool === t.tool}
-            onClick={() => setTool(t.tool)}
+            key={b.tool}
+            label={t('editor.topBar.withKey', { label: b.label(t), key: b.key })}
+            pressed={tool === b.tool}
+            onClick={() => setTool(b.tool)}
           >
-            {t.icon}
+            {b.icon}
           </IconButton>
         ))}
-        <IconButton
-          label="Remove background — of the selected image, or the whole page"
-          onClick={() => void removeBackground()}
-        >
+        <IconButton label={t('editor.topBar.removeBackground')} onClick={() => void removeBackground()}>
           <ImageMinus size={18} />
         </IconButton>
       </div>
 
       <div className={styles.group}>
-        <IconButton label={`Undo ${undoLabel ?? ''} (Ctrl+Z)`} disabled={!canUndo} onClick={commands.undo}>
+        <IconButton
+          label={t('editor.topBar.undo', { label: undoLabel ?? '' })}
+          disabled={!canUndo}
+          onClick={commands.undo}
+        >
           <Undo2 size={18} />
         </IconButton>
-        <IconButton label={`Redo ${redoLabel ?? ''} (Ctrl+Y)`} disabled={!canRedo} onClick={commands.redo}>
+        <IconButton
+          label={t('editor.topBar.redo', { label: redoLabel ?? '' })}
+          disabled={!canRedo}
+          onClick={commands.redo}
+        >
           <Redo2 size={18} />
         </IconButton>
         <span className={styles.divider} />
-        <IconButton label="Zoom out (Ctrl+-)" onClick={commands.zoomOut}>
+        <IconButton label={t('editor.topBar.zoomOut')} onClick={commands.zoomOut}>
           <Minus size={16} />
         </IconButton>
-        <button className={styles.zoomValue} title="Actual size (Ctrl+1)" onClick={commands.actualSize}>
+        <button
+          className={styles.zoomValue}
+          title={t('editor.topBar.actualSize')}
+          onClick={commands.actualSize}
+        >
           {Math.round(zoom * 100)}%
         </button>
-        <IconButton label="Zoom in (Ctrl+=)" onClick={commands.zoomIn}>
+        <IconButton label={t('editor.topBar.zoomIn')} onClick={commands.zoomIn}>
           <Plus size={16} />
         </IconButton>
-        <IconButton label="Fit to screen (Ctrl+0)" onClick={commands.fit}>
+        <IconButton label={t('editor.topBar.fit')} onClick={commands.fit}>
           <Maximize size={16} />
         </IconButton>
         <span className={styles.divider} />
-        <IconButton label="Settings" onClick={() => useSettingsUi.getState().setOpen(true)}>
+        <IconButton
+          label={t('editor.topBar.settings')}
+          onClick={() => useSettingsUi.getState().setOpen(true)}
+        >
           <Settings size={18} />
         </IconButton>
-        <IconButton label="Close document" onClick={() => void commands.close()}>
+        <IconButton label={t('editor.topBar.close')} onClick={() => void commands.close()}>
           <X size={18} />
         </IconButton>
       </div>

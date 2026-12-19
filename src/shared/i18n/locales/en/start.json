@@ -2,5 +2,22 @@
   "language": {
     "title": "Choose your language",
     "text": "CallMissed Studio will use this language. You can change it any time in Settings."
+  },
+  "subtitle": "Edit text and objects in images and PDFs.",
+  "settings": "Settings",
+  "open": {
+    "title": "Open an image, PDF or project",
+    "hint": "or drop a file anywhere in this window · PNG, JPEG, WebP, GIF, BMP, PDF, .cmsp"
+  },
+  "recover": {
+    "heading": "Recover unsaved work",
+    "lastChange": "Last change {{date}}",
+    "recover": "Recover",
+    "discard": "Discard"
+  },
+  "recent": {
+    "heading": "Recent projects",
+    "forget": "Remove from recent",
+    "forgetNamed": "Remove {{name}} from recent"
   }
 }

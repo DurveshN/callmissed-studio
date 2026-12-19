@@ -1,1 +1,21 @@
-{}
+{
+  "addFile": "添加字体文件…",
+  "picker": {
+    "label": "字体",
+    "included": "内置字体",
+    "windows": "Windows 字体",
+    "added": "已添加的字体"
+  },
+  "errors": {
+    "add": "无法添加字体",
+    "remove": "无法移除字体"
+  },
+  "settings": {
+    "heading": "字体",
+    "hint": "你添加的字体可在所有项目中使用。项目会保留其所用字体的副本，因此在其他电脑上显示效果相同。请只添加你有权使用和嵌入的字体。",
+    "added": "已添加“{{family}}”。",
+    "italicStyle": "{{weight}} 斜体",
+    "notEmbeddable": "不能嵌入 PDF",
+    "removeNamed": "移除 {{family}} {{style}}"
+  }
+}

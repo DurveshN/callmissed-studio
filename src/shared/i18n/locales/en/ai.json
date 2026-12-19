@@ -1,1 +1,106 @@
-{}
+{
+  "credits_one": "{{credits}} credit",
+  "credits_other": "{{credits}} credits",
+  "time": {
+    "justNow": "just now",
+    "minutesAgo_one": "{{count}} min ago",
+    "minutesAgo_other": "{{count}} min ago",
+    "hoursAgo_one": "{{count}} h ago",
+    "hoursAgo_other": "{{count}} h ago"
+  },
+  "panel": {
+    "label": "AI",
+    "results": "Results",
+    "usage": "Usage",
+    "empty": "Describe a change in the bar under the canvas. The page with your edits is sent to CallMissed, and the results appear here to compare, use as the page or add as a layer."
+  },
+  "results": {
+    "page": "page {{page}}",
+    "compareTitle": "Compare with the page",
+    "compare": "Compare",
+    "useAsPage": "Use as page",
+    "addAsLayer": "Add as layer",
+    "export": "Export",
+    "undoUseAsPage": "Use AI result as page",
+    "useError": "Could not use the result",
+    "layerName": "AI result",
+    "undoAddLayer": "Add AI result",
+    "addError": "Could not add the result",
+    "exported": "Exported",
+    "exportError": "Export failed",
+    "deleteTitle": "Delete this AI result?",
+    "deleteMessage": "It will be removed from this project. This cannot be undone."
+  },
+  "compare": {
+    "hint": "Before | after: drag the divider",
+    "close": "Close compare"
+  },
+  "plans": {
+    "free": "Free plan",
+    "starter": "Starter+",
+    "pro": "Pro+",
+    "enterprise": "Enterprise"
+  },
+  "picker": {
+    "perImage_one": "{{credits}} credit / image",
+    "perImage_other": "{{credits}} credits / image",
+    "unavailable": "Unavailable",
+    "label": "AI model",
+    "loading": "Loading models…",
+    "choose": "Choose a model",
+    "heading": "Image models for your key",
+    "refreshTitle": "Fetch the models again from CallMissed",
+    "refresh": "Refresh models",
+    "noKey": "Add your CallMissed API key to see the models it can use.",
+    "openSettings": "Open Settings",
+    "none": "No image-editing models were found.",
+    "listLabel": "AI models",
+    "updated": "From CallMissed · updated {{when}}",
+    "notChecked": "not checked against your key",
+    "loadError": "Could not load the image models"
+  },
+  "prompt": {
+    "pageChipTitle": "This page, with your edits, is sent to CallMissed as the picture to change",
+    "page": "Page {{page}}",
+    "placeholder": "Describe how AI should change this page — e.g. “turn the background into a sunset beach”",
+    "label": "AI prompt",
+    "imageCount": "Number of images",
+    "images_one": "{{count}} image",
+    "images_other": "{{count}} images",
+    "generating": "Generating… {{seconds}}s",
+    "hint": "Enter to generate · Shift+Enter for a new line",
+    "costTitle": "Charged by CallMissed (1 credit = ₹1)",
+    "cancel": "Cancel generation",
+    "addKey": "Add API key",
+    "generate": "Generate"
+  },
+  "usage": {
+    "imported": "Imported into Results",
+    "importError": "Could not import the image",
+    "readError": "Could not read usage",
+    "historyError": "Could not load the account history",
+    "spent": "Spent from this app",
+    "creditsUnit_one": "credit",
+    "creditsUnit_other": "credits",
+    "imagesUnit_one": "image",
+    "imagesUnit_other": "images",
+    "generationsUnit_one": "generation",
+    "generationsUnit_other": "generations",
+    "failedUnit_one": "failed (not charged)",
+    "failedUnit_other": "failed (not charged)",
+    "byModel": "{{images}} · {{credits}}",
+    "estimateNote": "Credits are estimated from the CallMissed price list (1 credit = ₹1). Your balance is shown in the CallMissed console.",
+    "accountImages": "Images on your CallMissed account",
+    "noKey": "Add your API key in Settings to see images made with it.",
+    "show": "Show account images",
+    "empty": "No images on this account yet.",
+    "noPrompt": "(no prompt)",
+    "import": "Import",
+    "loadMore": "Load more"
+  },
+  "generate": {
+    "ready_one": "Your AI result is ready in the AI tab.",
+    "ready_other": "{{count}} AI results are ready in the AI tab.",
+    "failed": "Generation failed"
+  }
+}

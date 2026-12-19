@@ -1,8 +1,9 @@
+import { i18n } from '../../i18n'
 import { Copy, Eye, EyeOff, Lock, Trash2, Unlock, Wallpaper } from 'lucide-react'
 import { openContextMenu, type MenuItem } from '../../ui/context-menu'
 import { deleteLayers, duplicateLayers, updateLayers } from '../document/layer-ops'
 import { selectActivePage, useDocumentStore } from '../document/store'
-import { ARRANGE_ACTIONS, arrange, canArrange } from './arrange'
+import { ARRANGE_ACTIONS, arrange, arrangeLabel, canArrange } from './arrange'
 import { ArrangeIcon } from './ArrangeIcon'
 import { setAsBackground } from '../page-geometry/background'
 
@@ -17,8 +18,8 @@ export function openLayerMenu(x: number, y: number, layerId: string): void {
   const allHidden = selected.every((l) => !l.visible)
 
   const items: MenuItem[] = [
-    ...ARRANGE_ACTIONS.map(({ action, label, shortcut }) => ({
-      label,
+    ...ARRANGE_ACTIONS.map(({ action, shortcut }) => ({
+      label: arrangeLabel(action),
       shortcut,
       icon: <ArrangeIcon action={action} />,
       disabled: !canArrange(layers, ids, action),
@@ -28,7 +29,7 @@ export function openLayerMenu(x: number, y: number, layerId: string): void {
     ...(selected.length === 1 && selected[0]?.type === 'image'
       ? [
           {
-            label: 'Set as background',
+            label: i18n.t('layers.menu.setAsBackground'),
             icon: <Wallpaper size={16} />,
             onSelect: () => void setAsBackground(layerId)
           },
@@ -36,32 +37,32 @@ export function openLayerMenu(x: number, y: number, layerId: string): void {
         ]
       : []),
     {
-      label: 'Duplicate',
+      label: i18n.t('common.duplicate'),
       shortcut: 'Ctrl+D',
       icon: <Copy size={16} />,
       onSelect: () => duplicateLayers(ids)
     },
     {
-      label: allLocked ? 'Unlock' : 'Lock',
+      label: allLocked ? i18n.t('layers.menu.unlock') : i18n.t('layers.menu.lock'),
       icon: allLocked ? <Unlock size={16} /> : <Lock size={16} />,
       onSelect: () =>
         updateLayers(
           ids.map((id) => [id, { locked: !allLocked }]),
-          allLocked ? 'Unlock' : 'Lock'
+          allLocked ? i18n.t('layers.menu.unlock') : i18n.t('layers.menu.lock')
         )
     },
     {
-      label: allHidden ? 'Show' : 'Hide',
+      label: allHidden ? i18n.t('layers.menu.show') : i18n.t('layers.menu.hide'),
       icon: allHidden ? <Eye size={16} /> : <EyeOff size={16} />,
       onSelect: () =>
         updateLayers(
           ids.map((id) => [id, { visible: allHidden }]),
-          allHidden ? 'Show' : 'Hide'
+          allHidden ? i18n.t('layers.menu.show') : i18n.t('layers.menu.hide')
         )
     },
     'separator',
     {
-      label: 'Delete',
+      label: i18n.t('common.delete'),
       shortcut: 'Del',
       icon: <Trash2 size={16} />,
       danger: true,

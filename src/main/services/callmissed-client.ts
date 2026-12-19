@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { PLAN_TIERS, type PlanTier } from '@shared/ai/models'
 import { StudioError } from '@shared/ipc/result'
 import type { ApiCall } from './library-db'
+import { tMain } from '../i18n'
 
 export const CALLMISSED_URL = 'https://api.callmissed.com'
 /** Image generation is one synchronous request (no job polling); GPT image models can take a while. */
@@ -132,7 +133,7 @@ export class CallMissedClient {
 
   private async key(): Promise<string> {
     const key = await this.deps.getKey()
-    if (!key) throw new StudioError('API', 'Add your CallMissed API key in Settings → CallMissed first.')
+    if (!key) throw new StudioError('API', tMain('main.callmissed.noKey'))
     return key
   }
 
@@ -174,17 +175,14 @@ export class CallMissedClient {
     } catch (error) {
       if (init.signal?.aborted) {
         log(null, 'cancelled')
-        throw new StudioError('CANCELLED', 'Cancelled')
+        throw new StudioError('CANCELLED', tMain('common.cancelled'))
       }
       if (isAbort(error)) {
         log(null, 'timeout')
-        throw new StudioError(
-          'API',
-          'CallMissed did not answer in time. The request may still finish on CallMissed; check Usage → account history before trying again.'
-        )
+        throw new StudioError('API', tMain('main.callmissed.timeout'))
       }
       log(null, 'network')
-      throw new StudioError('API', 'Could not reach CallMissed. Check your internet connection.')
+      throw new StudioError('API', tMain('main.callmissed.offline'))
     }
     if (!response.ok) {
       const { code, message } = await apiError(response)
@@ -321,27 +319,23 @@ export class CallMissedClient {
     try {
       parsed = new URL(url)
     } catch {
-      throw new StudioError('INVALID_INPUT', 'Invalid image link')
+      throw new StudioError('INVALID_INPUT', tMain('main.callmissed.badLink'))
     }
     if (parsed.protocol !== 'https:')
-      throw new StudioError('INVALID_INPUT', 'Only https image links can be downloaded')
+      throw new StudioError('INVALID_INPUT', tMain('main.callmissed.httpsOnly'))
     let response: Response
     try {
       response = await this.deps.fetch(parsed, { signal: AbortSignal.timeout(DEFAULT_TIMEOUT_MS * 2) })
     } catch {
-      throw new StudioError(
-        'API',
-        'Could not download the image. The link may have expired; refresh the history.'
-      )
+      throw new StudioError('API', tMain('main.callmissed.downloadFailed'))
     }
-    if (!response.ok)
-      throw new StudioError('API', 'The image link has expired. Refresh the history and try again.')
+    if (!response.ok) throw new StudioError('API', tMain('main.callmissed.linkExpired'))
     const bytes = new Uint8Array(await response.arrayBuffer())
     if (bytes.byteLength > MAX_DOWNLOAD_BYTES)
-      throw new StudioError('API', 'The image is too large to import.')
+      throw new StudioError('API', tMain('main.callmissed.imageTooLarge'))
     const png = bytes[0] === 0x89 && bytes[1] === 0x50
     const jpeg = bytes[0] === 0xff && bytes[1] === 0xd8
-    if (!png && !jpeg) throw new StudioError('API', 'The link did not return a PNG or JPEG image.')
+    if (!png && !jpeg) throw new StudioError('API', tMain('main.callmissed.notImage'))
     return { bytes, mime: png ? 'image/png' : 'image/jpeg' }
   }
 }

@@ -1,1 +1,69 @@
-{}
+{
+  "crop": {
+    "hintPage": "拖动框或其控制点来裁剪页面",
+    "hintImage": "拖动框或其控制点来裁剪图片",
+    "cancel": "取消裁剪"
+  },
+  "background": {
+    "tooLarge": "边长超过 {{max}} px 的图片不能作为页面。",
+    "previousLayer": "原背景",
+    "undoSet": "设为背景",
+    "errorSet": "无法设置背景",
+    "layer": "背景",
+    "undoMakeLayer": "将背景转为图层",
+    "errorMakeLayer": "无法将背景转为图层"
+  },
+  "geometry": {
+    "pageSize": "页面每边必须为 {{min}}–{{max}} px。",
+    "failed": "{{action}}失败",
+    "rotateRight": "向右旋转页面",
+    "rotateLeft": "向左旋转页面",
+    "resize": "调整页面大小",
+    "cropPage": "裁剪页面",
+    "cropImage": "裁剪图片",
+    "cropFailed": "裁剪失败"
+  },
+  "select": {
+    "applying": "正在应用…",
+    "selecting": "正在选择…",
+    "refineHint": "Shift+单击添加，Alt+单击移除部分",
+    "hint": "单击一个对象，或在其周围拖出一个框",
+    "clear": "清除选择",
+    "close": "关闭魔术选择",
+    "cut": "剪切到图层",
+    "copy": "复制到图层",
+    "failed": "选择失败。",
+    "error": "无法选择该对象",
+    "analyzing": "正在分析图片…",
+    "purpose": "选择对象",
+    "downloading": "正在下载对象选择模型…",
+    "nothingFound": "那里没有找到内容。请在对象内部单击，或在其周围拖出一个框。",
+    "clickPicture": "单击图片以选择内容。",
+    "undoCopy": "将对象复制到图层",
+    "undoCut": "将对象剪切到图层",
+    "undoRemove": "移除对象",
+    "pictureChanged": "图片已更改，选择已清除。请重新选择对象。",
+    "layerName": "对象"
+  },
+  "eraser": {
+    "erasing": "正在擦除…",
+    "hint": "涂抹要移除的内容",
+    "close": "关闭橡皮擦",
+    "size": "大小",
+    "bestTitle": "最佳效果（已安装时使用高质量橡皮擦）",
+    "fastTitle": "即时填充，适合纯色背景",
+    "best": "最佳",
+    "fast": "快速",
+    "undo": "擦除",
+    "error": "无法擦除",
+    "qualityTip": "提示：在设置中安装高质量橡皮擦，移除内容后的背景会更干净。"
+  },
+  "removeBg": {
+    "working": "正在移除背景…",
+    "purpose": "移除背景",
+    "downloading": "正在下载背景移除模型…",
+    "noSubject": "没有找到可保留的清晰主体。",
+    "layerName": "主体",
+    "undo": "移除背景"
+  }
+}

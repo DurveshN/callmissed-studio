@@ -1,6 +1,7 @@
 import type { ImageLayer } from '@shared/document/model'
 import { rectCorners, type Point } from '@shared/geometry/rotated-rect'
 import { newImageLayer } from '../document/factories'
+import { i18n } from '../../i18n'
 import { writeAsset } from '../raster/raster-edit'
 import { encodePng, type RasterSnapshot } from '../raster/raster-target'
 import type { DetectedLine } from './detect-store'
@@ -40,7 +41,9 @@ export async function liftedLayers(
     layers.push(
       newImageLayer(
         assetId,
-        lines.length > 1 ? `Handwriting ${n + 1}` : 'Handwriting',
+        lines.length > 1
+          ? i18n.t('detect.layers.handwritingNumbered', { number: n + 1 })
+          : i18n.t('detect.layers.handwriting'),
         {
           x: tl.x,
           y: tl.y,

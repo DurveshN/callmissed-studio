@@ -1,1 +1,94 @@
-{}
+{
+  "geometry": {
+    "heading": "Position & size",
+    "x": "X",
+    "y": "Y",
+    "length": "Length",
+    "width": "Width",
+    "height": "Height",
+    "rotation": "Rotation",
+    "opacity": "Opacity"
+  },
+  "undo": {
+    "move": "Move",
+    "resize": "Resize",
+    "rotate": "Rotate",
+    "editText": "Edit text",
+    "changeFont": "Change font",
+    "fontSize": "Font size",
+    "fontWeight": "Font weight",
+    "textColor": "Text color",
+    "alignText": "Align text"
+  },
+  "text": {
+    "heading": "Text",
+    "content": "Content",
+    "font": "Font",
+    "size": "Size",
+    "weight": "Weight",
+    "lineHeight": "Line height",
+    "color": "Color",
+    "align": {
+      "left": "Align left",
+      "center": "Align center",
+      "right": "Align right"
+    },
+    "italic": "Italic"
+  },
+  "weights": {
+    "100": "Thin",
+    "300": "Light",
+    "400": "Regular",
+    "500": "Medium",
+    "600": "Semibold",
+    "700": "Bold",
+    "900": "Black"
+  },
+  "shape": {
+    "heading": "Appearance",
+    "fill": "Fill",
+    "hasFill": "Has fill",
+    "fillColor": "Fill color",
+    "stroke": "Stroke",
+    "hasStroke": "Has stroke",
+    "strokeColor": "Stroke color",
+    "strokeWidth": "Stroke width"
+  },
+  "document": {
+    "heading": "Document",
+    "name": "Name",
+    "source": "Source",
+    "pageSize": "Page size",
+    "pages": "Pages"
+  },
+  "arrange": {
+    "heading": "Arrange"
+  },
+  "page": {
+    "heading": "Page",
+    "rotateLeft": "Rotate page left",
+    "rotateRight": "Rotate page right",
+    "crop": "Crop page",
+    "detachHint": "Move the page picture to a layer you can move and resize, over a blank page",
+    "detach": "Make background a layer"
+  },
+  "multi": {
+    "selected_one": "{{count}} layer selected",
+    "selected_other": "{{count}} layers selected",
+    "delete": "Delete selected"
+  },
+  "image": {
+    "heading": "Image",
+    "crop": "Crop image",
+    "setAsBackgroundHint": "Make this image the page; the current background becomes a layer",
+    "setAsBackground": "Set as background"
+  },
+  "adjust": {
+    "heading": "Adjust",
+    "brightness": "Brightness",
+    "contrast": "Contrast",
+    "saturation": "Saturation",
+    "reset": "Reset",
+    "undo": "Adjust"
+  }
+}

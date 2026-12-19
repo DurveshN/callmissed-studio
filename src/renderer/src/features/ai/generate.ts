@@ -3,6 +3,7 @@ import { PREFERRED_AI_MODEL, sizeFor } from '@shared/ai/models'
 import type { Generation } from '@shared/document/model'
 import { call } from '../../lib/ipc'
 import { notify } from '../../ui/notify'
+import { i18n } from '../../i18n'
 import { selectActivePage, useDocumentStore } from '../document/store'
 import { renderActivePage } from '../export/render-page'
 import { modelById } from './ai-models'
@@ -88,13 +89,9 @@ export async function generate(prompt: string): Promise<void> {
       d.generations = [...(d.generations ?? []), ...records]
     })
     useGenerate.setState({ latest: records.at(-1)?.id ?? null })
-    notify.info(
-      records.length === 1
-        ? 'Your AI result is ready in the AI tab.'
-        : `${records.length} AI results are ready in the AI tab.`
-    )
+    notify.info(i18n.t('ai.generate.ready', { count: records.length }))
   } catch (error) {
-    if ((error as { code?: unknown }).code !== 'CANCELLED') notify.error(error, 'Generation failed')
+    if ((error as { code?: unknown }).code !== 'CANCELLED') notify.error(error, i18n.t('ai.generate.failed'))
   } finally {
     useGenerate.setState({ running: null })
   }

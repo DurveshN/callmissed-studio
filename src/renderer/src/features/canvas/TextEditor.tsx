@@ -1,3 +1,4 @@
+import { i18n } from '../../i18n'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { TextLayer } from '@shared/document/model'
 import { deleteLayers, updateLayer } from '../document/layer-ops'
@@ -38,7 +39,7 @@ export function TextEditor({ layer }: Props) {
     useToolStore.getState().editText(null)
     if (!commit) return
     if (value.trim() === '') deleteLayers([layer.id])
-    else if (value !== layer.text) updateLayer(layer.id, { text: value }, 'Edit text')
+    else if (value !== layer.text) updateLayer(layer.id, { text: value }, i18n.t('inspector.undo.editText'))
   }
 
   return (

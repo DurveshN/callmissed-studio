@@ -1,4 +1,5 @@
 import { Eraser } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import ui from '../../ui/ui.module.css'
 import { FloatingBar, floatingBarStyles as styles } from '../../ui/FloatingBar'
 import { useToolStore } from '../tools/tool-store'
@@ -6,6 +7,7 @@ import { BRUSH_SIZES, useEraserStore } from './eraser'
 
 /** Brush size and fill quality while the Eraser tool is active. */
 export function EraserBar() {
+  const { t } = useTranslation()
   const tool = useToolStore((s) => s.tool)
   const { size, quality, status, progress } = useEraserStore()
   if (tool !== 'erase') return null
@@ -14,16 +16,16 @@ export function EraserBar() {
     <FloatingBar
       testId="eraser-bar"
       status={status}
-      text={busy ? 'Erasing…' : 'Paint over what to remove'}
+      text={busy ? t('objects.eraser.erasing') : t('objects.eraser.hint')}
       icon={<Eraser size={16} />}
       busy={busy}
       progress={progress}
       onClose={() => useToolStore.getState().setTool('select')}
-      closeLabel="Close Eraser"
+      closeLabel={t('objects.eraser.close')}
     >
       <span className={styles.divider} />
       <label className={styles.label} htmlFor="brush-size">
-        Size
+        {t('objects.eraser.size')}
       </label>
       <input
         id="brush-size"
@@ -40,14 +42,10 @@ export function EraserBar() {
           key={q}
           className={`${ui.button} ${styles.segment}`}
           aria-pressed={quality === q}
-          title={
-            q === 'auto'
-              ? 'Best result (uses the High-quality eraser when installed)'
-              : 'Instant fill, best on plain backgrounds'
-          }
+          title={q === 'auto' ? t('objects.eraser.bestTitle') : t('objects.eraser.fastTitle')}
           onClick={() => useEraserStore.setState({ quality: q })}
         >
-          {q === 'auto' ? 'Best' : 'Fast'}
+          {q === 'auto' ? t('objects.eraser.best') : t('objects.eraser.fast')}
         </button>
       ))}
     </FloatingBar>

@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { PREFERRED_AI_MODEL, type AiModel, type AiModelList } from '@shared/ai/models'
 import { call } from '../../lib/ipc'
 import { notify } from '../../ui/notify'
+import { i18n } from '../../i18n'
 import { useGenerate } from './generate'
 
 interface ModelsState {
@@ -31,7 +32,7 @@ export async function loadAiModels(refresh = false): Promise<void> {
     useAiModels.setState({ list })
     pickModel(list.models)
   } catch (error) {
-    notify.error(error, 'Could not load the image models')
+    notify.error(error, i18n.t('ai.picker.loadError'))
   } finally {
     useAiModels.setState({ loading: false })
   }

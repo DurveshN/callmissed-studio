@@ -1,1 +1,12 @@
-{}
+{
+  "errors": {
+    "INVALID_JOB": "The task could not be run.",
+    "MODEL_MISSING": "The AI model is not installed. Download it in Settings.",
+    "MODEL_LOAD_FAILED": "The AI model could not be loaded.",
+    "CANCELLED": "Cancelled",
+    "NOT_PREPARED": "The picture was not ready. Try again.",
+    "WORKER_RESTARTED": "The AI engine restarted. Try again.",
+    "WORKER_UNAVAILABLE": "The AI engine is not running. Restart the app.",
+    "INTERNAL": "The AI engine hit an unexpected error."
+  }
+}

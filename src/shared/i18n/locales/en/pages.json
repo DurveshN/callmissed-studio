@@ -1,1 +1,43 @@
-{}
+{
+  "navigator": {
+    "label": "Pages",
+    "previous": "Previous page (Page Up)",
+    "next": "Next page (Page Down)",
+    "position": "Page {{page}} of {{count}}"
+  },
+  "menu": {
+    "insertAfter": "Insert PDF or images after",
+    "blankAfter": "Add blank page after",
+    "duplicate": "Duplicate page",
+    "moveToStart": "Move to start",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "moveToEnd": "Move to end",
+    "rotateLeft": "Rotate left",
+    "rotateRight": "Rotate right",
+    "delete": "Delete page"
+  },
+  "panel": {
+    "insertTitle": "Insert the pages of PDFs or images after the current page",
+    "insert": "Insert PDF / images",
+    "blankTitle": "Add a blank page after the current page",
+    "blank": "Blank page",
+    "hint": "Drag pages to reorder. Right-click a page for more.",
+    "page": "Page {{page}}",
+    "actions": "Page {{page}} actions"
+  },
+  "undo": {
+    "move": "Move page",
+    "delete": "Delete page",
+    "blank": "Add blank page",
+    "duplicate": "Duplicate page",
+    "insert_one": "Insert page",
+    "insert_other": "Insert {{count}} pages"
+  },
+  "inserted_one": "Inserted {{count}} page",
+  "inserted_other": "Inserted {{count}} pages",
+  "errors": {
+    "add": "Could not add a page",
+    "insert": "Could not insert the pages"
+  }
+}

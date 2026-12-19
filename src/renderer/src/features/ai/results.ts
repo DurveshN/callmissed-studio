@@ -2,6 +2,7 @@ import type { Generation, StudioDocument } from '@shared/document/model'
 import { call } from '../../lib/ipc'
 import { confirm } from '../../ui/confirm'
 import { attempt, notify } from '../../ui/notify'
+import { i18n } from '../../i18n'
 import { loadAssetImage } from '../assets/asset-cache'
 import { newImageLayer } from '../document/factories'
 import { addLayer } from '../document/layer-ops'
@@ -20,7 +21,7 @@ export function applyAsPage(generation: Generation): Promise<void> {
     if (!doc || !docId || !page) return
     const image = await loadAssetImage(docId, generation.assetId)
     const height = Math.round((page.width * image.naturalHeight) / image.naturalWidth)
-    useDocumentStore.getState().commit('Use AI result as page', (d) => {
+    useDocumentStore.getState().commit(i18n.t('ai.results.undoUseAsPage'), (d) => {
       const target = d.pages.find((p) => p.id === page.id)
       if (!target) return
       target.background = { kind: 'image', assetId: generation.assetId }
@@ -30,7 +31,7 @@ export function applyAsPage(generation: Generation): Promise<void> {
       delete target.adjustments
     })
     useCompare.setState({ generationId: null })
-  }, 'Could not use the result')
+  }, i18n.t('ai.results.useError'))
 }
 
 /** Adds an AI result as an image layer fitted over the current page. One undo step. */
@@ -46,13 +47,13 @@ export function addAsLayer(generation: Generation): Promise<void> {
     addLayer(
       newImageLayer(
         generation.assetId,
-        'AI result',
+        i18n.t('ai.results.layerName'),
         { x: (page.width - width) / 2, y: (page.height - height) / 2, width, height },
         'ai'
       ),
-      'Add AI result'
+      i18n.t('ai.results.undoAddLayer')
     )
-  }, 'Could not add the result')
+  }, i18n.t('ai.results.addError'))
 }
 
 /** Saves the result's picture as a file. */
@@ -67,8 +68,8 @@ export function exportResult(generation: Generation): Promise<void> {
       suggestedName: `${doc.name}-ai`,
       format: jpeg ? 'jpeg' : 'png'
     })
-    if (path) notify.info('Exported')
-  }, 'Export failed')
+    if (path) notify.info(i18n.t('ai.results.exported'))
+  }, i18n.t('ai.results.exportError'))
 }
 
 /** Whether anything in the document (a page, patch or layer) shows `assetId`. */
@@ -84,11 +85,11 @@ function inUse(doc: StudioDocument, assetId: string): boolean {
 /** Removes a result from the AI tab (after asking: it was paid for). */
 export async function deleteResult(generation: Generation): Promise<void> {
   const choice = await confirm({
-    title: 'Delete this AI result?',
-    message: 'It will be removed from this project. This cannot be undone.',
+    title: i18n.t('ai.results.deleteTitle'),
+    message: i18n.t('ai.results.deleteMessage'),
     choices: [
-      { id: 'delete', label: 'Delete' },
-      { id: 'cancel', label: 'Cancel' }
+      { id: 'delete', label: i18n.t('common.delete') },
+      { id: 'cancel', label: i18n.t('common.cancel') }
     ] as const,
     cancel: 'cancel'
   })

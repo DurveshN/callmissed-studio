@@ -7,6 +7,7 @@ import fontkit from '@cantoo/fontkit'
 import { fontByFamily, type FontFile } from '@shared/fonts/catalog'
 import type { DocumentFace } from '@shared/document/model'
 import { StudioError } from '@shared/ipc/result'
+import { tMain } from '../i18n'
 
 /** A font face file for drawing text in a PDF. */
 export interface ResolvedFont {
@@ -157,10 +158,7 @@ export async function resolveAddedFace(
   const face = [...pool].sort((a, b) => Math.abs(drawn(a) - weight) - Math.abs(drawn(b) - weight))[0]
   if (!face) return null
   if (!face.embeddable) {
-    throw new StudioError(
-      'INVALID_INPUT',
-      `“${family}” does not allow embedding in PDFs. Choose another font for that text.`
-    )
+    throw new StudioError('INVALID_INPUT', tMain('main.fonts.noEmbedding', { family }))
   }
   const bytes = await read(face.assetId)
   const faceWeight = drawn(face)

@@ -1,5 +1,6 @@
 import type { ImageLayer, StudioDocument } from '@shared/document/model'
 import { notify } from '../../ui/notify'
+import { i18n } from '../../i18n'
 import { adjustmentsOf } from '../adjust/adjust-ops'
 import { selectActivePage, useDocumentStore } from '../document/store'
 import { MlError, runJob } from '../ml/ml-client'
@@ -31,8 +32,8 @@ let queue: Promise<void> = Promise.resolve()
 
 function enqueue(work: () => Promise<void>): void {
   queue = queue.then(work).catch((error: unknown) => {
-    useSelectStore.setState({ status: 'error', progress: null, message: 'Selection failed.' })
-    notify.error(error, 'Could not select the object')
+    useSelectStore.setState({ status: 'error', progress: null, message: i18n.t('objects.select.failed') })
+    notify.error(error, i18n.t('objects.select.error'))
   })
 }
 
@@ -80,15 +81,20 @@ async function prepare(target: RasterTarget): Promise<RasterSnapshot | null> {
   if (prepared && sameTarget(prepared.snap.target, target) && prepared.version === version)
     return prepared.snap
   prepared = null
-  useSelectStore.setState({ ...initialSelect, status: 'preparing', target, message: 'Analyzing the image…' })
-  const ready = await ensureModel('segment', 'Selecting objects', (progress) =>
-    useSelectStore.setState({ progress, message: 'Downloading the object selection model…' })
+  useSelectStore.setState({
+    ...initialSelect,
+    status: 'preparing',
+    target,
+    message: i18n.t('objects.select.analyzing')
+  })
+  const ready = await ensureModel('segment', i18n.t('objects.select.purpose'), (progress) =>
+    useSelectStore.setState({ progress, message: i18n.t('objects.select.downloading') })
   )
   if (!ready) {
     reset()
     return null
   }
-  useSelectStore.setState({ progress: null, message: 'Analyzing the image…' })
+  useSelectStore.setState({ progress: null, message: i18n.t('objects.select.analyzing') })
   const snap = await snapshot(doc, target)
   const key = crypto.randomUUID()
   const { width, height, data } = snap.image
@@ -118,7 +124,7 @@ async function decode(target: RasterTarget, points: PromptPoint[], box: PromptBo
   useSelectStore.setState({
     status: 'ready',
     mask: result.mask,
-    message: result.mask ? null : 'Nothing found there. Click inside the object, or drag a box around it.'
+    message: result.mask ? null : i18n.t('objects.select.nothingFound')
   })
 }
 
@@ -143,7 +149,7 @@ export function selectAt(p: Point, mode: 'new' | 'add' | 'subtract'): void {
     const at = snap.fromPage(p)
     if (!inside(snap, at)) {
       if (!refine)
-        useSelectStore.setState({ status: 'ready', message: 'Click on the picture to select something.' })
+        useSelectStore.setState({ status: 'ready', message: i18n.t('objects.select.clickPicture') })
       return
     }
     const point: PromptPoint = { x: at.x, y: at.y, label: mode === 'subtract' ? 0 : 1 }
@@ -171,11 +177,15 @@ export function selectBox(a: Point, b: Point): void {
 
 export type ObjectAction = 'copy' | 'cut' | 'delete'
 
-const LABELS: Record<ObjectAction, string> = {
-  copy: 'Copy object to layer',
-  cut: 'Cut object to layer',
-  delete: 'Remove object'
-}
+/** Undo labels, resolved when the change is made (in the language shown then). */
+const label = (action: ObjectAction): string =>
+  i18n.t(
+    action === 'copy'
+      ? 'objects.select.undoCopy'
+      : action === 'cut'
+        ? 'objects.select.undoCut'
+        : 'objects.select.undoRemove'
+  )
 
 /** Copies the selected object to a new layer, cuts it out (filling the hole), or removes it. */
 export function applySelection(action: ObjectAction): void {
@@ -186,7 +196,7 @@ export function applySelection(action: ObjectAction): void {
     const { snap } = prepared
     if (rasterVersion(doc, snap.target) !== prepared.version) {
       reset()
-      notify.info('The picture changed, so the selection was cleared. Select the object again.')
+      notify.info(i18n.t('objects.select.pictureChanged'))
       return
     }
     const { width, height, data } = snap.image
@@ -195,7 +205,13 @@ export function applySelection(action: ObjectAction): void {
     let layer: ImageLayer | null = null
     if (action !== 'delete') {
       const soft = featherMask(mask, width, height)
-      layer = await cutoutLayer(docId, snap, cutoutPixels(data, width, soft), soft, 'Object')
+      layer = await cutoutLayer(
+        docId,
+        snap,
+        cutoutPixels(data, width, soft),
+        soft,
+        i18n.t('objects.select.layerName')
+      )
     }
     let write: RasterApply | null = null
     let method: 'lama' | 'telea' | null = null
@@ -211,7 +227,7 @@ export function applySelection(action: ObjectAction): void {
     }
 
     const target = snap.target
-    useDocumentStore.getState().commit(LABELS[action], (d) => {
+    useDocumentStore.getState().commit(label(action), (d) => {
       const at = write ? write(d) : indexAbove(d, target)
       if (!layer) return
       // The cut-out looks exactly like the picture it came from.

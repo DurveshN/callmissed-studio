@@ -1,1 +1,19 @@
-{}
+{
+  "menu": {
+    "setAsBackground": "Set as background",
+    "lock": "Lock",
+    "unlock": "Unlock",
+    "show": "Show",
+    "hide": "Hide"
+  },
+  "undo": {
+    "rename": "Rename layer",
+    "lock": "Lock layer",
+    "unlock": "Unlock layer",
+    "hide": "Hide layer",
+    "show": "Show layer"
+  },
+  "deleteLayer": "Delete layer",
+  "empty": "No layers yet. Add text, shapes or images from the toolbar.",
+  "background": "Background"
+}

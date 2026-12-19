@@ -1,5 +1,6 @@
 import { Loader2, X } from 'lucide-react'
 import type { ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import ui from './ui.module.css'
 import styles from './FloatingBar.module.css'
 
@@ -29,6 +30,7 @@ export function FloatingBar({
   onClose,
   closeLabel
 }: Props) {
+  const { t } = useTranslation()
   return (
     <div className={styles.bar} role="status" data-testid={testId} data-status={status}>
       {busy ? <Loader2 size={16} className={styles.spin} /> : icon}
@@ -38,7 +40,7 @@ export function FloatingBar({
       )}
       {children}
       {onClose && (
-        <button className={ui.iconButton} aria-label={closeLabel ?? 'Close'} onClick={onClose}>
+        <button className={ui.iconButton} aria-label={closeLabel ?? t('common.close')} onClick={onClose}>
           <X size={16} />
         </button>
       )}

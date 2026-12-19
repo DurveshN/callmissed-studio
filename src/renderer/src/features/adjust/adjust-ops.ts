@@ -1,3 +1,4 @@
+import { i18n } from '../../i18n'
 import type { Draft } from 'immer'
 import type { Adjustments, StudioDocument } from '@shared/document/model'
 import { useDocumentStore } from '../document/store'
@@ -18,7 +19,7 @@ export function adjustmentsOf(
 /** Sets the adjustments of a page picture or image layer; slider drags with `coalesceKey` are one undo step. */
 export function setAdjustments(target: RasterTarget, adjustments: Adjustments, coalesceKey?: string): void {
   useDocumentStore.getState().commit(
-    'Adjust',
+    i18n.t('inspector.adjust.undo'),
     (d) => {
       const page = d.pages.find((p) => p.id === target.pageId)
       const owner =

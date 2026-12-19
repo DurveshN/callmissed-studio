@@ -3,6 +3,7 @@ import { StudioDocument } from '@shared/document/model'
 import { History } from '@shared/document/history'
 import { Manifest, migrateDocument, ProjectFiles, SCHEMA_VERSION } from '@shared/project/format'
 import { StudioError } from '@shared/ipc/result'
+import { tMain } from '../i18n'
 
 export interface ProjectContents {
   manifest: Manifest
@@ -48,36 +49,36 @@ export function unpackProject(bytes: Uint8Array): ProjectContents {
         if (!ALLOWED.has(file.name) && !ASSET_NAME.test(file.name)) return false
         total += file.originalSize
         if (file.originalSize > MAX_ENTRY_BYTES || total > MAX_TOTAL_BYTES) {
-          throw new StudioError('INVALID_INPUT', 'Project file is too large or corrupted')
+          throw new StudioError('INVALID_INPUT', tMain('main.project.tooLarge'))
         }
         return true
       }
     })
   } catch (error) {
     if (error instanceof StudioError) throw error
-    throw new StudioError('INVALID_INPUT', 'Not a valid CallMissed Studio project')
+    throw new StudioError('INVALID_INPUT', tMain('main.project.notProject'))
   }
 
   const readJson = (name: string): unknown => {
     const entry = entries[name]
-    if (!entry) throw new StudioError('INVALID_INPUT', `Project is missing ${name}`)
+    if (!entry) throw new StudioError('INVALID_INPUT', tMain('main.project.missingEntry', { name }))
     try {
       return JSON.parse(strFromU8(entry))
     } catch {
-      throw new StudioError('INVALID_INPUT', `Project ${name} is corrupted`)
+      throw new StudioError('INVALID_INPUT', tMain('main.project.corruptEntry', { name }))
     }
   }
 
   const manifest = Manifest.safeParse(readJson(ProjectFiles.manifest))
-  if (!manifest.success) throw new StudioError('INVALID_INPUT', 'Project manifest is invalid')
+  if (!manifest.success) throw new StudioError('INVALID_INPUT', tMain('main.project.badManifest'))
   if (manifest.data.schemaVersion > SCHEMA_VERSION) {
-    throw new StudioError('INVALID_INPUT', 'This project was saved by a newer version of CallMissed Studio')
+    throw new StudioError('INVALID_INPUT', tMain('main.project.newerVersion'))
   }
 
   const document = StudioDocument.safeParse(
     migrateDocument(readJson(ProjectFiles.document), manifest.data.schemaVersion)
   )
-  if (!document.success) throw new StudioError('INVALID_INPUT', 'Project document is invalid')
+  if (!document.success) throw new StudioError('INVALID_INPUT', tMain('main.project.badDocument'))
 
   // Undo history is a convenience; an unreadable one is dropped rather than failing the open.
   const history = entries[ProjectFiles.history] ? History.safeParse(readJson(ProjectFiles.history)) : null

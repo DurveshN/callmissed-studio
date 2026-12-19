@@ -1,23 +1,16 @@
 import { Check, ChevronUp, RefreshCw } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { AiModel } from '@shared/ai/models'
 import { useSettingsUi } from '../settings/settings-ui'
 import { useAiKey } from './ai-key'
 import { loadAiModels, useAiModels } from './ai-models'
 import { useGenerate } from './generate'
+import { ago, formatNumber } from './format'
 import styles from './PromptBar.module.css'
 
-const PLAN_LABEL = { free: 'Free plan', starter: 'Starter+', pro: 'Pro+', enterprise: 'Enterprise' } as const
-
-function updated(iso: string): string {
-  const minutes = Math.round((Date.now() - new Date(iso).getTime()) / 60_000)
-  if (minutes < 1) return 'just now'
-  if (minutes < 60) return `${minutes} min ago`
-  if (minutes < 60 * 24) return `${Math.round(minutes / 60)} h ago`
-  return new Date(iso).toLocaleDateString()
-}
-
 function ModelOption({ model, selected, onPick }: { model: AiModel; selected: boolean; onPick(): void }) {
+  const { t } = useTranslation()
   return (
     <li>
       <button
@@ -32,17 +25,21 @@ function ModelOption({ model, selected, onPick }: { model: AiModel; selected: bo
       >
         <span className={styles.optionHead}>
           <strong>{model.name}</strong>
-          <span className={styles.optionPrice}>{model.credits} credits / image</span>
+          <span className={styles.optionPrice}>
+            {t('ai.picker.perImage', { count: model.credits, credits: formatNumber(model.credits) })}
+          </span>
           {selected && <Check size={16} className={styles.check} />}
         </span>
         <span className={styles.optionMeta}>
           <span>{model.provider}</span>
           {model.minPlan && (
             <span className={styles.badge} data-plan={model.minPlan}>
-              {PLAN_LABEL[model.minPlan]}
+              {t(`ai.plans.${model.minPlan}`)}
             </span>
           )}
-          {!model.available && <span className={styles.badgeWarn}>{model.note ?? 'Unavailable'}</span>}
+          {!model.available && (
+            <span className={styles.badgeWarn}>{model.note ?? t('ai.picker.unavailable')}</span>
+          )}
         </span>
         {model.description && <span className={styles.optionText}>{model.description}</span>}
       </button>
@@ -52,6 +49,7 @@ function ModelOption({ model, selected, onPick }: { model: AiModel; selected: bo
 
 /** The model button and its list: the image models CallMissed offers for this key, with prices. */
 export function ModelPicker({ disabled }: { disabled: boolean }) {
+  const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const configured = useAiKey((s) => s.configured)
@@ -86,24 +84,24 @@ export function ModelPicker({ disabled }: { disabled: boolean }) {
         className={styles.pickerButton}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label="AI model"
+        aria-label={t('ai.picker.label')}
         disabled={disabled}
         onClick={() => setOpen((o) => !o)}
       >
         <span className={styles.pickerName}>
-          {current?.name ?? (loading ? 'Loading models…' : 'Choose a model')}
+          {current?.name ?? (loading ? t('ai.picker.loading') : t('ai.picker.choose'))}
         </span>
         <ChevronUp size={14} className={styles.chevron} data-open={open} />
       </button>
       {open && (
         <div className={styles.popover} data-testid="model-picker">
           <div className={styles.popoverHead}>
-            <span>Image models for your key</span>
+            <span>{t('ai.picker.heading')}</span>
             <button
               type="button"
               className={styles.refresh}
-              title="Fetch the models again from CallMissed"
-              aria-label="Refresh models"
+              title={t('ai.picker.refreshTitle')}
+              aria-label={t('ai.picker.refresh')}
               disabled={loading}
               onClick={() => void loadAiModels(true)}
             >
@@ -112,7 +110,7 @@ export function ModelPicker({ disabled }: { disabled: boolean }) {
           </div>
           {!configured ? (
             <div className={styles.popoverEmpty}>
-              <p>Add your CallMissed API key to see the models it can use.</p>
+              <p>{t('ai.picker.noKey')}</p>
               <button
                 type="button"
                 className={styles.linkButton}
@@ -121,15 +119,13 @@ export function ModelPicker({ disabled }: { disabled: boolean }) {
                   useSettingsUi.getState().setOpen(true)
                 }}
               >
-                Open Settings
+                {t('ai.picker.openSettings')}
               </button>
             </div>
           ) : !list || list.models.length === 0 ? (
-            <p className={styles.popoverEmpty}>
-              {loading ? 'Loading models…' : 'No image-editing models were found.'}
-            </p>
+            <p className={styles.popoverEmpty}>{loading ? t('ai.picker.loading') : t('ai.picker.none')}</p>
           ) : (
-            <ul role="listbox" aria-label="AI models" className={styles.options}>
+            <ul role="listbox" aria-label={t('ai.picker.listLabel')} className={styles.options}>
               {list.models.map((m) => (
                 <ModelOption
                   key={m.id}
@@ -145,8 +141,8 @@ export function ModelPicker({ disabled }: { disabled: boolean }) {
           )}
           {list && (
             <p className={styles.popoverFoot}>
-              From CallMissed · updated {updated(list.fetchedAt)}
-              {list.keyChecked ? '' : ' · not checked against your key'}
+              {t('ai.picker.updated', { when: ago(list.fetchedAt) })}
+              {list.keyChecked ? '' : ` · ${t('ai.picker.notChecked')}`}
             </p>
           )}
         </div>

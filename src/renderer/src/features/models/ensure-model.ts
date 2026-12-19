@@ -1,10 +1,11 @@
 import type { ModelId } from '@shared/ml/models'
 import { confirm } from '../../ui/confirm'
-import { formatBytes, modelActions, useModelsStore } from './models-store'
+import { i18n } from '../../i18n'
+import { formatBytes, modelActions, packName, useModelsStore } from './models-store'
 
 /**
- * Resolves true once model `id` is installed, offering to download it first (`purpose` completes
- * "… needs the X model", e.g. "Detecting text"). `onDownload` receives download progress 0..1.
+ * Resolves true once model `id` is installed, offering to download it first (`purpose`, already
+ * translated, completes "… needs the X model", e.g. "Detecting text"). `onDownload` receives download progress 0..1.
  * False if the user declines or the download fails.
  */
 export async function ensureModel(
@@ -15,13 +16,17 @@ export async function ensureModel(
   const status = () => useModelsStore.getState().statuses.find((s) => s.id === id)
   const current = status()
   if (current?.state === 'installed') return true
-  const name = current?.name ?? 'AI'
+  const name = current ? packName(current) : i18n.t('models.ensure.anyModel')
   const choice = await confirm({
-    title: `Download ${name.toLowerCase()}?`,
-    message: `${purpose} needs the ${name} model (about ${formatBytes(current?.totalBytes ?? 0)}). It is downloaded once and then works offline.`,
+    title: i18n.t('models.ensure.title', { name: name.toLowerCase() }),
+    message: i18n.t('models.ensure.message', {
+      purpose,
+      name,
+      size: formatBytes(current?.totalBytes ?? 0)
+    }),
     choices: [
-      { id: 'download', label: 'Download' },
-      { id: 'cancel', label: 'Cancel' }
+      { id: 'download', label: i18n.t('models.download') },
+      { id: 'cancel', label: i18n.t('common.cancel') }
     ] as const,
     cancel: 'cancel'
   })

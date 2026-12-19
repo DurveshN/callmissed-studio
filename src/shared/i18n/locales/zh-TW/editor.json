@@ -1,1 +1,74 @@
-{}
+{
+  "tools": {
+    "select": "選取",
+    "hand": "手形",
+    "text": "文字",
+    "rect": "矩形",
+    "ellipse": "橢圓",
+    "line": "直線",
+    "magic": "魔術選取 — 點一下物件",
+    "erase": "橡皮擦 — 塗抹要移除的內容",
+    "crop": "裁切 — 所選影像或整個頁面"
+  },
+  "topBar": {
+    "open": "開啟… (Ctrl+O)",
+    "save": "儲存 (Ctrl+S)",
+    "export": "匯出 (Ctrl+E)",
+    "unsaved": "有未儲存的變更",
+    "tools": "工具",
+    "withKey": "{{label}} ({{key}})",
+    "insertImage": "插入影像 (I)",
+    "detectText": "偵測文字 (D) — 所選影像或整個頁面",
+    "removeBackground": "移除背景 — 所選影像或整個頁面",
+    "undo": "復原 {{label}} (Ctrl+Z)",
+    "redo": "取消復原 {{label}} (Ctrl+Y)",
+    "zoomOut": "縮小 (Ctrl+-)",
+    "actualSize": "實際大小 (Ctrl+1)",
+    "zoomIn": "放大 (Ctrl+=)",
+    "fit": "符合螢幕 (Ctrl+0)",
+    "settings": "設定",
+    "close": "關閉文件"
+  },
+  "tabs": {
+    "inspector": "屬性",
+    "layers": "圖層",
+    "pages": "頁面",
+    "pagesCount": "頁面 ({{n}})",
+    "ai": "AI",
+    "aiCount": "AI ({{n}})"
+  },
+  "unsaved": {
+    "title": "有未儲存的變更",
+    "message": "要先儲存對「{{name}}」的變更嗎？",
+    "document": "文件",
+    "discard": "不儲存"
+  },
+  "commands": {
+    "openFailed": "無法開啟檔案",
+    "recoverFailed": "無法復原文件",
+    "saved": "已儲存",
+    "saveFailed": "無法儲存專案",
+    "insertImage": "插入影像",
+    "insertImageFailed": "無法插入影像",
+    "exported": "已匯出",
+    "exportFailed": "匯出失敗",
+    "searchablePurpose": "讓掃描頁面可供搜尋",
+    "exportingPdf": "正在匯出 PDF…",
+    "preparingPage": "正在準備第 {{done}} 頁，共 {{total}} 頁…",
+    "writingPdf": "正在寫入 PDF…"
+  },
+  "undo": {
+    "addLayer": "新增{{name}}",
+    "deleteLayers_other": "刪除 {{count}} 個圖層",
+    "copyName": "{{name}} 複本",
+    "reorderLayers": "調整圖層順序",
+    "nudge": "微調位置",
+    "renameDocument": "重新命名文件"
+  },
+  "arrange": {
+    "front": "移到最上層",
+    "forward": "上移一層",
+    "backward": "下移一層",
+    "back": "移到最下層"
+  }
+}

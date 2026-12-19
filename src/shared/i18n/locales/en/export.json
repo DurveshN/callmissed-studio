@@ -1,1 +1,22 @@
-{}
+{
+  "dialog": {
+    "titleDocument": "Export document",
+    "titlePage": "Export page",
+    "format": "Format",
+    "formatPdf": "PDF (text stays text)",
+    "formatPng": "PNG (lossless, transparency)",
+    "pages": "Pages",
+    "allPages_one": "All {{count}} page",
+    "allPages_other": "All {{count}} pages",
+    "currentPage": "Current page ({{page}})",
+    "choosePages": "Choose pages…",
+    "pageNumbers": "Page numbers (1–{{count}})",
+    "rangePlaceholder": "e.g. 1-3, 5",
+    "searchable": "Make scanned pages searchable (recognizes their text)",
+    "removeReplacedTitle": "Without this, text you replaced stays in the file under the edit, where it can still be selected and searched.",
+    "removeReplaced": "Remove replaced text (edited pages become images)",
+    "size": "Size",
+    "quality": "Quality — {{quality}}%",
+    "export": "Export"
+  }
+}

@@ -2,5 +2,31 @@
   "general": {
     "heading": "General",
     "language": "Language"
+  },
+  "title": "Settings",
+  "models": {
+    "heading": "AI models",
+    "hint": "Models run on this computer. Downloads resume if interrupted."
+  },
+  "performance": {
+    "heading": "Performance",
+    "gpu": "Use GPU acceleration when available",
+    "gpuHint": "Uses DirectML on supported graphics cards and falls back to the CPU automatically. Turn off if you see rendering glitches or driver errors."
+  },
+  "callmissed": {
+    "heading": "CallMissed (AI generation)",
+    "hint": "AI generation uses your own CallMissed API key (it needs the \"image\" permission). It is stored encrypted on this PC and only sent to CallMissed. Create one in the CallMissed console.",
+    "key": "Key",
+    "test": "Test",
+    "keyLabel": "CallMissed API key",
+    "saveKey": "Save key",
+    "noSecureStorage": "Secure storage is unavailable on this PC, so a key cannot be saved safely.",
+    "checking": "Checking the key…",
+    "works": "The key works.",
+    "errors": {
+      "read": "Could not read the API key",
+      "save": "Could not save the key",
+      "remove": "Could not remove the key"
+    }
   }
 }

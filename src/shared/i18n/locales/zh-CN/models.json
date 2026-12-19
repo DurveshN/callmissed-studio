@@ -1,1 +1,59 @@
-{}
+{
+  "download": "下载",
+  "gpuUnavailable": "此设备无法使用 GPU 加速，AI 功能将在 CPU 上运行。",
+  "errors": {
+    "status": "无法读取 AI 模型状态",
+    "download": "无法开始下载",
+    "remove": "无法移除模型",
+    "settings": "无法保存设置"
+  },
+  "ensure": {
+    "anyModel": "AI",
+    "title": "下载{{name}}？",
+    "message": "{{purpose}}需要{{name}}模型（约 {{size}}）。只需下载一次，之后可离线使用。"
+  },
+  "setup": {
+    "title": "设置 AI 功能",
+    "text": "CallMissed Studio 在你的电脑上识别文字和对象——不会上传任何内容。这些模型只需下载一次，之后可离线使用。你可以稍后在设置中更改。",
+    "continueInBackground": "在后台继续",
+    "skip": "暂时跳过",
+    "downloadSize": "下载（{{size}}）"
+  },
+  "state": {
+    "missing": "未安装",
+    "queued": "等待中…",
+    "downloading": "正在下载",
+    "verifying": "正在校验…",
+    "installed": "已安装",
+    "error": "失败"
+  },
+  "row": {
+    "optional": "可选",
+    "progress": "下载进度",
+    "test": "测试",
+    "downloadNamed": "下载{{name}}",
+    "removeNamed": "移除{{name}}",
+    "deviceGpu": "GPU (DirectML)",
+    "deviceCpu": "CPU",
+    "testOk": "{{name}}运行正常——已在 {{device}} 上加载，用时 {{ms}} 毫秒。",
+    "testFailed": "无法加载{{name}}"
+  },
+  "packs": {
+    "ocr": {
+      "name": "文字识别",
+      "description": "查找并读取图片和扫描页中的文字（PaddleOCR PP-OCRv5 mobile）。"
+    },
+    "segment": {
+      "name": "对象选择",
+      "description": "选中你点击的任意对象（Meta SAM 2.1 tiny，ONNX 版本由 onnx-community 转换）。"
+    },
+    "inpaint": {
+      "name": "高质量橡皮擦",
+      "description": "逼真地填补擦除的区域（LaMa big，ONNX 版本由 Carve 导出）。未安装时使用快速的基础填充。"
+    },
+    "remove-bg": {
+      "name": "背景移除",
+      "description": "从照片中抠出主体（BiRefNet lite，ONNX 版本由 onnx-community 转换）。"
+    }
+  }
+}

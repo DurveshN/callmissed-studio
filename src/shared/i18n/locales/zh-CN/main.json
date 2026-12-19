@@ -1,1 +1,70 @@
-{}
+{
+  "unsaved": {
+    "title": "未保存的更改",
+    "message": "关闭前保存更改吗？",
+    "detail": "如果不保存，你的更改将会丢失。",
+    "save": "保存",
+    "dontSave": "不保存",
+    "cancel": "取消"
+  },
+  "filters": {
+    "openable": "图片、PDF 和项目",
+    "project": "CallMissed Studio 项目",
+    "images": "图片",
+    "pdf": "PDF",
+    "pdfsAndImages": "PDF 和图片",
+    "fonts": "字体"
+  },
+  "ai": {
+    "notOffered": "此模型不提供图片编辑功能。请刷新模型列表。",
+    "unavailable": "{{name}} 不可用：{{reason}}。",
+    "unknownReason": "原因未知",
+    "tooLarge": "页面图片对 {{name}} 来说太大了。"
+  },
+  "pdf": {
+    "chooseFirst": "请先选择 PDF 的保存位置"
+  },
+  "callmissed": {
+    "noKey": "请先在“设置 → CallMissed”中添加你的 CallMissed API 密钥。",
+    "timeout": "CallMissed 未能及时响应。请求可能仍会在 CallMissed 上完成；重试前请先查看“用量 → 账户记录”。",
+    "offline": "无法连接 CallMissed。请检查网络连接。",
+    "badLink": "图片链接无效",
+    "httpsOnly": "只能下载 https 图片链接",
+    "downloadFailed": "无法下载图片。链接可能已过期，请刷新记录。",
+    "linkExpired": "图片链接已过期。请刷新记录后重试。",
+    "imageTooLarge": "图片太大，无法导入。",
+    "notImage": "该链接返回的不是 PNG 或 JPEG 图片。",
+    "keyFormat": "这看起来不像 CallMissed API 密钥（密钥以 cm_ 开头）。",
+    "noSecureStorage": "此电脑不支持安全存储，因此无法安全地保存密钥。"
+  },
+  "project": {
+    "tooLarge": "项目文件过大或已损坏",
+    "notProject": "不是有效的 CallMissed Studio 项目",
+    "missingEntry": "项目缺少 {{name}}",
+    "corruptEntry": "项目的 {{name}} 已损坏",
+    "badManifest": "项目清单无效",
+    "newerVersion": "此项目由更新版本的 CallMissed Studio 保存",
+    "badDocument": "项目文档无效",
+    "alreadyOpen": "此项目已经打开"
+  },
+  "file": {
+    "notFound": "找不到文件",
+    "tooLarge": "文件大于 1 GB",
+    "unsupported": "不支持的文件。请打开 PNG、JPEG、WebP、GIF、BMP 或 PDF 文件。",
+    "chooseImage": "请选择 PNG、JPEG、WebP、GIF 或 BMP 图片",
+    "choosePdfOrImage": "请选择 PDF 或 PNG、JPEG、WebP、GIF、BMP 图片"
+  },
+  "fonts": {
+    "collection": "暂不支持字体集合（.ttc）。请使用单个 .ttf 或 .otf 文件。",
+    "webFont": "不支持网页字体（.woff、.woff2）。请使用 .ttf 或 .otf 文件。",
+    "notFont": "此文件不是 TrueType 或 OpenType 字体。",
+    "damaged": "此字体文件已损坏，无法读取。",
+    "noFamily": "此字体没有字体族名称。",
+    "noCharacters": "此字体没有可绘制的字符。",
+    "unreadable": "无法读取字体文件。",
+    "tooLarge": "此字体文件大于 64 MB。",
+    "alreadyAvailable": "“{{family}}”已在字体列表中。",
+    "notInLibrary": "字体库中没有该字体。",
+    "noEmbedding": "“{{family}}”不允许嵌入 PDF。请为该文本选择其他字体。"
+  }
+}

@@ -1,1 +1,96 @@
-{}
+{
+  "credits_other": "{{credits}} 點數",
+  "time": {
+    "justNow": "剛剛",
+    "minutesAgo_other": "{{count}} 分鐘前",
+    "hoursAgo_other": "{{count}} 小時前"
+  },
+  "panel": {
+    "label": "AI",
+    "results": "結果",
+    "usage": "用量",
+    "empty": "在畫布下方的輸入列中描述要做的修改。包含你編輯內容的頁面會傳送給 CallMissed，結果會顯示在這裡，可用於比較、作為頁面或新增為圖層。"
+  },
+  "results": {
+    "page": "第 {{page}} 頁",
+    "compareTitle": "與頁面比較",
+    "compare": "比較",
+    "useAsPage": "作為頁面",
+    "addAsLayer": "新增為圖層",
+    "export": "匯出",
+    "undoUseAsPage": "將 AI 結果作為頁面",
+    "useError": "無法使用該結果",
+    "layerName": "AI 結果",
+    "undoAddLayer": "新增 AI 結果",
+    "addError": "無法新增該結果",
+    "exported": "已匯出",
+    "exportError": "匯出失敗",
+    "deleteTitle": "刪除此 AI 結果？",
+    "deleteMessage": "它將從此專案中移除，且無法復原。"
+  },
+  "compare": {
+    "hint": "之前 | 之後：拖曳分隔線",
+    "close": "關閉比較"
+  },
+  "plans": {
+    "free": "免費方案",
+    "starter": "Starter+",
+    "pro": "Pro+",
+    "enterprise": "企業版"
+  },
+  "picker": {
+    "perImage_other": "每張影像 {{credits}} 點數",
+    "unavailable": "無法使用",
+    "label": "AI 模型",
+    "loading": "正在載入模型…",
+    "choose": "選擇模型",
+    "heading": "你的金鑰可用的影像模型",
+    "refreshTitle": "重新從 CallMissed 取得模型",
+    "refresh": "重新整理模型",
+    "noKey": "新增你的 CallMissed API 金鑰，即可查看它能使用的模型。",
+    "openSettings": "開啟設定",
+    "none": "找不到影像編輯模型。",
+    "listLabel": "AI 模型",
+    "updated": "來自 CallMissed · 更新於{{when}}",
+    "notChecked": "未依你的金鑰核對",
+    "loadError": "無法載入影像模型"
+  },
+  "prompt": {
+    "pageChipTitle": "此頁面（包含你的編輯）會作為要修改的影像傳送給 CallMissed",
+    "page": "第 {{page}} 頁",
+    "placeholder": "描述 AI 應如何修改此頁面 — 例如「把背景改成夕陽下的海灘」",
+    "label": "AI 提示詞",
+    "imageCount": "影像數量",
+    "images_other": "{{count}} 張影像",
+    "generating": "正在產生… {{seconds}} 秒",
+    "hint": "按 Enter 產生 · Shift+Enter 換行",
+    "costTitle": "由 CallMissed 收費（1 點數 = ₹1）",
+    "cancel": "取消產生",
+    "addKey": "新增 API 金鑰",
+    "generate": "產生"
+  },
+  "usage": {
+    "imported": "已匯入到結果",
+    "importError": "無法匯入該影像",
+    "readError": "無法讀取用量",
+    "historyError": "無法載入帳戶歷史記錄",
+    "spent": "本應用程式的花費",
+    "creditsUnit_other": "點數",
+    "imagesUnit_other": "張影像",
+    "generationsUnit_other": "次產生",
+    "failedUnit_other": "次失敗（未收費）",
+    "byModel": "{{images}} · {{credits}}",
+    "estimateNote": "點數根據 CallMissed 價格表估算（1 點數 = ₹1）。你的餘額顯示在 CallMissed 主控台中。",
+    "accountImages": "你 CallMissed 帳戶中的影像",
+    "noKey": "在設定中新增你的 API 金鑰，即可查看用它產生的影像。",
+    "show": "顯示帳戶影像",
+    "empty": "此帳戶中還沒有影像。",
+    "noPrompt": "（無提示詞）",
+    "import": "匯入",
+    "loadMore": "載入更多"
+  },
+  "generate": {
+    "ready_other": "{{count}} 個 AI 結果已在 AI 分頁中準備就緒。",
+    "failed": "產生失敗"
+  }
+}

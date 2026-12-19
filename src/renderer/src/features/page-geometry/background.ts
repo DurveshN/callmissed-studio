@@ -1,5 +1,6 @@
 import type { Page, StudioDocument } from '@shared/document/model'
 import { notify } from '../../ui/notify'
+import { i18n } from '../../i18n'
 import { loadAssetImage } from '../assets/asset-cache'
 import { newImageLayer } from '../document/factories'
 import { selectActivePage, useDocumentStore } from '../document/store'
@@ -32,25 +33,29 @@ export function setAsBackground(layerId: string): Promise<void> {
       const width = image.naturalWidth
       const height = image.naturalHeight
       if (width > MAX_PAGE_SIDE || height > MAX_PAGE_SIDE) {
-        notify.info(`Images larger than ${MAX_PAGE_SIDE} px on a side can't be the page.`)
+        notify.info(i18n.t('objects.background.tooLarge', { max: MAX_PAGE_SIDE }))
         return
       }
       cancelDetect()
       clearSelection()
       // The new page frame: the chosen layer's position, turn and scale (page units per image pixel).
       const frame = { x: chosen.x, y: chosen.y, rotation: chosen.rotation, scale: chosen.width / width }
-      const previous = newImageLayer(await pictureAsset(doc, docId, page), 'Previous background', {
-        x: 0,
-        y: 0,
-        width: page.width,
-        height: page.height
-      })
+      const previous = newImageLayer(
+        await pictureAsset(doc, docId, page),
+        i18n.t('objects.background.previousLayer'),
+        {
+          x: 0,
+          y: 0,
+          width: page.width,
+          height: page.height
+        }
+      )
       if (page.adjustments) previous.adjustments = { ...page.adjustments }
       const layers = [previous, ...page.layers.filter((l) => l.id !== layerId)].map((l) =>
         reframeLayer(l, frame)
       )
 
-      useDocumentStore.getState().commit('Set as background', (d) => {
+      useDocumentStore.getState().commit(i18n.t('objects.background.undoSet'), (d) => {
         const target = d.pages.find((p) => p.id === page.id)
         if (!target) return
         d.assets[previous.assetId] ??= { mime: 'image/png' }
@@ -64,7 +69,7 @@ export function setAsBackground(layerId: string): Promise<void> {
       })
       useDocumentStore.getState().select([])
     } catch (error) {
-      notify.error(error, 'Could not set the background')
+      notify.error(error, i18n.t('objects.background.errorSet'))
     }
   })
 }
@@ -78,7 +83,7 @@ export function detachBackground(): Promise<void> {
     try {
       cancelDetect()
       clearSelection()
-      const layer = newImageLayer(await pictureAsset(doc, docId, page), 'Background', {
+      const layer = newImageLayer(await pictureAsset(doc, docId, page), i18n.t('objects.background.layer'), {
         x: 0,
         y: 0,
         width: page.width,
@@ -88,7 +93,7 @@ export function detachBackground(): Promise<void> {
       const w = Math.round(page.width)
       const h = Math.round(page.height)
       const blank = await writeAsset(docId, await encodePng(new Uint8ClampedArray(w * h * 4).fill(255), w, h))
-      useDocumentStore.getState().commit('Make background a layer', (d) => {
+      useDocumentStore.getState().commit(i18n.t('objects.background.undoMakeLayer'), (d) => {
         const target = d.pages.find((p) => p.id === page.id)
         if (!target) return
         d.assets[layer.assetId] ??= { mime: 'image/png' }
@@ -100,7 +105,7 @@ export function detachBackground(): Promise<void> {
       })
       useDocumentStore.getState().select([layer.id])
     } catch (error) {
-      notify.error(error, 'Could not make the background a layer')
+      notify.error(error, i18n.t('objects.background.errorMakeLayer'))
     }
   })
 }

@@ -1,3 +1,4 @@
+import { i18n } from '../../i18n'
 import type { Layer } from '@shared/document/model'
 import { shiftLayers } from '../document/layer-ops'
 
@@ -5,12 +6,15 @@ export type ArrangeAction = 'front' | 'forward' | 'backward' | 'back'
 
 const DELTA: Record<ArrangeAction, number> = { front: Infinity, forward: 1, backward: -1, back: -Infinity }
 
-export const ARRANGE_ACTIONS: { action: ArrangeAction; label: string; shortcut: string }[] = [
-  { action: 'front', label: 'Bring to front', shortcut: 'Ctrl+Shift+]' },
-  { action: 'forward', label: 'Bring forward', shortcut: 'Ctrl+]' },
-  { action: 'backward', label: 'Send backward', shortcut: 'Ctrl+[' },
-  { action: 'back', label: 'Send to back', shortcut: 'Ctrl+Shift+[' }
+export const ARRANGE_ACTIONS: { action: ArrangeAction; shortcut: string }[] = [
+  { action: 'front', shortcut: 'Ctrl+Shift+]' },
+  { action: 'forward', shortcut: 'Ctrl+]' },
+  { action: 'backward', shortcut: 'Ctrl+[' },
+  { action: 'back', shortcut: 'Ctrl+Shift+[' }
 ]
+
+/** The action's name in the interface language. */
+export const arrangeLabel = (action: ArrangeAction): string => i18n.t(`editor.arrange.${action}`)
 
 /**
  * Whether the action would change anything: upward moves are no-ops when the selection already

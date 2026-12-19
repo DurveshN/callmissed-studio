@@ -1,1 +1,69 @@
-{}
+{
+  "crop": {
+    "hintPage": "拖曳方框或其控點來裁切頁面",
+    "hintImage": "拖曳方框或其控點來裁切影像",
+    "cancel": "取消裁切"
+  },
+  "background": {
+    "tooLarge": "邊長超過 {{max}} px 的影像無法作為頁面。",
+    "previousLayer": "原背景",
+    "undoSet": "設為背景",
+    "errorSet": "無法設定背景",
+    "layer": "背景",
+    "undoMakeLayer": "將背景轉為圖層",
+    "errorMakeLayer": "無法將背景轉為圖層"
+  },
+  "geometry": {
+    "pageSize": "頁面每邊必須為 {{min}}–{{max}} px。",
+    "failed": "{{action}}失敗",
+    "rotateRight": "向右旋轉頁面",
+    "rotateLeft": "向左旋轉頁面",
+    "resize": "調整頁面大小",
+    "cropPage": "裁切頁面",
+    "cropImage": "裁切影像",
+    "cropFailed": "裁切失敗"
+  },
+  "select": {
+    "applying": "正在套用…",
+    "selecting": "正在選取…",
+    "refineHint": "Shift+按一下以加入，Alt+按一下以移除部分",
+    "hint": "按一下物件，或在其周圍拖曳出方框",
+    "clear": "清除選取",
+    "close": "關閉魔術選取",
+    "cut": "剪下到圖層",
+    "copy": "複製到圖層",
+    "failed": "選取失敗。",
+    "error": "無法選取該物件",
+    "analyzing": "正在分析影像…",
+    "purpose": "選取物件",
+    "downloading": "正在下載物件選取模型…",
+    "nothingFound": "那裡沒有找到內容。請在物件內部按一下，或在其周圍拖曳出方框。",
+    "clickPicture": "按一下影像以選取內容。",
+    "undoCopy": "將物件複製到圖層",
+    "undoCut": "將物件剪下到圖層",
+    "undoRemove": "移除物件",
+    "pictureChanged": "影像已變更，選取已清除。請重新選取物件。",
+    "layerName": "物件"
+  },
+  "eraser": {
+    "erasing": "正在擦除…",
+    "hint": "塗抹要移除的內容",
+    "close": "關閉橡皮擦",
+    "size": "大小",
+    "bestTitle": "最佳效果（已安裝時使用高品質橡皮擦）",
+    "fastTitle": "即時填補，適合單色背景",
+    "best": "最佳",
+    "fast": "快速",
+    "undo": "擦除",
+    "error": "無法擦除",
+    "qualityTip": "提示：在設定中安裝高品質橡皮擦，移除內容後的背景會更乾淨。"
+  },
+  "removeBg": {
+    "working": "正在移除背景…",
+    "purpose": "移除背景",
+    "downloading": "正在下載背景移除模型…",
+    "noSubject": "找不到可保留的清晰主體。",
+    "layerName": "主體",
+    "undo": "移除背景"
+  }
+}

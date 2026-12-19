@@ -1,1 +1,70 @@
-{}
+{
+  "unsaved": {
+    "title": "未儲存的變更",
+    "message": "關閉前要儲存變更嗎？",
+    "detail": "如果不儲存，你的變更將會遺失。",
+    "save": "儲存",
+    "dontSave": "不儲存",
+    "cancel": "取消"
+  },
+  "filters": {
+    "openable": "影像、PDF 和專案",
+    "project": "CallMissed Studio 專案",
+    "images": "影像",
+    "pdf": "PDF",
+    "pdfsAndImages": "PDF 和影像",
+    "fonts": "字型"
+  },
+  "ai": {
+    "notOffered": "此模型不提供影像編輯功能。請重新整理模型清單。",
+    "unavailable": "{{name}} 無法使用：{{reason}}。",
+    "unknownReason": "原因不明",
+    "tooLarge": "頁面影像對 {{name}} 來說太大了。"
+  },
+  "pdf": {
+    "chooseFirst": "請先選擇 PDF 的儲存位置"
+  },
+  "callmissed": {
+    "noKey": "請先在「設定 → CallMissed」中新增你的 CallMissed API 金鑰。",
+    "timeout": "CallMissed 未能及時回應。請求可能仍會在 CallMissed 上完成；重試前請先查看「用量 → 帳戶紀錄」。",
+    "offline": "無法連線到 CallMissed。請檢查網路連線。",
+    "badLink": "影像連結無效",
+    "httpsOnly": "只能下載 https 影像連結",
+    "downloadFailed": "無法下載影像。連結可能已過期，請重新整理紀錄。",
+    "linkExpired": "影像連結已過期。請重新整理紀錄後再試一次。",
+    "imageTooLarge": "影像太大，無法匯入。",
+    "notImage": "此連結傳回的不是 PNG 或 JPEG 影像。",
+    "keyFormat": "這看起來不像 CallMissed API 金鑰（金鑰以 cm_ 開頭）。",
+    "noSecureStorage": "這台電腦不支援安全儲存，因此無法安全地儲存金鑰。"
+  },
+  "project": {
+    "tooLarge": "專案檔案過大或已損毀",
+    "notProject": "不是有效的 CallMissed Studio 專案",
+    "missingEntry": "專案缺少 {{name}}",
+    "corruptEntry": "專案的 {{name}} 已損毀",
+    "badManifest": "專案資訊清單無效",
+    "newerVersion": "此專案是由較新版本的 CallMissed Studio 儲存",
+    "badDocument": "專案文件無效",
+    "alreadyOpen": "此專案已經開啟"
+  },
+  "file": {
+    "notFound": "找不到檔案",
+    "tooLarge": "檔案大於 1 GB",
+    "unsupported": "不支援的檔案。請開啟 PNG、JPEG、WebP、GIF、BMP 或 PDF 檔案。",
+    "chooseImage": "請選擇 PNG、JPEG、WebP、GIF 或 BMP 影像",
+    "choosePdfOrImage": "請選擇 PDF 或 PNG、JPEG、WebP、GIF、BMP 影像"
+  },
+  "fonts": {
+    "collection": "目前不支援字型集合（.ttc）。請使用單一 .ttf 或 .otf 檔案。",
+    "webFont": "不支援網頁字型（.woff、.woff2）。請使用 .ttf 或 .otf 檔案。",
+    "notFont": "此檔案不是 TrueType 或 OpenType 字型。",
+    "damaged": "此字型檔案已損毀，無法讀取。",
+    "noFamily": "此字型沒有字型家族名稱。",
+    "noCharacters": "此字型沒有可繪製的字元。",
+    "unreadable": "無法讀取字型檔案。",
+    "tooLarge": "此字型檔案大於 64 MB。",
+    "alreadyAvailable": "「{{family}}」已在字型清單中。",
+    "notInLibrary": "字型庫中沒有這個字型。",
+    "noEmbedding": "「{{family}}」不允許嵌入 PDF。請為該文字選擇其他字型。"
+  }
+}

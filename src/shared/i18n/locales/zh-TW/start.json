@@ -2,5 +2,22 @@
   "language": {
     "title": "選擇語言",
     "text": "CallMissed Studio 將使用此語言。你可以隨時在設定中變更。"
+  },
+  "subtitle": "編輯影像和 PDF 中的文字與物件。",
+  "settings": "設定",
+  "open": {
+    "title": "開啟影像、PDF 或專案",
+    "hint": "或將檔案拖放到此視窗任意位置 · PNG、JPEG、WebP、GIF、BMP、PDF、.cmsp"
+  },
+  "recover": {
+    "heading": "復原未儲存的工作",
+    "lastChange": "最後修改於 {{date}}",
+    "recover": "復原",
+    "discard": "捨棄"
+  },
+  "recent": {
+    "heading": "最近的專案",
+    "forget": "從最近清單中移除",
+    "forgetNamed": "從最近清單中移除 {{name}}"
   }
 }

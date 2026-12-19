@@ -46,7 +46,8 @@ describe('inspectFont', () => {
   })
 })
 
-describe('FontLibrary', () => {
+// fontkit's first use is slow when every test file runs at once.
+describe('FontLibrary', { timeout: 20_000 }, () => {
   let dir: string
   beforeEach(() => {
     dir = mkdtempSync(join(tmpdir(), 'studio-fonts-'))

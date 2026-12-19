@@ -5,6 +5,7 @@ import { call } from '../../lib/ipc'
 import { primeAssetImage } from '../assets/asset-cache'
 import { newImageLayer } from '../document/factories'
 import { notify } from '../../ui/notify'
+import { i18n } from '../../i18n'
 import { runJob } from '../ml/ml-client'
 import { useModelsStore } from '../models/models-store'
 import { growMask, maskInRegion, maskRegion, type PixelRegion } from './mask'
@@ -153,9 +154,7 @@ export function suggestQualityEraser(): void {
   if (eraserTipShown) return
   if (useModelsStore.getState().statuses.find((s) => s.id === 'inpaint')?.state === 'installed') return
   eraserTipShown = true
-  notify.info(
-    'Tip: install the High-quality eraser in Settings for cleaner backgrounds where things were removed.'
-  )
+  notify.info(i18n.t('objects.eraser.qualityTip'))
 }
 
 /** Index in the page's layers just above the target raster (0 above the page background). */

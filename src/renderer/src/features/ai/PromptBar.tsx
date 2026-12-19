@@ -1,5 +1,6 @@
 import { ArrowUp, Square } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { MAX_IMAGES, MAX_PROMPT } from '@shared/ai/models'
 import { selectActivePage, useDocumentStore } from '../document/store'
 import { renderActivePage } from '../export/render-page'
@@ -8,6 +9,7 @@ import { refreshKeyStatus, useAiKey } from './ai-key'
 import { loadAiModels, useAiModels } from './ai-models'
 import { cancelGeneration, generate, useGenerate } from './generate'
 import { ModelPicker } from './ModelPicker'
+import { formatNumber } from './format'
 import styles from './PromptBar.module.css'
 
 /** Seconds since `since` (updates every second while mounted). */
@@ -23,6 +25,7 @@ function useElapsed(since: number | null): number {
 
 /** A small picture of the current page as it will be sent (refreshed shortly after edits). */
 function PageChip() {
+  const { t } = useTranslation()
   const revision = useDocumentStore((s) => s.revision)
   const pageId = useDocumentStore((s) => s.activePageId)
   const index = useDocumentStore((s) => s.doc?.pages.findIndex((p) => p.id === s.activePageId) ?? 0)
@@ -40,12 +43,9 @@ function PageChip() {
     return () => clearTimeout(timer)
   }, [revision, pageId])
   return (
-    <div
-      className={styles.pageChip}
-      title="This page, with your edits, is sent to CallMissed as the picture to change"
-    >
+    <div className={styles.pageChip} title={t('ai.prompt.pageChipTitle')}>
       {src ? <img src={src} alt="" /> : <span className={styles.pagePlaceholder} />}
-      <span>Page {index + 1}</span>
+      <span>{t('ai.prompt.page', { page: index + 1 })}</span>
     </div>
   )
 }
@@ -55,6 +55,7 @@ function PageChip() {
  * CallMissed as the picture to change, and results go to the AI tab.
  */
 export function PromptBar() {
+  const { t } = useTranslation()
   const configured = useAiKey((s) => s.configured)
   const { model, n, running } = useGenerate()
   const credits = useAiModels((s) => s.list?.models.find((m) => m.id === model)?.credits ?? null)
@@ -100,8 +101,8 @@ export function PromptBar() {
             className={styles.prompt}
             rows={2}
             maxLength={MAX_PROMPT}
-            placeholder="Describe how AI should change this page — e.g. “turn the background into a sunset beach”"
-            aria-label="AI prompt"
+            placeholder={t('ai.prompt.placeholder')}
+            aria-label={t('ai.prompt.label')}
             value={prompt}
             disabled={busy}
             onChange={(e) => {
@@ -118,14 +119,14 @@ export function PromptBar() {
         </div>
         <div className={styles.bottom}>
           <ModelPicker disabled={busy} />
-          <div className={styles.count} role="radiogroup" aria-label="Number of images">
+          <div className={styles.count} role="radiogroup" aria-label={t('ai.prompt.imageCount')}>
             {Array.from({ length: MAX_IMAGES }, (_, i) => i + 1).map((count) => (
               <button
                 key={count}
                 type="button"
                 role="radio"
                 aria-checked={n === count}
-                aria-label={`${count} ${count === 1 ? 'image' : 'images'}`}
+                aria-label={t('ai.prompt.images', { count })}
                 className={styles.countButton}
                 disabled={busy}
                 onClick={() => useGenerate.setState({ n: count })}
@@ -136,13 +137,13 @@ export function PromptBar() {
           </div>
           <span className={styles.spacer} />
           {busy ? (
-            <span className={styles.status}>Generating… {elapsed}s</span>
+            <span className={styles.status}>{t('ai.prompt.generating', { seconds: elapsed })}</span>
           ) : (
-            <span className={styles.hint}>Enter to generate · Shift+Enter for a new line</span>
+            <span className={styles.hint}>{t('ai.prompt.hint')}</span>
           )}
           {cost !== null && (
-            <span className={styles.cost} title="Charged by CallMissed (1 credit = ₹1)" data-testid="ai-cost">
-              {cost} credits
+            <span className={styles.cost} title={t('ai.prompt.costTitle')} data-testid="ai-cost">
+              {t('ai.credits', { count: cost, credits: formatNumber(cost) })}
             </span>
           )}
           {busy ? (
@@ -150,17 +151,17 @@ export function PromptBar() {
               type="button"
               className={styles.stop}
               onClick={cancelGeneration}
-              aria-label="Cancel generation"
+              aria-label={t('ai.prompt.cancel')}
             >
-              <Square size={12} fill="currentColor" /> Cancel
+              <Square size={12} fill="currentColor" /> {t('common.cancel')}
             </button>
           ) : configured === false ? (
             <button type="submit" className={styles.send}>
-              Add API key
+              {t('ai.prompt.addKey')}
             </button>
           ) : (
             <button type="submit" className={styles.send} disabled={!prompt.trim() || cost === null}>
-              Generate <ArrowUp size={16} />
+              {t('ai.prompt.generate')} <ArrowUp size={16} />
             </button>
           )}
         </div>

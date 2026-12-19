@@ -1,1 +1,18 @@
-{}
+{
+  "crash": {
+    "text": "你的工作已自动保存。重新加载即可继续——未保存的更改会提供恢复。",
+    "reload": "重新加载"
+  },
+  "dropToOpen": "松开以打开",
+  "untitled": "未命名",
+  "errorWithReason": "{{message}}：{{reason}}",
+  "task": {
+    "busy": "请等待当前任务完成。"
+  },
+  "color": {
+    "hue": "色相",
+    "hex": "十六进制颜色",
+    "eyedropper": "从屏幕上取色",
+    "inDocument": "本文档中的颜色"
+  }
+}

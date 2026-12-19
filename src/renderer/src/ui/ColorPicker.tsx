@@ -1,6 +1,7 @@
 import { Pipette } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
+import { useTranslation } from 'react-i18next'
 import { hexToHsv, hsvToHex, normalizeHex, type Hsv } from './color'
 import styles from './ColorPicker.module.css'
 
@@ -96,6 +97,7 @@ function Popover({
   const ref = useRef<HTMLDivElement>(null)
   const square = useRef<HTMLDivElement>(null)
   // Kept separately so the hue survives greys and black (where the hex code loses it).
+  const { t } = useTranslation()
   const [hsv, setHsv] = useState<Hsv>(() => hexToHsv(value))
   const [shown, setShown] = useState(value)
   const [draft, setDraft] = useState<string | null>(null)
@@ -210,7 +212,7 @@ function Popover({
         type="range"
         min={0}
         max={359}
-        aria-label="Hue"
+        aria-label={t('app.color.hue')}
         value={Math.round(hsv.h)}
         onChange={(e) => apply({ ...hsv, h: Number(e.target.value) })}
       />
@@ -218,7 +220,7 @@ function Popover({
         <span className={styles.preview} style={{ background: shown }} />
         <input
           className={styles.hexInput}
-          aria-label="Hex color"
+          aria-label={t('app.color.hex')}
           spellCheck={false}
           value={draft ?? shown.toUpperCase()}
           onFocus={(e) => {
@@ -242,8 +244,8 @@ function Popover({
           <button
             type="button"
             className={styles.eyedropper}
-            aria-label="Pick a color from the screen"
-            title="Pick a color from the screen"
+            aria-label={t('app.color.eyedropper')}
+            title={t('app.color.eyedropper')}
             onClick={() => void pickFromScreen()}
           >
             <Pipette size={16} />
@@ -257,7 +259,7 @@ function Popover({
       </div>
       {documentColors.length > 0 && (
         <>
-          <p className={styles.heading}>In this document</p>
+          <p className={styles.heading}>{t('app.color.inDocument')}</p>
           <div className={styles.swatches}>
             {documentColors.map((c) => (
               <Swatch key={c} color={c} selected={c === shown} onPick={applyHex} />

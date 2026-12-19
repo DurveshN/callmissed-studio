@@ -1,5 +1,6 @@
 import { AlignCenter, AlignLeft, AlignRight, Bold, Italic, Minus, Plus } from 'lucide-react'
 import { useCallback, useState, type MouseEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useShallow } from 'zustand/react/shallow'
 import type { TextLayer } from '@shared/document/model'
 import { updateLayer } from '../document/layer-ops'
@@ -23,6 +24,7 @@ const MAX_SIZE = 2000
 const keepFocus = (e: MouseEvent) => e.preventDefault()
 
 function SizeInput({ value, onChange }: { value: number; onChange(v: number): void }) {
+  const { t } = useTranslation()
   const [draft, setDraft] = useState<string | null>(null)
   const shown = String(Math.round(value * 10) / 10)
   const commit = (raw: string) => {
@@ -33,7 +35,7 @@ function SizeInput({ value, onChange }: { value: number; onChange(v: number): vo
   return (
     <input
       className={styles.size}
-      aria-label="Font size"
+      aria-label={t('text.bar.fontSize')}
       inputMode="decimal"
       value={draft ?? shown}
       onFocus={(e) => {
@@ -52,6 +54,7 @@ function SizeInput({ value, onChange }: { value: number; onChange(v: number): vo
 
 /** Font, size, colour, bold, italic and alignment for the selected text box, shown just above it. */
 export function TextBar() {
+  const { t } = useTranslation()
   const doc = useDocumentStore((s) => s.doc)
   const page = useDocumentStore(selectActivePage)
   const selected = useDocumentStore(useShallow(selectSelectedLayers))
@@ -79,7 +82,11 @@ export function TextBar() {
     updateLayer(layer.id, patch, label, `${key}:${layer.id}`)
   const shownSize = layer.fontSize * unit.perUnit
   const setShownSize = (shown: number) =>
-    set({ fontSize: Math.min(MAX_SIZE, Math.max(MIN_SIZE, shown)) / unit.perUnit }, 'Font size', 'size')
+    set(
+      { fontSize: Math.min(MAX_SIZE, Math.max(MIN_SIZE, shown)) / unit.perUnit },
+      t('inspector.undo.fontSize'),
+      'size'
+    )
 
   // Above the text box, or below it when there is no room; kept inside the canvas.
   const above = viewport.y + layer.y * viewport.scale - size.height - GAP_ABOVE
@@ -93,19 +100,19 @@ export function TextBar() {
       ref={ref}
       className={styles.bar}
       role="toolbar"
-      aria-label="Text style"
+      aria-label={t('text.bar.label')}
       data-testid="text-bar"
       style={{ top: above >= 8 ? above : below, left, visibility: size.width ? 'visible' : 'hidden' }}
     >
       <FontSelect
         className={styles.font}
         value={layer.fontFamily}
-        onChange={(fontFamily) => set({ fontFamily }, 'Change font', 'font')}
+        onChange={(fontFamily) => set({ fontFamily }, t('inspector.undo.changeFont'), 'font')}
       />
       <span className={styles.group}>
         <button
           className={ui.iconButton}
-          aria-label="Smaller text"
+          aria-label={t('text.bar.smaller')}
           onMouseDown={keepFocus}
           onClick={() => setShownSize(Math.round(shownSize) - 1)}
         >
@@ -115,7 +122,7 @@ export function TextBar() {
         <span className={styles.unit}>{unit.suffix}</span>
         <button
           className={ui.iconButton}
-          aria-label="Larger text"
+          aria-label={t('text.bar.larger')}
           onMouseDown={keepFocus}
           onClick={() => setShownSize(Math.round(shownSize) + 1)}
         >
@@ -123,27 +130,27 @@ export function TextBar() {
         </button>
       </span>
       <ColorPicker
-        label="Text color"
+        label={t('inspector.undo.textColor')}
         value={layer.color}
         suggestions={colors}
-        onChange={(color) => set({ color }, 'Text color', 'color')}
+        onChange={(color) => set({ color }, t('inspector.undo.textColor'), 'color')}
       />
       <span className={styles.divider} />
       <button
         className={ui.iconButton}
-        aria-label="Bold"
+        aria-label={t('text.bar.bold')}
         aria-pressed={isBold(layer)}
         onMouseDown={keepFocus}
-        onClick={() => set({ fontWeight: toggledWeight(layer) }, 'Bold', 'weight')}
+        onClick={() => set({ fontWeight: toggledWeight(layer) }, t('text.bar.bold'), 'weight')}
       >
         <Bold size={16} />
       </button>
       <button
         className={ui.iconButton}
-        aria-label="Italic"
+        aria-label={t('inspector.text.italic')}
         aria-pressed={layer.italic}
         onMouseDown={keepFocus}
-        onClick={() => set({ italic: !layer.italic }, 'Italic', 'italic')}
+        onClick={() => set({ italic: !layer.italic }, t('inspector.text.italic'), 'italic')}
       >
         <Italic size={16} />
       </button>
@@ -158,10 +165,10 @@ export function TextBar() {
         <button
           key={align}
           className={ui.iconButton}
-          aria-label={`Align ${align}`}
+          aria-label={t(`inspector.text.align.${align}`)}
           aria-pressed={layer.align === align}
           onMouseDown={keepFocus}
-          onClick={() => set({ align }, 'Align text', 'align')}
+          onClick={() => set({ align }, t('inspector.undo.alignText'), 'align')}
         >
           <Icon size={16} />
         </button>

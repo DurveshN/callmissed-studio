@@ -1,5 +1,6 @@
 import { FileImage, FolderOpen, History, Settings, X } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { RecentProject, Recoverable } from '@shared/ipc/contracts'
 import { call } from '../../lib/ipc'
 import { commands } from '../commands/commands'
@@ -7,10 +8,11 @@ import { useSettingsUi } from '../settings/settings-ui'
 import ui from '../../ui/ui.module.css'
 import styles from './StartScreen.module.css'
 
-const formatDate = (iso: string) =>
-  new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso))
+const formatDate = (iso: string, language: string) =>
+  new Intl.DateTimeFormat(language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(iso))
 
 export function StartScreen() {
+  const { t, i18n } = useTranslation()
   const [recent, setRecent] = useState<RecentProject[]>([])
   const [recoverable, setRecoverable] = useState<Recoverable[]>([])
 
@@ -28,10 +30,10 @@ export function StartScreen() {
           <img className={styles.logo} src="./icon.png" alt="" />
           <div className={styles.heroText}>
             <h1 className={styles.title}>CallMissed Studio</h1>
-            <p className={styles.subtitle}>Edit text and objects in images and PDFs.</p>
+            <p className={styles.subtitle}>{t('start.subtitle')}</p>
           </div>
           <button className={ui.button} onClick={() => useSettingsUi.getState().setOpen(true)}>
-            <Settings size={16} /> Settings
+            <Settings size={16} /> {t('start.settings')}
           </button>
         </header>
 
@@ -41,30 +43,32 @@ export function StartScreen() {
           data-testid="open-file"
         >
           <FolderOpen size={28} />
-          <strong>Open an image, PDF or project</strong>
-          <span>or drop a file anywhere in this window · PNG, JPEG, WebP, GIF, BMP, PDF, .cmsp</span>
+          <strong>{t('start.open.title')}</strong>
+          <span>{t('start.open.hint')}</span>
         </button>
 
         {recoverable.length > 0 && (
           <section className={styles.section}>
             <h2 className={styles.heading}>
-              <History size={16} /> Recover unsaved work
+              <History size={16} /> {t('start.recover.heading')}
             </h2>
             <ul className={styles.list}>
               {recoverable.map((r) => (
                 <li key={r.docId} className={styles.item}>
                   <div className={styles.itemText}>
                     <strong>{r.name}</strong>
-                    <span>Last change {formatDate(r.updatedAt)}</span>
+                    <span>
+                      {t('start.recover.lastChange', { date: formatDate(r.updatedAt, i18n.language) })}
+                    </span>
                   </div>
                   <button className={ui.primaryButton} onClick={() => void commands.recover(r.docId)}>
-                    Recover
+                    {t('start.recover.recover')}
                   </button>
                   <button
                     className={ui.button}
                     onClick={() => void commands.discardRecovery(r.docId).then(refresh)}
                   >
-                    Discard
+                    {t('start.recover.discard')}
                   </button>
                 </li>
               ))}
@@ -74,7 +78,7 @@ export function StartScreen() {
 
         {recent.length > 0 && (
           <section className={styles.section}>
-            <h2 className={styles.heading}>Recent projects</h2>
+            <h2 className={styles.heading}>{t('start.recent.heading')}</h2>
             <ul className={styles.grid}>
               {recent.map((p) => (
                 <li key={p.path} className={styles.card}>
@@ -91,12 +95,12 @@ export function StartScreen() {
                       </span>
                     )}
                     <strong className={styles.cardName}>{p.name}</strong>
-                    <span className={styles.cardDate}>{formatDate(p.lastOpenedAt)}</span>
+                    <span className={styles.cardDate}>{formatDate(p.lastOpenedAt, i18n.language)}</span>
                   </button>
                   <button
                     className={`${ui.iconButton} ${styles.forget}`}
-                    aria-label={`Remove ${p.name} from recent`}
-                    title="Remove from recent"
+                    aria-label={t('start.recent.forgetNamed', { name: p.name })}
+                    title={t('start.recent.forget')}
                     onClick={() => void call('library:forget', { path: p.path }).then(refresh)}
                   >
                     <X size={14} />

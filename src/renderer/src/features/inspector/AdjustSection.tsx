@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import type { Adjustments } from '@shared/document/model'
 import { NEUTRAL, isNeutral } from '../adjust/adjust'
 import { setAdjustments } from '../adjust/adjust-ops'
@@ -5,11 +6,7 @@ import type { RasterTarget } from '../raster/raster-target'
 import ui from '../../ui/ui.module.css'
 import styles from './InspectorPanel.module.css'
 
-const CONTROLS = [
-  ['brightness', 'Brightness'],
-  ['contrast', 'Contrast'],
-  ['saturation', 'Saturation']
-] as const
+const CONTROLS = ['brightness', 'contrast', 'saturation'] as const
 
 /** Brightness / contrast / saturation of an image layer or of the page picture. */
 export function AdjustSection({
@@ -19,20 +16,21 @@ export function AdjustSection({
   target: RasterTarget
   adjustments: Adjustments | undefined
 }) {
+  const { t } = useTranslation()
   const current = adjustments ?? NEUTRAL
   const id = target.kind === 'page' ? target.pageId : target.layerId
   return (
     <section className={styles.section} data-testid="adjust-section">
-      <h3 className={styles.heading}>Adjust</h3>
-      {CONTROLS.map(([key, label]) => (
+      <h3 className={styles.heading}>{t('inspector.adjust.heading')}</h3>
+      {CONTROLS.map((key) => (
         <label key={key} className={styles.slider}>
-          <span>{label}</span>
+          <span>{t(`inspector.adjust.${key}`)}</span>
           <input
             type="range"
             min={-100}
             max={100}
             value={Math.round(current[key] * 100)}
-            aria-label={label}
+            aria-label={t(`inspector.adjust.${key}`)}
             onChange={(e) =>
               setAdjustments(
                 target,
@@ -50,7 +48,7 @@ export function AdjustSection({
           disabled={isNeutral(adjustments)}
           onClick={() => setAdjustments(target, NEUTRAL)}
         >
-          Reset
+          {t('inspector.adjust.reset')}
         </button>
       </div>
     </section>

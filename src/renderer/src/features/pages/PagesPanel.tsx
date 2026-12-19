@@ -12,12 +12,14 @@ import {
   Trash2
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { pdfAssetOf, type Page, type StudioDocument } from '@shared/document/model'
 import { useAssetImage } from '../assets/asset-cache'
 import { usePdfPage } from '../assets/pdf'
 import { useDocumentStore } from '../document/store'
 import { rotatePage } from '../page-geometry/page-ops'
 import { openContextMenu } from '../../ui/context-menu'
+import { i18n } from '../../i18n'
 import ui from '../../ui/ui.module.css'
 import { deletePage, duplicatePage, insertBlankPage, insertPagesFromFiles, movePage } from './page-ops'
 import styles from './PagesPanel.module.css'
@@ -59,48 +61,48 @@ function openPageMenu(x: number, y: number, pageId: string, index: number, count
   const activate = () => useDocumentStore.getState().setActivePage(pageId)
   openContextMenu(x, y, [
     {
-      label: 'Insert PDF or images after',
+      label: i18n.t('pages.menu.insertAfter'),
       icon: <FileUp size={16} />,
       onSelect: () => void insertPagesFromFiles(index + 1)
     },
     {
-      label: 'Add blank page after',
+      label: i18n.t('pages.menu.blankAfter'),
       icon: <FilePlus2 size={16} />,
       onSelect: () => insertBlankPage(index)
     },
     {
-      label: 'Duplicate page',
+      label: i18n.t('pages.menu.duplicate'),
       icon: <Copy size={16} />,
       onSelect: () => duplicatePage(pageId)
     },
     'separator',
     {
-      label: 'Move to start',
+      label: i18n.t('pages.menu.moveToStart'),
       icon: <ArrowUpToLine size={16} />,
       disabled: index === 0,
       onSelect: () => movePage(pageId, 0)
     },
     {
-      label: 'Move up',
+      label: i18n.t('pages.menu.moveUp'),
       icon: <ArrowUp size={16} />,
       disabled: index === 0,
       onSelect: () => movePage(pageId, index - 1)
     },
     {
-      label: 'Move down',
+      label: i18n.t('pages.menu.moveDown'),
       icon: <ArrowDown size={16} />,
       disabled: index === count - 1,
       onSelect: () => movePage(pageId, index + 1)
     },
     {
-      label: 'Move to end',
+      label: i18n.t('pages.menu.moveToEnd'),
       icon: <ArrowDownToLine size={16} />,
       disabled: index === count - 1,
       onSelect: () => movePage(pageId, count - 1)
     },
     'separator',
     {
-      label: 'Rotate left',
+      label: i18n.t('pages.menu.rotateLeft'),
       icon: <RotateCcw size={16} />,
       onSelect: () => {
         activate()
@@ -108,7 +110,7 @@ function openPageMenu(x: number, y: number, pageId: string, index: number, count
       }
     },
     {
-      label: 'Rotate right',
+      label: i18n.t('pages.menu.rotateRight'),
       icon: <RotateCw size={16} />,
       onSelect: () => {
         activate()
@@ -117,7 +119,7 @@ function openPageMenu(x: number, y: number, pageId: string, index: number, count
     },
     'separator',
     {
-      label: 'Delete page',
+      label: i18n.t('pages.menu.delete'),
       icon: <Trash2 size={16} />,
       danger: true,
       disabled: count <= 1,
@@ -128,6 +130,7 @@ function openPageMenu(x: number, y: number, pageId: string, index: number, count
 
 /** Page list: click to show a page, drag to reorder, right-click (or ⋯) for page actions. */
 export function PagesPanel() {
+  const { t } = useTranslation()
   const doc = useDocumentStore((s) => s.doc)
   const activePageId = useDocumentStore((s) => s.activePageId)
   const setActivePage = useDocumentStore((s) => s.setActivePage)
@@ -145,20 +148,20 @@ export function PagesPanel() {
       <div className={styles.toolbar}>
         <button
           className={ui.button}
-          title="Insert the pages of PDFs or images after the current page"
+          title={t('pages.panel.insertTitle')}
           onClick={() => void insertPagesFromFiles(activeIndex + 1)}
         >
-          <FileUp size={14} /> Insert PDF / images
+          <FileUp size={14} /> {t('pages.panel.insert')}
         </button>
         <button
           className={ui.button}
-          title="Add a blank page after the current page"
+          title={t('pages.panel.blankTitle')}
           onClick={() => insertBlankPage(activeIndex)}
         >
-          <FilePlus2 size={14} /> Blank page
+          <FilePlus2 size={14} /> {t('pages.panel.blank')}
         </button>
       </div>
-      <p className={styles.hint}>Drag pages to reorder. Right-click a page for more.</p>
+      <p className={styles.hint}>{t('pages.panel.hint')}</p>
       <ol className={styles.list}>
         {doc.pages.map((page, i) => (
           <li
@@ -201,14 +204,14 @@ export function PagesPanel() {
                 e.preventDefault()
                 openPageMenu(e.clientX, e.clientY, page.id, i, count)
               }}
-              aria-label={`Page ${i + 1}`}
+              aria-label={t('pages.panel.page', { page: i + 1 })}
             >
               <Thumbnail doc={doc} page={page} />
               <span className={styles.number}>{i + 1}</span>
             </button>
             <button
               className={styles.more}
-              aria-label={`Page ${i + 1} actions`}
+              aria-label={t('pages.panel.actions', { page: i + 1 })}
               onClick={(e) => {
                 const box = e.currentTarget.getBoundingClientRect()
                 openPageMenu(box.left, box.bottom, page.id, i, count)

@@ -13,6 +13,7 @@ import {
 } from '@shared/fonts/added'
 import { StudioError } from '@shared/ipc/result'
 import { writeFileAtomic } from './fs-utils'
+import { tMain } from '../i18n'
 
 const INDEX = 'fonts.json'
 const Index = z.array(LibraryFace)
@@ -33,11 +34,9 @@ function fontMime(bytes: Uint8Array): FontMime {
   const mime = sniffFontMime(bytes)
   if (mime) return mime
   const tag = String.fromCharCode(...bytes.subarray(0, 4))
-  if (tag === 'ttcf')
-    throw invalid('Font collections (.ttc) are not supported yet. Use a single .ttf or .otf file.')
-  if (tag === 'wOFF' || tag === 'wOF2')
-    throw invalid('Web fonts (.woff, .woff2) are not supported. Use a .ttf or .otf file.')
-  throw invalid('This file is not a TrueType or OpenType font.')
+  if (tag === 'ttcf') throw invalid(tMain('main.fonts.collection'))
+  if (tag === 'wOFF' || tag === 'wOF2') throw invalid(tMain('main.fonts.webFont'))
+  throw invalid(tMain('main.fonts.notFont'))
 }
 
 /** Reads what the app needs from a font file; throws a user-facing error for anything unusable. */
@@ -47,12 +46,12 @@ export function inspectFont(bytes: Uint8Array): Omit<AddedFace, 'id'> {
   try {
     font = fontkit.create(bytes as Buffer) as unknown as ParsedFont
   } catch {
-    throw invalid('This font file is damaged and cannot be read.')
+    throw invalid(tMain('main.fonts.damaged'))
   }
   // The typographic family groups weights that the legacy family name splits ("Font SemiBold").
   const family = (font.getName('preferredFamily') ?? font.familyName ?? '').trim()
-  if (!family) throw invalid('This font has no family name.')
-  if (font.characterSet.length === 0) throw invalid('This font has no characters it can draw.')
+  if (!family) throw invalid(tMain('main.fonts.noFamily'))
+  if (font.characterSet.length === 0) throw invalid(tMain('main.fonts.noCharacters'))
   const os2 = font['OS/2']
   const axis = font.variationAxes['wght']
   const weight: AddedFace['weight'] = axis
@@ -88,12 +87,12 @@ export class FontLibrary {
 
   async add(path: string): Promise<LibraryFace> {
     const size = (await stat(path).catch(() => null))?.size
-    if (size === undefined) throw invalid('The font file could not be read.')
-    if (size > MAX_FONT_BYTES) throw invalid('This font file is larger than 64 MB.')
+    if (size === undefined) throw invalid(tMain('main.fonts.unreadable'))
+    if (size > MAX_FONT_BYTES) throw invalid(tMain('main.fonts.tooLarge'))
     const bytes = new Uint8Array(await readFile(path))
     const info = inspectFont(bytes)
     if (this.isKnownFamily(info.family))
-      throw invalid(`“${info.family}” is already available in the font list.`)
+      throw invalid(tMain('main.fonts.alreadyAvailable', { family: info.family }))
 
     const id = createHash('sha256').update(bytes).digest('hex')
     const faces = await this.list()
@@ -116,7 +115,7 @@ export class FontLibrary {
 
   async read(id: string): Promise<Uint8Array> {
     const face = (await this.list()).find((f) => f.id === id)
-    if (!face) throw invalid('That font is not in the font library.')
+    if (!face) throw invalid(tMain('main.fonts.notInLibrary'))
     return new Uint8Array(await readFile(this.file(face)))
   }
 

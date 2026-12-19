@@ -1,1 +1,41 @@
-{}
+{
+  "navigator": {
+    "label": "頁面",
+    "previous": "上一頁 (Page Up)",
+    "next": "下一頁 (Page Down)",
+    "position": "第 {{page}} 頁，共 {{count}} 頁"
+  },
+  "menu": {
+    "insertAfter": "在後面插入 PDF 或影像",
+    "blankAfter": "在後面新增空白頁",
+    "duplicate": "複製頁面",
+    "moveToStart": "移到開頭",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "moveToEnd": "移到結尾",
+    "rotateLeft": "向左旋轉",
+    "rotateRight": "向右旋轉",
+    "delete": "刪除頁面"
+  },
+  "panel": {
+    "insertTitle": "在目前頁面後插入 PDF 或影像的頁面",
+    "insert": "插入 PDF / 影像",
+    "blankTitle": "在目前頁面後新增空白頁",
+    "blank": "空白頁",
+    "hint": "拖曳頁面即可調整順序。在頁面上按右鍵可查看更多操作。",
+    "page": "第 {{page}} 頁",
+    "actions": "第 {{page}} 頁的操作"
+  },
+  "undo": {
+    "move": "移動頁面",
+    "delete": "刪除頁面",
+    "blank": "新增空白頁",
+    "duplicate": "複製頁面",
+    "insert_other": "插入 {{count}} 頁"
+  },
+  "inserted_other": "已插入 {{count}} 頁",
+  "errors": {
+    "add": "無法新增頁面",
+    "insert": "無法插入頁面"
+  }
+}

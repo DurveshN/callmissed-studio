@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { commands } from '../commands/commands'
 import { selectActivePage, useDocumentStore } from '../document/store'
 import { parsePageRange } from '../pages/page-range'
@@ -10,6 +11,7 @@ import styles from './ExportDialog.module.css'
 const SCALES = [0.5, 1, 2, 3]
 
 export function ExportDialog({ onClose }: { onClose(): void }) {
+  const { t } = useTranslation()
   const page = useDocumentStore(selectActivePage)
   const [format, setFormat] = useState<ExportFormat | 'pdf'>('png')
   const [searchable, setSearchable] = useState(true)
@@ -54,40 +56,40 @@ export function ExportDialog({ onClose }: { onClose(): void }) {
         }}
       >
         <h2 id="export-title" className={ui.dialogTitle}>
-          {format === 'pdf' ? 'Export document' : 'Export page'}
+          {format === 'pdf' ? t('export.dialog.titleDocument') : t('export.dialog.titlePage')}
         </h2>
         <div className={styles.form}>
-          <Field label="Format">
+          <Field label={t('export.dialog.format')}>
             <select
               className={ui.select}
               value={format}
               onChange={(e) => setFormat(e.target.value as ExportFormat | 'pdf')}
             >
-              <option value="pdf">PDF (text stays text)</option>
-              <option value="png">PNG (lossless, transparency)</option>
+              <option value="pdf">{t('export.dialog.formatPdf')}</option>
+              <option value="png">{t('export.dialog.formatPng')}</option>
               <option value="jpeg">JPEG</option>
               <option value="webp">WebP</option>
             </select>
           </Field>
           {format === 'pdf' && pageCount > 1 && (
-            <Field label="Pages">
+            <Field label={t('export.dialog.pages')}>
               <select
                 className={ui.select}
                 value={which}
                 onChange={(e) => setWhich(e.target.value as typeof which)}
               >
-                <option value="all">All {pageCount} pages</option>
-                <option value="current">Current page ({pageIndex + 1})</option>
-                <option value="range">Choose pages…</option>
+                <option value="all">{t('export.dialog.allPages', { count: pageCount })}</option>
+                <option value="current">{t('export.dialog.currentPage', { page: pageIndex + 1 })}</option>
+                <option value="range">{t('export.dialog.choosePages')}</option>
               </select>
             </Field>
           )}
           {format === 'pdf' && pageCount > 1 && which === 'range' && (
-            <Field label={`Page numbers (1–${pageCount})`}>
+            <Field label={t('export.dialog.pageNumbers', { count: pageCount })}>
               <input
                 className={ui.input}
                 value={range}
-                placeholder="e.g. 1-3, 5"
+                placeholder={t('export.dialog.rangePlaceholder')}
                 aria-invalid={invalid && range.trim() !== ''}
                 autoFocus
                 onChange={(e) => setRange(e.target.value)}
@@ -97,20 +99,17 @@ export function ExportDialog({ onClose }: { onClose(): void }) {
           {format === 'pdf' && (
             <label className={styles.check}>
               <input type="checkbox" checked={searchable} onChange={(e) => setSearchable(e.target.checked)} />
-              Make scanned pages searchable (recognizes their text)
+              {t('export.dialog.searchable')}
             </label>
           )}
           {format === 'pdf' && fromPdf && (
-            <label
-              className={styles.check}
-              title="Without this, text you replaced stays in the file under the edit, where it can still be selected and searched."
-            >
+            <label className={styles.check} title={t('export.dialog.removeReplacedTitle')}>
               <input type="checkbox" checked={flatten} onChange={(e) => setFlatten(e.target.checked)} />
-              Remove replaced text (edited pages become images)
+              {t('export.dialog.removeReplaced')}
             </label>
           )}
           {format !== 'pdf' && (
-            <Field label="Size">
+            <Field label={t('export.dialog.size')}>
               <select className={ui.select} value={scale} onChange={(e) => setScale(Number(e.target.value))}>
                 {SCALES.map((s) => (
                   <option key={s} value={s}>
@@ -121,7 +120,7 @@ export function ExportDialog({ onClose }: { onClose(): void }) {
             </Field>
           )}
           {format !== 'png' && format !== 'pdf' && (
-            <Field label={`Quality — ${quality}%`}>
+            <Field label={t('export.dialog.quality', { quality })}>
               <input
                 type="range"
                 min={40}
@@ -134,10 +133,10 @@ export function ExportDialog({ onClose }: { onClose(): void }) {
         </div>
         <div className={ui.dialogActions}>
           <button className={ui.button} onClick={onClose}>
-            Cancel
+            {t('common.cancel')}
           </button>
           <button className={ui.primaryButton} disabled={busy || invalid} onClick={() => void run()}>
-            Export
+            {t('export.dialog.export')}
           </button>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { Columns2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { Group, Image as KonvaImage, Line, Rect } from 'react-konva'
 import ui from '../../ui/ui.module.css'
 import { FloatingBar } from '../../ui/FloatingBar'
@@ -70,19 +71,20 @@ export function CompareOverlay({ px }: { px: number }) {
 
 /** What Compare shows, and its actions. */
 export function CompareBar() {
+  const { t } = useTranslation()
   const generation = useComparedGeneration()
   if (!generation) return null
   return (
     <FloatingBar
       testId="compare-bar"
       status="ready"
-      text="Before | after: drag the divider"
+      text={t('ai.compare.hint')}
       icon={<Columns2 size={16} />}
       onClose={closeCompare}
-      closeLabel="Close compare"
+      closeLabel={t('ai.compare.close')}
     >
       <button className={ui.primaryButton} onClick={() => void applyAsPage(generation)}>
-        Use as page
+        {t('ai.results.useAsPage')}
       </button>
     </FloatingBar>
   )

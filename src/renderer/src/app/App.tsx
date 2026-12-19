@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { call } from '../lib/ipc'
 import { commands } from '../features/commands/commands'
 import { useDocumentStore } from '../features/document/store'
@@ -55,6 +56,7 @@ function useFileDrop(): boolean {
 }
 
 export function App() {
+  const { t } = useTranslation()
   const hasDocument = useDocumentStore((s) => s.doc !== null)
   const needsLanguage = useModelsStore((s) => s.loaded && s.settings !== null && !s.settings.uiLanguage)
   const needsModelSetup = useModelsStore((s) => s.loaded && s.settings?.modelSetupDone === false)
@@ -80,7 +82,7 @@ export function App() {
         <StartScreen />
       )}
       {settingsOpen && <SettingsDialog onClose={() => useSettingsUi.getState().setOpen(false)} />}
-      {dropping && <div className={styles.dropOverlay}>Drop to open</div>}
+      {dropping && <div className={styles.dropOverlay}>{t('app.dropToOpen')}</div>}
       <ContextMenu />
       <ConfirmDialog />
       <Toaster />

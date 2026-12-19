@@ -1,1 +1,12 @@
-{}
+{
+  "errors": {
+    "INVALID_JOB": "无法执行此任务。",
+    "MODEL_MISSING": "未安装 AI 模型。请在设置中下载。",
+    "MODEL_LOAD_FAILED": "无法加载 AI 模型。",
+    "CANCELLED": "已取消",
+    "NOT_PREPARED": "图片尚未准备好，请重试。",
+    "WORKER_RESTARTED": "AI 引擎已重新启动，请重试。",
+    "WORKER_UNAVAILABLE": "AI 引擎未运行，请重新启动应用。",
+    "INTERNAL": "AI 引擎遇到意外错误。"
+  }
+}

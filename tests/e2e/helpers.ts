@@ -27,19 +27,22 @@ export async function launchApp(
     modelSetupDone?: boolean
     /** null: no language chosen yet, so the first-start language step shows. */
     uiLanguage?: 'en' | 'zh-CN' | 'zh-TW' | null
+    /** Start with the profile's settings as they are (e.g. on a second launch). */
+    keepSettings?: boolean
   } = {}
 ): Promise<{ app: ElectronApplication; window: Page }> {
   const userData = options.userData ?? tempDir('profile')
   // Most tests skip the first-run language and AI model setup screens.
   const uiLanguage = options.uiLanguage === undefined ? 'en' : options.uiLanguage
-  writeFileSync(
-    join(userData, 'settings.json'),
-    JSON.stringify({
-      gpu: 'auto',
-      modelSetupDone: options.modelSetupDone ?? true,
-      ...(uiLanguage ? { uiLanguage } : {})
-    })
-  )
+  if (!options.keepSettings)
+    writeFileSync(
+      join(userData, 'settings.json'),
+      JSON.stringify({
+        gpu: 'auto',
+        modelSetupDone: options.modelSetupDone ?? true,
+        ...(uiLanguage ? { uiLanguage } : {})
+      })
+    )
   const app = await electron.launch({
     args: ['.'],
     env: { ...process.env, ...options.env, STUDIO_USER_DATA: userData }

@@ -1,3 +1,4 @@
+import { i18n } from '../../i18n'
 import Konva from 'konva'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Circle, Ellipse, Group, Layer as KonvaLayer, Line, Rect, Stage, Transformer } from 'react-konva'
@@ -218,7 +219,7 @@ export function CanvasView() {
       }
       return [[layer.id, patch]]
     })
-    updateLayers(changes, 'Transform')
+    updateLayers(changes, i18n.t('canvas.undo.transform'))
   }
 
   // ---- drag (move, with multi-select and snapping) -------------------------
@@ -260,7 +261,7 @@ export function CanvasView() {
         const n = stage?.findOne(`#${id}`)
         return n && !layerById(id)?.locked ? [[id, { x: n.x(), y: n.y() }]] : []
       }),
-      'Move'
+      i18n.t('canvas.undo.move')
     )
   }
 
@@ -549,9 +550,9 @@ export function CanvasView() {
           testId="text-tool-bar"
           status="idle"
           icon={<Type size={16} />}
-          text="Click to add text, or drag to draw a text box"
+          text={i18n.t('canvas.textTool.hint')}
           onClose={() => useToolStore.getState().setTool('select')}
-          closeLabel="Stop adding text"
+          closeLabel={i18n.t('canvas.textTool.stop')}
         />
       )}
       <DetectBar />

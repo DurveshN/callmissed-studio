@@ -1,6 +1,7 @@
 import type { Draft } from 'immer'
 import type { Layer, Page, StudioDocument } from '@shared/document/model'
 import { notify } from '../../ui/notify'
+import { i18n } from '../../i18n'
 import { loadAssetImage } from '../assets/asset-cache'
 import { selectActivePage, useDocumentStore } from '../document/store'
 import { clearSelection } from '../magic-select/magic-select'
@@ -60,7 +61,7 @@ function rebuildPage(plan: (page: Page) => Rebuild | null): Promise<void> {
     const w = Math.round(op.width)
     const h = Math.round(op.height)
     if (w < MIN_PAGE_SIDE || h < MIN_PAGE_SIDE || w > MAX_PAGE_SIDE || h > MAX_PAGE_SIDE) {
-      notify.info(`Pages must be ${MIN_PAGE_SIDE}–${MAX_PAGE_SIDE} px on each side.`)
+      notify.info(i18n.t('objects.geometry.pageSize', { min: MIN_PAGE_SIDE, max: MAX_PAGE_SIDE }))
       return
     }
     // Detected lines and object selections refer to the old geometry.
@@ -84,7 +85,7 @@ function rebuildPage(plan: (page: Page) => Rebuild | null): Promise<void> {
         target.layers = page.layers.map(op.layer)
       })
     } catch (error) {
-      notify.error(error, `${op.label} failed`)
+      notify.error(error, i18n.t('objects.geometry.failed', { action: op.label }))
     }
   })
 }
@@ -92,7 +93,7 @@ function rebuildPage(plan: (page: Page) => Rebuild | null): Promise<void> {
 /** Turns the page and everything on it 90° clockwise (`cw`) or counter-clockwise. */
 export function rotatePage(cw: boolean): Promise<void> {
   return rebuildPage((page) => ({
-    label: cw ? 'Rotate page right' : 'Rotate page left',
+    label: i18n.t(cw ? 'objects.geometry.rotateRight' : 'objects.geometry.rotateLeft'),
     width: page.height,
     height: page.width,
     draw: (ctx, picture) => {
@@ -115,7 +116,7 @@ export function resizePage(size: { width: number } | { height: number }): Promis
     const width = Math.round(page.width * scale)
     const height = Math.round(page.height * scale)
     return {
-      label: 'Resize page',
+      label: i18n.t('objects.geometry.resize'),
       width,
       height,
       draw: (ctx, picture) => ctx.drawImage(picture, 0, 0, width, height),
@@ -138,7 +139,7 @@ export function cropPage(box: Box): Promise<void> {
       page.height
     )
     return {
-      label: 'Crop page',
+      label: i18n.t('objects.geometry.cropPage'),
       width: b.width,
       height: b.height,
       draw: (ctx, picture) => ctx.drawImage(picture, -b.x, -b.y),
@@ -167,14 +168,14 @@ export function cropImageLayer(layerId: string, box: Box): Promise<void> {
       ctx.drawImage(image, b.x * sx, b.y * sy, b.width * sx, b.height * sy, 0, 0, w, h)
       const assetId = await pngAsset(docId, ctx)
       const placed = croppedLayerBox(layer, b)
-      useDocumentStore.getState().commit('Crop image', (d) => {
+      useDocumentStore.getState().commit(i18n.t('objects.geometry.cropImage'), (d) => {
         const target = d.pages.find((p) => p.id === page.id)?.layers.find((l) => l.id === layerId)
         if (target?.type !== 'image') return
         d.assets[assetId] = { mime: 'image/png' }
         Object.assign(target, placed, { assetId })
       })
     } catch (error) {
-      notify.error(error, 'Crop failed')
+      notify.error(error, i18n.t('objects.geometry.cropFailed'))
     }
   })
 }

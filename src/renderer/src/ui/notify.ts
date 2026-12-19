@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { StudioError } from '@shared/ipc/result'
+import { i18n } from '../i18n'
 
 export interface Toast {
   id: number
@@ -26,18 +27,31 @@ export const useToastStore = create<ToastState>()((set, get) => ({
   dismiss: (id) => set({ toasts: get().toasts.filter((t) => t.id !== id) })
 }))
 
+/**
+ * The text of a coded error (ML worker errors): the worker writes English, so other languages show
+ * the translation for its code when there is one.
+ */
+function codedMessage(error: Error & { code: string }): string {
+  const key = `ml.errors.${error.code}`
+  return i18n.language !== 'en' && i18n.exists(key) ? i18n.t(key as 'ml.errors.INTERNAL') : error.message
+}
+
 export const notify = {
   info: (message: string) => useToastStore.getState().push('info', message),
-  error: (error: unknown, fallback = 'Something went wrong') => {
+  error: (error: unknown, fallback?: string) => {
     console.error(error)
+    const lead = fallback ?? i18n.t('common.somethingWentWrong')
     // Errors carrying a code (IPC and ML errors) have messages written for users; show them.
     const coded = error instanceof Error && typeof (error as { code?: unknown }).code === 'string'
     const message =
       error instanceof StudioError
         ? error.message
         : coded
-          ? `${fallback}: ${(error as Error).message}`
-          : fallback
+          ? i18n.t('app.errorWithReason', {
+              message: lead,
+              reason: codedMessage(error as Error & { code: string })
+            })
+          : lead
     useToastStore.getState().push('error', message)
   }
 }

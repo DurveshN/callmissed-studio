@@ -1,1 +1,18 @@
-{}
+{
+  "crash": {
+    "text": "Your work is autosaved. Reload to continue — unsaved changes will be offered for recovery.",
+    "reload": "Reload"
+  },
+  "dropToOpen": "Drop to open",
+  "untitled": "Untitled",
+  "errorWithReason": "{{message}}: {{reason}}",
+  "task": {
+    "busy": "Please wait for the current task to finish."
+  },
+  "color": {
+    "hue": "Hue",
+    "hex": "Hex color",
+    "eyedropper": "Pick a color from the screen",
+    "inDocument": "In this document"
+  }
+}

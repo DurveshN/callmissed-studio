@@ -1,4 +1,5 @@
 import { useDocumentStore } from '../document/store'
+import { useTranslation } from 'react-i18next'
 import { notify } from '../../ui/notify'
 import { addedFamilies, addFontFile, ensureFamilyInDocument, useAddedFonts } from './added-fonts'
 import { ALL_FONTS, fontByFamily } from './catalog'
@@ -19,6 +20,7 @@ export function FontSelect({
   onChange(family: string): void
   className?: string
 }) {
+  const { t } = useTranslation()
   const library = useAddedFonts((s) => s.library)
   const documentFaces = useDocumentStore((s) => s.doc?.fonts)
   const added = addedFamilies(library, documentFaces)
@@ -31,20 +33,25 @@ export function FontSelect({
         if (!fontByFamily(chosen)) await ensureFamilyInDocument(chosen)
         onChange(chosen)
       })
-      .catch((error: unknown) => notify.error(error, 'Could not add the font'))
+      .catch((error: unknown) => notify.error(error, t('fonts.errors.add')))
   }
 
   return (
-    <select className={className} aria-label="Font" value={value} onChange={(e) => choose(e.target.value)}>
+    <select
+      className={className}
+      aria-label={t('fonts.picker.label')}
+      value={value}
+      onChange={(e) => choose(e.target.value)}
+    >
       {!fontByFamily(value) && !added.includes(value) && <option value={value}>{value}</option>}
-      <optgroup label="Included fonts">
+      <optgroup label={t('fonts.picker.included')}>
         {ALL_FONTS.filter((f) => f.source === 'bundled').map((f) => (
           <option key={f.family} value={f.family} style={{ fontFamily: f.family }}>
             {f.family}
           </option>
         ))}
       </optgroup>
-      <optgroup label="Windows fonts">
+      <optgroup label={t('fonts.picker.windows')}>
         {ALL_FONTS.filter((f) => f.source === 'system').map((f) => (
           <option key={f.family} value={f.family} style={{ fontFamily: f.family }}>
             {f.family}
@@ -52,7 +59,7 @@ export function FontSelect({
         ))}
       </optgroup>
       {added.length > 0 && (
-        <optgroup label="Added fonts">
+        <optgroup label={t('fonts.picker.added')}>
           {added.map((family) => (
             <option key={family} value={family} style={{ fontFamily: `"${family}"` }}>
               {family}
@@ -60,7 +67,7 @@ export function FontSelect({
           ))}
         </optgroup>
       )}
-      <option value={ADD_FONT}>Add font file…</option>
+      <option value={ADD_FONT}>{t('fonts.addFile')}</option>
     </select>
   )
 }

@@ -1,1 +1,9 @@
-{}
+{
+  "bar": {
+    "label": "Text style",
+    "fontSize": "Font size",
+    "smaller": "Smaller text",
+    "larger": "Larger text",
+    "bold": "Bold"
+  }
+}

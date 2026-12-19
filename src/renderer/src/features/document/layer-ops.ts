@@ -1,3 +1,4 @@
+import { i18n } from '../../i18n'
 import { current, type Draft } from 'immer'
 import type { Layer, StudioDocument, TextLayer } from '@shared/document/model'
 import { measureTextHeight } from '../canvas/text-metrics'
@@ -17,7 +18,7 @@ function refit(layer: Draft<Layer>): void {
 /** Adds a layer on top of the active page; `alsoApply` runs in the same undo step (e.g. registering its asset). */
 export function addLayer(
   layer: Layer,
-  label = `Add ${layer.name.toLowerCase()}`,
+  label = i18n.t('editor.undo.addLayer', { name: layer.name.toLowerCase() }),
   alsoApply?: (draft: Draft<StudioDocument>) => void
 ): void {
   const pageId = activePageId()
@@ -55,7 +56,7 @@ export function deleteLayers(ids: string[]): void {
   const pageId = activePageId()
   if (!pageId || ids.length === 0) return
   const remove = new Set(ids)
-  useDocumentStore.getState().commit(ids.length > 1 ? `Delete ${ids.length} layers` : 'Delete layer', (d) => {
+  useDocumentStore.getState().commit(i18n.t('editor.undo.deleteLayers', { count: ids.length }), (d) => {
     const page = draftPage(d, pageId)
     page.layers = page.layers.filter((l) => !remove.has(l.id))
   })
@@ -66,7 +67,7 @@ export function duplicateLayers(ids: string[]): void {
   const pageId = activePageId()
   if (!pageId || ids.length === 0) return
   const created: string[] = []
-  useDocumentStore.getState().commit('Duplicate', (d) => {
+  useDocumentStore.getState().commit(i18n.t('common.duplicate'), (d) => {
     const page = draftPage(d, pageId)
     for (const id of ids) {
       const index = page.layers.findIndex((l) => l.id === id)
@@ -75,7 +76,7 @@ export function duplicateLayers(ids: string[]): void {
       const copy = {
         ...structuredClone(current(source)),
         id: crypto.randomUUID(),
-        name: `${source.name} copy`
+        name: i18n.t('editor.undo.copyName', { name: source.name })
       }
       copy.x += 20
       copy.y += 20
@@ -90,7 +91,7 @@ export function duplicateLayers(ids: string[]): void {
 export function moveLayer(layerId: string, index: number): void {
   const pageId = activePageId()
   if (!pageId) return
-  useDocumentStore.getState().commit('Reorder layers', (d) => {
+  useDocumentStore.getState().commit(i18n.t('editor.undo.reorderLayers'), (d) => {
     const layers = draftPage(d, pageId).layers
     const from = layers.findIndex((l) => l.id === layerId)
     if (from < 0) return
@@ -103,24 +104,26 @@ export function moveLayer(layerId: string, index: number): void {
 export function shiftLayers(ids: string[], delta: number): void {
   const pageId = activePageId()
   if (!pageId || ids.length === 0) return
-  useDocumentStore.getState().commit(delta > 0 ? 'Bring forward' : 'Send backward', (d) => {
-    const layers = draftPage(d, pageId).layers
-    const selected = new Set(ids)
-    const step = Number.isFinite(delta)
-    // Step moves process the leading layer first so selected layers never swap with each other;
-    // to-front/back processes the trailing layer first so their relative order is preserved.
-    const leadingFirst = delta > 0 === step
-    const order = layers.filter((l) => selected.has(l.id))
-    if (leadingFirst) order.reverse()
-    for (const layer of order) {
-      const from = layers.findIndex((l) => l.id === layer.id)
-      const to = step ? from + Math.sign(delta) : delta > 0 ? layers.length - 1 : 0
-      const target = layers[to]
-      if (to < 0 || to >= layers.length || (step && target && selected.has(target.id))) continue
-      layers.splice(from, 1)
-      layers.splice(to, 0, layer)
-    }
-  })
+  useDocumentStore
+    .getState()
+    .commit(delta > 0 ? i18n.t('editor.arrange.forward') : i18n.t('editor.arrange.backward'), (d) => {
+      const layers = draftPage(d, pageId).layers
+      const selected = new Set(ids)
+      const step = Number.isFinite(delta)
+      // Step moves process the leading layer first so selected layers never swap with each other;
+      // to-front/back processes the trailing layer first so their relative order is preserved.
+      const leadingFirst = delta > 0 === step
+      const order = layers.filter((l) => selected.has(l.id))
+      if (leadingFirst) order.reverse()
+      for (const layer of order) {
+        const from = layers.findIndex((l) => l.id === layer.id)
+        const to = step ? from + Math.sign(delta) : delta > 0 ? layers.length - 1 : 0
+        const target = layers[to]
+        if (to < 0 || to >= layers.length || (step && target && selected.has(target.id))) continue
+        layers.splice(from, 1)
+        layers.splice(to, 0, layer)
+      }
+    })
 }
 
 export function nudgeLayers(ids: string[], dx: number, dy: number): void {
@@ -130,7 +133,7 @@ export function nudgeLayers(ids: string[], dx: number, dy: number): void {
     page.layers
       .filter((l) => ids.includes(l.id) && !l.locked)
       .map((l) => [l.id, { x: l.x + dx, y: l.y + dy }]),
-    'Nudge',
+    i18n.t('editor.undo.nudge'),
     `nudge:${ids.join(',')}`
   )
 }
@@ -138,7 +141,7 @@ export function nudgeLayers(ids: string[], dx: number, dy: number): void {
 export function renameDocument(name: string): void {
   const trimmed = name.trim()
   if (!trimmed) return
-  useDocumentStore.getState().commit('Rename document', (d) => {
+  useDocumentStore.getState().commit(i18n.t('editor.undo.renameDocument'), (d) => {
     d.name = trimmed
   })
 }

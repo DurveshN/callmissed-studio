@@ -1,10 +1,12 @@
 import { useEffect } from 'react'
 import { X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 import { useConfirmStore } from './confirm'
 import { useToastStore } from './notify'
 import styles from './ui.module.css'
 
 export function Toaster() {
+  const { t: tr } = useTranslation()
   const toasts = useToastStore((s) => s.toasts)
   const dismiss = useToastStore((s) => s.dismiss)
   return (
@@ -12,7 +14,11 @@ export function Toaster() {
       {toasts.map((t) => (
         <div key={t.id} className={styles.toast} data-kind={t.kind}>
           <span>{t.message}</span>
-          <button className={styles.iconButton} onClick={() => dismiss(t.id)} aria-label="Dismiss">
+          <button
+            className={styles.iconButton}
+            onClick={() => dismiss(t.id)}
+            aria-label={tr('common.dismiss')}
+          >
             <X size={14} />
           </button>
         </div>

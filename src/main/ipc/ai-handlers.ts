@@ -6,6 +6,7 @@ import type { LibraryDb } from '../services/library-db'
 import type { ProjectService } from '../services/project-service'
 import type { SecretStore } from '../services/secret-store'
 import { handle } from './router'
+import { tMain } from '../i18n'
 
 export function registerAiHandlers(
   secrets: SecretStore,
@@ -36,12 +37,14 @@ export function registerAiHandlers(
 
   handle('ai:generate', async ({ requestId, docId, model, prompt, n, size, reference }) => {
     const info = await catalog.find(model)
-    if (!info)
-      throw new StudioError('API', 'This model is not offered for image editing. Refresh the model list.')
+    if (!info) throw new StudioError('API', tMain('main.ai.notOffered'))
     if (!info.available)
-      throw new StudioError('API', `${info.name} is not available: ${info.note ?? 'unknown reason'}.`)
+      throw new StudioError(
+        'API',
+        tMain('main.ai.unavailable', { name: info.name, reason: info.note ?? tMain('main.ai.unknownReason') })
+      )
     if (reference.byteLength > info.referenceMaxBytes) {
-      throw new StudioError('API', `The page picture is too large for ${info.name}.`)
+      throw new StudioError('API', tMain('main.ai.tooLarge', { name: info.name }))
     }
     const controller = new AbortController()
     running.set(requestId, controller)

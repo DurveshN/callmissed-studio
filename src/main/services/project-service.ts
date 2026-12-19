@@ -12,6 +12,7 @@ import { writeFileAtomic } from './fs-utils'
 import type { LibraryDb } from './library-db'
 import { packProject, unpackProject } from './project-file'
 import type { WorkspaceStore } from './workspace-store'
+import { tMain } from '../i18n'
 
 const MAX_SOURCE_BYTES = 1024 ** 3
 
@@ -50,17 +51,16 @@ export class ProjectService {
     try {
       size = (await stat(path)).size
     } catch {
-      throw new StudioError('INVALID_INPUT', 'File not found')
+      throw new StudioError('INVALID_INPUT', tMain('main.file.notFound'))
     }
-    if (size > MAX_SOURCE_BYTES) throw new StudioError('INVALID_INPUT', 'File is larger than 1 GB')
+    if (size > MAX_SOURCE_BYTES) throw new StudioError('INVALID_INPUT', tMain('main.file.tooLarge'))
     return readFile(path)
   }
 
   private async openSource(path: string): Promise<OpenedSource> {
     const bytes = await this.readLimited(path)
     const mime = sniffMime(bytes)
-    if (!mime)
-      throw new StudioError('INVALID_INPUT', 'Unsupported file. Open a PNG, JPEG, WebP, GIF, BMP or PDF.')
+    if (!mime) throw new StudioError('INVALID_INPUT', tMain('main.file.unsupported'))
 
     const docId = randomUUID()
     const sourceAssetId = randomUUID()
@@ -80,7 +80,7 @@ export class ProjectService {
   private async openProject(path: string): Promise<OpenedProject> {
     const contents = unpackProject(await this.readLimited(path))
     const docId = contents.document.id
-    if (this.open.has(docId)) throw new StudioError('INVALID_INPUT', 'This project is already open')
+    if (this.open.has(docId)) throw new StudioError('INVALID_INPUT', tMain('main.project.alreadyOpen'))
 
     // A leftover workspace for the same document is superseded by the file the user chose.
     await this.deps.workspaces.remove(docId)
@@ -229,8 +229,10 @@ export class ProjectService {
     const bytes = await this.readLimited(path)
     const mime = sniffMime(bytes)
     if (!mime || (mime === 'application/pdf' && !allowPdf)) {
-      const kinds = 'a PNG, JPEG, WebP, GIF or BMP image'
-      throw new StudioError('INVALID_INPUT', `Choose ${allowPdf ? `a PDF or ${kinds}` : kinds}`)
+      throw new StudioError(
+        'INVALID_INPUT',
+        tMain(allowPdf ? 'main.file.choosePdfOrImage' : 'main.file.chooseImage')
+      )
     }
     const assetId = randomUUID()
     await this.deps.workspaces.writeAsset(docId, assetId, mime, bytes)

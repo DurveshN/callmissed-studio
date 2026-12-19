@@ -2,6 +2,7 @@ import { BrowserWindow, dialog, type FileFilter } from 'electron'
 import { IMAGE_EXTENSIONS, OPENABLE_EXTENSIONS } from '@shared/file-types'
 import { FONT_EXTENSIONS } from '@shared/fonts/added'
 import { PROJECT_EXTENSION } from '@shared/project/format'
+import { tMain } from './i18n'
 
 function parent(): BrowserWindow | undefined {
   return BrowserWindow.getFocusedWindow() ?? BrowserWindow.getAllWindows()[0]
@@ -31,21 +32,21 @@ async function pickSave(defaultPath: string, filters: FileFilter[]): Promise<str
 export const dialogs = {
   pickOpenFile: () =>
     pickOne([
-      { name: 'Images, PDFs and projects', extensions: [...OPENABLE_EXTENSIONS] },
-      { name: 'CallMissed Studio project', extensions: [PROJECT_EXTENSION] },
-      { name: 'Images', extensions: [...IMAGE_EXTENSIONS] },
-      { name: 'PDF', extensions: ['pdf'] }
+      { name: tMain('main.filters.openable'), extensions: [...OPENABLE_EXTENSIONS] },
+      { name: tMain('main.filters.project'), extensions: [PROJECT_EXTENSION] },
+      { name: tMain('main.filters.images'), extensions: [...IMAGE_EXTENSIONS] },
+      { name: tMain('main.filters.pdf'), extensions: ['pdf'] }
     ]),
-  pickImage: () => pickOne([{ name: 'Images', extensions: [...IMAGE_EXTENSIONS] }]),
-  pickFont: () => pickOne([{ name: 'Fonts', extensions: [...FONT_EXTENSIONS] }]),
+  pickImage: () => pickOne([{ name: tMain('main.filters.images'), extensions: [...IMAGE_EXTENSIONS] }]),
+  pickFont: () => pickOne([{ name: tMain('main.filters.fonts'), extensions: [...FONT_EXTENSIONS] }]),
   pickPages: () =>
     pickMany([
-      { name: 'PDFs and images', extensions: ['pdf', ...IMAGE_EXTENSIONS] },
-      { name: 'PDF', extensions: ['pdf'] },
-      { name: 'Images', extensions: [...IMAGE_EXTENSIONS] }
+      { name: tMain('main.filters.pdfsAndImages'), extensions: ['pdf', ...IMAGE_EXTENSIONS] },
+      { name: tMain('main.filters.pdf'), extensions: ['pdf'] },
+      { name: tMain('main.filters.images'), extensions: [...IMAGE_EXTENSIONS] }
     ]),
   pickProjectSavePath: (suggestedName: string) =>
-    pickSave(suggestedName, [{ name: 'CallMissed Studio project', extensions: [PROJECT_EXTENSION] }]),
+    pickSave(suggestedName, [{ name: tMain('main.filters.project'), extensions: [PROJECT_EXTENSION] }]),
   pickExportPath: (suggestedName: string, format: 'png' | 'jpeg' | 'webp' | 'pdf') => {
     const ext = format === 'jpeg' ? 'jpg' : format
     return pickSave(`${suggestedName}.${ext}`, [{ name: format.toUpperCase(), extensions: [ext] }])

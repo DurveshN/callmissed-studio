@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import ui from '../ui/ui.module.css'
+import { i18n } from '../i18n'
 import styles from './App.module.css'
 
 interface State {
@@ -22,11 +23,11 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
     if (!this.state.error) return this.props.children
     return (
       <div className={styles.crash} role="alert">
-        <h1>Something went wrong</h1>
-        <p>Your work is autosaved. Reload to continue — unsaved changes will be offered for recovery.</p>
+        <h1>{i18n.t('common.somethingWentWrong')}</h1>
+        <p>{i18n.t('app.crash.text')}</p>
         <pre>{this.state.error.message}</pre>
         <button className={ui.primaryButton} onClick={() => window.location.reload()}>
-          Reload
+          {i18n.t('app.crash.reload')}
         </button>
       </div>
     )

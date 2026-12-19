@@ -1,1 +1,16 @@
-{}
+{
+  "layerNames": {
+    "text": "文字",
+    "rect": "矩形",
+    "ellipse": "橢圓",
+    "line": "直線"
+  },
+  "undo": {
+    "transform": "變形",
+    "move": "移動"
+  },
+  "textTool": {
+    "hint": "點一下以新增文字，或拖曳以繪製文字方塊",
+    "stop": "停止新增文字"
+  }
+}

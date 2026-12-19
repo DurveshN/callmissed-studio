@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ModelRow } from '../models/ModelRow'
 import { modelActions, useModelsStore } from '../models/models-store'
 import ui from '../../ui/ui.module.css'
@@ -8,6 +9,7 @@ import { GeneralSection } from './GeneralSection'
 import styles from './SettingsDialog.module.css'
 
 export function SettingsDialog({ onClose }: { onClose(): void }) {
+  const { t } = useTranslation()
   const statuses = useModelsStore((s) => s.statuses)
   const settings = useModelsStore((s) => s.settings)
 
@@ -26,14 +28,14 @@ export function SettingsDialog({ onClose }: { onClose(): void }) {
         onMouseDown={(e) => e.stopPropagation()}
       >
         <h2 id="settings-title" className={ui.dialogTitle}>
-          Settings
+          {t('settings.title')}
         </h2>
 
         <GeneralSection />
 
         <section className={styles.section}>
-          <h3 className={styles.heading}>AI models</h3>
-          <p className={styles.hint}>Models run on this computer. Downloads resume if interrupted.</p>
+          <h3 className={styles.heading}>{t('settings.models.heading')}</h3>
+          <p className={styles.hint}>{t('settings.models.hint')}</p>
           <ul className={styles.list}>
             {statuses.map((status) => (
               <ModelRow key={status.id} status={status} />
@@ -46,7 +48,7 @@ export function SettingsDialog({ onClose }: { onClose(): void }) {
         <CallMissedSection />
 
         <section className={styles.section}>
-          <h3 className={styles.heading}>Performance</h3>
+          <h3 className={styles.heading}>{t('settings.performance.heading')}</h3>
           <label className={styles.option}>
             <input
               type="checkbox"
@@ -54,18 +56,15 @@ export function SettingsDialog({ onClose }: { onClose(): void }) {
               onChange={(e) => void modelActions.updateSettings({ gpu: e.target.checked ? 'auto' : 'off' })}
             />
             <span>
-              <strong>Use GPU acceleration when available</strong>
-              <span className={styles.hint}>
-                Uses DirectML on supported graphics cards and falls back to the CPU automatically. Turn off if
-                you see rendering glitches or driver errors.
-              </span>
+              <strong>{t('settings.performance.gpu')}</strong>
+              <span className={styles.hint}>{t('settings.performance.gpuHint')}</span>
             </span>
           </label>
         </section>
 
         <div className={ui.dialogActions}>
           <button className={ui.primaryButton} onClick={onClose}>
-            Done
+            {t('common.done')}
           </button>
         </div>
       </div>

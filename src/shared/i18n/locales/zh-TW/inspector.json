@@ -1,1 +1,93 @@
-{}
+{
+  "geometry": {
+    "heading": "位置與大小",
+    "x": "X",
+    "y": "Y",
+    "length": "長度",
+    "width": "寬度",
+    "height": "高度",
+    "rotation": "旋轉",
+    "opacity": "不透明度"
+  },
+  "undo": {
+    "move": "移動",
+    "resize": "調整大小",
+    "rotate": "旋轉",
+    "editText": "編輯文字",
+    "changeFont": "變更字型",
+    "fontSize": "字型大小",
+    "fontWeight": "字重",
+    "textColor": "文字色彩",
+    "alignText": "對齊文字"
+  },
+  "text": {
+    "heading": "文字",
+    "content": "內容",
+    "font": "字型",
+    "size": "大小",
+    "weight": "字重",
+    "lineHeight": "行高",
+    "color": "色彩",
+    "align": {
+      "left": "靠左對齊",
+      "center": "置中對齊",
+      "right": "靠右對齊"
+    },
+    "italic": "斜體"
+  },
+  "weights": {
+    "100": "極細",
+    "300": "細體",
+    "400": "標準",
+    "500": "中等",
+    "600": "半粗",
+    "700": "粗體",
+    "900": "特粗"
+  },
+  "shape": {
+    "heading": "外觀",
+    "fill": "填色",
+    "hasFill": "使用填色",
+    "fillColor": "填色色彩",
+    "stroke": "框線",
+    "hasStroke": "使用框線",
+    "strokeColor": "框線色彩",
+    "strokeWidth": "框線粗細"
+  },
+  "document": {
+    "heading": "文件",
+    "name": "名稱",
+    "source": "來源",
+    "pageSize": "頁面大小",
+    "pages": "頁數"
+  },
+  "arrange": {
+    "heading": "排列"
+  },
+  "page": {
+    "heading": "頁面",
+    "rotateLeft": "向左旋轉頁面",
+    "rotateRight": "向右旋轉頁面",
+    "crop": "裁切頁面",
+    "detachHint": "將頁面影像移到可移動與縮放的圖層，放在空白頁面上",
+    "detach": "將背景轉為圖層"
+  },
+  "multi": {
+    "selected_other": "已選取 {{count}} 個圖層",
+    "delete": "刪除所選項目"
+  },
+  "image": {
+    "heading": "影像",
+    "crop": "裁切影像",
+    "setAsBackgroundHint": "將此影像設為頁面；目前的背景會變成圖層",
+    "setAsBackground": "設為背景"
+  },
+  "adjust": {
+    "heading": "調整",
+    "brightness": "亮度",
+    "contrast": "對比",
+    "saturation": "飽和度",
+    "reset": "重設",
+    "undo": "調整"
+  }
+}

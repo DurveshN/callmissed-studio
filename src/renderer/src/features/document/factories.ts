@@ -1,3 +1,4 @@
+import { i18n } from '../../i18n'
 import type { ImageLayer, ShapeLayer, TextLayer } from '@shared/document/model'
 
 import { DEFAULT_FONT } from '../fonts/catalog'
@@ -13,13 +14,13 @@ const base = (name: string) => ({
 
 export function newTextLayer(x: number, y: number, fontSize: number): TextLayer {
   return {
-    ...base('Text'),
+    ...base(i18n.t('canvas.layerNames.text')),
     type: 'text',
     x,
     y,
     width: fontSize * 8,
     height: fontSize * 1.2,
-    text: 'Text',
+    text: i18n.t('canvas.layerNames.text'),
     fontFamily: DEFAULT_FONT,
     fontSize,
     fontWeight: 400,
@@ -36,7 +37,11 @@ export function newShapeLayer(
   box: { x: number; y: number; width: number; height: number; rotation?: number },
   strokeWidth: number
 ): ShapeLayer {
-  const names = { rect: 'Rectangle', ellipse: 'Ellipse', line: 'Line' } as const
+  const names = {
+    rect: i18n.t('canvas.layerNames.rect'),
+    ellipse: i18n.t('canvas.layerNames.ellipse'),
+    line: i18n.t('canvas.layerNames.line')
+  }
   return {
     ...base(names[shape]),
     type: 'shape',

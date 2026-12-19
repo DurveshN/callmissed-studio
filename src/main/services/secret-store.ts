@@ -1,6 +1,7 @@
 import { readFile, rm } from 'node:fs/promises'
 import { StudioError } from '@shared/ipc/result'
 import { writeFileAtomic } from './fs-utils'
+import { tMain } from '../i18n'
 
 /** The part of Electron's safeStorage used here (injectable for tests). */
 export interface Cipher {
@@ -37,16 +38,10 @@ export class SecretStore {
   async setKey(key: string): Promise<void> {
     const trimmed = key.trim()
     if (!KEY_PATTERN.test(trimmed)) {
-      throw new StudioError(
-        'INVALID_INPUT',
-        'That does not look like a CallMissed API key (it starts with cm_).'
-      )
+      throw new StudioError('INVALID_INPUT', tMain('main.callmissed.keyFormat'))
     }
     if (!this.available) {
-      throw new StudioError(
-        'INVALID_INPUT',
-        'Secure storage is not available on this PC, so the key cannot be saved safely.'
-      )
+      throw new StudioError('INVALID_INPUT', tMain('main.callmissed.noSecureStorage'))
     }
     await writeFileAtomic(this.file, this.cipher.encryptString(trimmed))
   }

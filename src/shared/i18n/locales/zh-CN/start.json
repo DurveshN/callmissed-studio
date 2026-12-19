@@ -2,5 +2,22 @@
   "language": {
     "title": "选择语言",
     "text": "CallMissed Studio 将使用此语言。你可以随时在设置中更改。"
+  },
+  "subtitle": "编辑图片和 PDF 中的文字与对象。",
+  "settings": "设置",
+  "open": {
+    "title": "打开图片、PDF 或项目",
+    "hint": "或将文件拖放到此窗口任意位置 · PNG、JPEG、WebP、GIF、BMP、PDF、.cmsp"
+  },
+  "recover": {
+    "heading": "恢复未保存的工作",
+    "lastChange": "最后修改于 {{date}}",
+    "recover": "恢复",
+    "discard": "丢弃"
+  },
+  "recent": {
+    "heading": "最近的项目",
+    "forget": "从最近列表中移除",
+    "forgetNamed": "从最近列表中移除 {{name}}"
   }
 }

@@ -1,1 +1,16 @@
-{}
+{
+  "layerNames": {
+    "text": "Text",
+    "rect": "Rectangle",
+    "ellipse": "Ellipse",
+    "line": "Line"
+  },
+  "undo": {
+    "transform": "Transform",
+    "move": "Move"
+  },
+  "textTool": {
+    "hint": "Click to add text, or drag to draw a text box",
+    "stop": "Stop adding text"
+  }
+}

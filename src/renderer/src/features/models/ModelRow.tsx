@@ -1,20 +1,12 @@
 import { useState } from 'react'
 import { CheckCircle2, Download, FlaskConical, Loader2, Trash2, X } from 'lucide-react'
 import type { ModelStatus } from '@shared/ml/models'
+import { useTranslation } from 'react-i18next'
 import { runJob } from '../ml/ml-client'
 import { notify } from '../../ui/notify'
 import ui from '../../ui/ui.module.css'
-import { formatBytes, isBusy, modelActions } from './models-store'
+import { formatBytes, isBusy, modelActions, packDescription, packName } from './models-store'
 import styles from './Models.module.css'
-
-const STATE_LABEL: Record<ModelStatus['state'], string> = {
-  missing: 'Not installed',
-  queued: 'Waiting…',
-  downloading: 'Downloading',
-  verifying: 'Verifying…',
-  installed: 'Installed',
-  error: 'Failed'
-}
 
 interface Props {
   status: ModelStatus
@@ -23,6 +15,8 @@ interface Props {
 }
 
 export function ModelRow({ status, selectable }: Props) {
+  const { t } = useTranslation()
+  const name = packName(status)
   const [testing, setTesting] = useState(false)
   const busy = isBusy(status)
   const percent = status.totalBytes ? Math.floor((status.receivedBytes / status.totalBytes) * 100) : 0
@@ -31,10 +25,10 @@ export function ModelRow({ status, selectable }: Props) {
     setTesting(true)
     try {
       const result = await runJob('probe', { model: status.id })
-      const device = result.provider === 'dml' ? 'GPU (DirectML)' : 'CPU'
-      notify.info(`${status.name} works — loaded on ${device} in ${result.loadMs} ms.`)
+      const device = result.provider === 'dml' ? t('models.row.deviceGpu') : t('models.row.deviceCpu')
+      notify.info(t('models.row.testOk', { name, device, ms: result.loadMs }))
     } catch (error) {
-      notify.error(error, `${status.name} could not be loaded`)
+      notify.error(error, t('models.row.testFailed', { name }))
     } finally {
       setTesting(false)
     }
@@ -46,7 +40,7 @@ export function ModelRow({ status, selectable }: Props) {
         <input
           type="checkbox"
           className={styles.check}
-          aria-label={`Download ${status.name}`}
+          aria-label={t('models.row.downloadNamed', { name })}
           checked={selectable.checked}
           disabled={busy}
           onChange={(e) => selectable.onChange(e.target.checked)}
@@ -55,13 +49,13 @@ export function ModelRow({ status, selectable }: Props) {
       {status.state === 'installed' && <CheckCircle2 size={18} className={styles.ok} />}
       <div className={styles.info}>
         <div className={styles.title}>
-          <strong>{status.name}</strong>
-          {status.group === 'optional' && <span className={styles.badge}>Optional</span>}
+          <strong>{name}</strong>
+          {status.group === 'optional' && <span className={styles.badge}>{t('models.row.optional')}</span>}
         </div>
-        <p className={styles.description}>{status.description}</p>
+        <p className={styles.description}>{packDescription(status)}</p>
         <p className={styles.meta}>
           {formatBytes(status.totalBytes)} · {status.license} ·{' '}
-          <span data-testid="model-state">{STATE_LABEL[status.state]}</span>
+          <span data-testid="model-state">{t(`models.state.${status.state}`)}</span>
           {status.state === 'downloading' && ` ${percent}%`}
         </p>
         {busy && (
@@ -69,7 +63,7 @@ export function ModelRow({ status, selectable }: Props) {
             className={styles.progress}
             max={status.totalBytes}
             value={status.receivedBytes}
-            aria-label="Download progress"
+            aria-label={t('models.row.progress')}
           />
         )}
         {status.error && <p className={styles.error}>{status.error}</p>}
@@ -78,23 +72,24 @@ export function ModelRow({ status, selectable }: Props) {
         <div className={styles.actions}>
           {busy && (
             <button className={ui.button} onClick={() => void modelActions.cancel(status.id)}>
-              <X size={14} /> Cancel
+              <X size={14} /> {t('common.cancel')}
             </button>
           )}
           {(status.state === 'missing' || status.state === 'error') && (
             <button className={ui.button} onClick={() => void modelActions.download([status.id])}>
-              <Download size={14} /> {status.state === 'error' ? 'Retry' : 'Download'}
+              <Download size={14} /> {status.state === 'error' ? t('common.retry') : t('models.download')}
             </button>
           )}
           {status.state === 'installed' && (
             <>
               <button className={ui.button} disabled={testing} onClick={() => void test()}>
-                {testing ? <Loader2 size={14} className={styles.spin} /> : <FlaskConical size={14} />} Test
+                {testing ? <Loader2 size={14} className={styles.spin} /> : <FlaskConical size={14} />}{' '}
+                {t('models.row.test')}
               </button>
               <button
                 className={ui.iconButton}
-                aria-label={`Remove ${status.name}`}
-                title="Remove"
+                aria-label={t('models.row.removeNamed', { name })}
+                title={t('common.remove')}
                 onClick={() => void modelActions.remove(status.id)}
               >
                 <Trash2 size={16} />

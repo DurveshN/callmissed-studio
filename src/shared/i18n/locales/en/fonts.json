@@ -1,1 +1,21 @@
-{}
+{
+  "addFile": "Add font file…",
+  "picker": {
+    "label": "Font",
+    "included": "Included fonts",
+    "windows": "Windows fonts",
+    "added": "Added fonts"
+  },
+  "errors": {
+    "add": "Could not add the font",
+    "remove": "Could not remove the font"
+  },
+  "settings": {
+    "heading": "Fonts",
+    "hint": "Fonts you add are available in every project. A project keeps its own copy of the fonts it uses, so it looks the same on another computer. Only add fonts you are allowed to use and embed.",
+    "added": "Added “{{family}}”.",
+    "italicStyle": "{{weight}} italic",
+    "notEmbeddable": "Cannot be embedded in PDFs",
+    "removeNamed": "Remove {{family}} {{style}}"
+  }
+}

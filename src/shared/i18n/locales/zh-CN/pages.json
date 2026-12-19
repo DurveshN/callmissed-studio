@@ -1,1 +1,41 @@
-{}
+{
+  "navigator": {
+    "label": "页面",
+    "previous": "上一页 (Page Up)",
+    "next": "下一页 (Page Down)",
+    "position": "第 {{page}} 页，共 {{count}} 页"
+  },
+  "menu": {
+    "insertAfter": "在后面插入 PDF 或图片",
+    "blankAfter": "在后面添加空白页",
+    "duplicate": "复制页面",
+    "moveToStart": "移到开头",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "moveToEnd": "移到末尾",
+    "rotateLeft": "向左旋转",
+    "rotateRight": "向右旋转",
+    "delete": "删除页面"
+  },
+  "panel": {
+    "insertTitle": "在当前页后插入 PDF 或图片的页面",
+    "insert": "插入 PDF / 图片",
+    "blankTitle": "在当前页后添加空白页",
+    "blank": "空白页",
+    "hint": "拖动页面可调整顺序。右键单击页面查看更多操作。",
+    "page": "第 {{page}} 页",
+    "actions": "第 {{page}} 页的操作"
+  },
+  "undo": {
+    "move": "移动页面",
+    "delete": "删除页面",
+    "blank": "添加空白页",
+    "duplicate": "复制页面",
+    "insert_other": "插入 {{count}} 页"
+  },
+  "inserted_other": "已插入 {{count}} 页",
+  "errors": {
+    "add": "无法添加页面",
+    "insert": "无法插入页面"
+  }
+}

@@ -1,1 +1,74 @@
-{}
+{
+  "tools": {
+    "select": "选择",
+    "hand": "抓手",
+    "text": "文字",
+    "rect": "矩形",
+    "ellipse": "椭圆",
+    "line": "直线",
+    "magic": "魔术选择 — 点击一个对象",
+    "erase": "橡皮擦 — 涂抹要移除的内容",
+    "crop": "裁剪 — 所选图片或整个页面"
+  },
+  "topBar": {
+    "open": "打开… (Ctrl+O)",
+    "save": "保存 (Ctrl+S)",
+    "export": "导出 (Ctrl+E)",
+    "unsaved": "有未保存的更改",
+    "tools": "工具",
+    "withKey": "{{label}} ({{key}})",
+    "insertImage": "插入图片 (I)",
+    "detectText": "识别文字 (D) — 所选图片或整个页面",
+    "removeBackground": "移除背景 — 所选图片或整个页面",
+    "undo": "撤销 {{label}} (Ctrl+Z)",
+    "redo": "重做 {{label}} (Ctrl+Y)",
+    "zoomOut": "缩小 (Ctrl+-)",
+    "actualSize": "实际大小 (Ctrl+1)",
+    "zoomIn": "放大 (Ctrl+=)",
+    "fit": "适应屏幕 (Ctrl+0)",
+    "settings": "设置",
+    "close": "关闭文档"
+  },
+  "tabs": {
+    "inspector": "属性",
+    "layers": "图层",
+    "pages": "页面",
+    "pagesCount": "页面 ({{n}})",
+    "ai": "AI",
+    "aiCount": "AI ({{n}})"
+  },
+  "unsaved": {
+    "title": "有未保存的更改",
+    "message": "是否先保存对“{{name}}”的更改？",
+    "document": "文档",
+    "discard": "不保存"
+  },
+  "commands": {
+    "openFailed": "无法打开文件",
+    "recoverFailed": "无法恢复文档",
+    "saved": "已保存",
+    "saveFailed": "无法保存项目",
+    "insertImage": "插入图片",
+    "insertImageFailed": "无法插入图片",
+    "exported": "已导出",
+    "exportFailed": "导出失败",
+    "searchablePurpose": "使扫描页面可搜索",
+    "exportingPdf": "正在导出 PDF…",
+    "preparingPage": "正在准备第 {{done}} 页，共 {{total}} 页…",
+    "writingPdf": "正在写入 PDF…"
+  },
+  "undo": {
+    "addLayer": "添加{{name}}",
+    "deleteLayers_other": "删除 {{count}} 个图层",
+    "copyName": "{{name}} 副本",
+    "reorderLayers": "调整图层顺序",
+    "nudge": "微移",
+    "renameDocument": "重命名文档"
+  },
+  "arrange": {
+    "front": "置于顶层",
+    "forward": "上移一层",
+    "backward": "下移一层",
+    "back": "置于底层"
+  }
+}
