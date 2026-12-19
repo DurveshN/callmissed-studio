@@ -3,6 +3,7 @@ import { ModelRow } from '../models/ModelRow'
 import { modelActions, useModelsStore } from '../models/models-store'
 import ui from '../../ui/ui.module.css'
 import { CallMissedSection } from './CallMissedSection'
+import { FontsSection } from './FontsSection'
 import styles from './SettingsDialog.module.css'
 
 export function SettingsDialog({ onClose }: { onClose(): void }) {
@@ -36,6 +37,8 @@ export function SettingsDialog({ onClose }: { onClose(): void }) {
             ))}
           </ul>
         </section>
+
+        <FontsSection />
 
         <CallMissedSection />
 
