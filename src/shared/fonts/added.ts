@@ -5,6 +5,14 @@ export const FONT_MIMES = ['font/ttf', 'font/otf'] as const
 export const FontMime = z.enum(FONT_MIMES)
 export type FontMime = z.infer<typeof FontMime>
 
+/** The font format from the file's first four bytes (single TrueType / OpenType fonts only). */
+export function sniffFontMime(bytes: Uint8Array): FontMime | null {
+  const tag = String.fromCharCode(...bytes.subarray(0, 4))
+  if (tag === 'OTTO') return 'font/otf'
+  if (tag === '\0\x01\0\0' || tag === 'true') return 'font/ttf'
+  return null
+}
+
 export const FONT_EXTENSIONS = ['ttf', 'otf'] as const
 export const MAX_FONT_BYTES = 64 * 1024 ** 2
 

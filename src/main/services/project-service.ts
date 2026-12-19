@@ -6,6 +6,7 @@ import type { History } from '@shared/document/history'
 import type { OpenedProject, OpenedSource, Recoverable } from '@shared/ipc/contracts'
 import { PROJECT_EXTENSION, PROJECT_FORMAT, schemaFor } from '@shared/project/format'
 import { sniffMime } from '@shared/file-types'
+import { sniffFontMime } from '@shared/fonts/added'
 import { StudioError } from '@shared/ipc/result'
 import { writeFileAtomic } from './fs-utils'
 import type { LibraryDb } from './library-db'
@@ -248,7 +249,8 @@ export class ProjectService {
     bytes: Uint8Array
   ): Promise<void> {
     this.assertOpen(docId)
-    if (sniffMime(bytes) !== mime)
+    // Fonts are assets too (added fonts the project carries), but never openable documents.
+    if ((sniffMime(bytes) ?? sniffFontMime(bytes)) !== mime)
       throw new StudioError('INVALID_INPUT', 'Asset bytes do not match their type')
     await this.deps.workspaces.writeAsset(docId, assetId, mime, bytes)
   }

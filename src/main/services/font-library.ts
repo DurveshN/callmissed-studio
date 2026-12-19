@@ -4,7 +4,13 @@ import { mkdir, readFile, rm, stat } from 'node:fs/promises'
 import { join } from 'node:path'
 import fontkit from '@cantoo/fontkit'
 import { z } from 'zod'
-import { LibraryFace, MAX_FONT_BYTES, type AddedFace, type FontMime } from '@shared/fonts/added'
+import {
+  LibraryFace,
+  MAX_FONT_BYTES,
+  sniffFontMime,
+  type AddedFace,
+  type FontMime
+} from '@shared/fonts/added'
 import { StudioError } from '@shared/ipc/result'
 import { writeFileAtomic } from './fs-utils'
 
@@ -22,11 +28,11 @@ interface ParsedFont {
 
 const invalid = (message: string) => new StudioError('INVALID_INPUT', message)
 
-/** The font format from the file's first four bytes; collections and web fonts are refused. */
+/** The font format; collections and web fonts get their own message. */
 function fontMime(bytes: Uint8Array): FontMime {
+  const mime = sniffFontMime(bytes)
+  if (mime) return mime
   const tag = String.fromCharCode(...bytes.subarray(0, 4))
-  if (tag === 'OTTO') return 'font/otf'
-  if (tag === '\0\x01\0\0' || tag === 'true') return 'font/ttf'
   if (tag === 'ttcf')
     throw invalid('Font collections (.ttc) are not supported yet. Use a single .ttf or .otf file.')
   if (tag === 'wOFF' || tag === 'wOF2')

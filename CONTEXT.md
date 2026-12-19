@@ -48,6 +48,14 @@ CallMissed Studio — open-source (MIT) Windows Electron app: local OCR/segmenta
 - `main` stays the owner's working version; multi-language work lives only on `multilang` and is not merged for now.
 - Spec: `docs/superpowers/specs/2026-12-19-multilang-design.md` (approved 2026-12-19). Milestones L1 custom fonts → L2 i18n → L3 CJK editing → L4 language packs → L5 more scripts.
 - Issue #1 reply posted 2026-12-19 promising the branch name once created; post it (owner approves the text) after L1.
+- **L1 custom fonts done** (tag `ml-L1`; plan `docs/superpowers/plans/2026-12-19-L1-custom-fonts.md`):
+  - Font library: `main/services/font-library.ts`, `userData/fonts/<sha256>.<ttf|otf>` + `fonts.json`. `inspectFont` (fontkit) refuses collections, web fonts, nameless or empty fonts; family = typographic family (name ID 16) else family; `embeddable` from OS/2 fsType bit 1. Families already in the catalog are refused (case-insensitive). IPC `fonts:list/add/remove/read`; `fonts:add` opens the dialog in main (no path from the renderer).
+  - Projects: `StudioDocument.fonts` (`DocumentFace`: face + `assetId`), font assets `font/ttf|otf`. Saved as **schema 2 only when `fonts` is non-empty** (`schemaFor`), so other projects still open in `main` builds. `writeAsset` accepts font bytes via `sniffFontMime`; opening files still uses image/PDF `sniffMime` only.
+  - Renderer (`features/fonts/added-fonts.ts`): faces register with `new FontFace(family, bytes)` (no URL, CSP unchanged), once per hash. Library registers at startup in the background; project faces register in `loadProject` before the document loads. Using an added family (`FontSelect`, or converting text matched to it) copies all its library faces into the project via `store.record()` — **outside undo**, like AI results.
+  - Font matching: the worker gets every registered face (`add-face`); upright added faces are candidates with category `sans`.
+  - PDF: `PdfPlan.fonts`; `resolveAddedFace` (font-files.ts) picks same slant, then nearest drawable weight; each font asset is read once per export (embedded fonts are cached by byte identity). Non-embeddable → user-facing error.
+  - Settings → Fonts lists the library with Remove.
+  - Tests: `font-library.test.ts`, project-file schema tests, pdf-writer added-font tests, `e2e/fonts.spec.ts` (renamed Lato "Qato" as a font no PC has; reopen in a fresh profile; untick searchable export there, because without the OCR model it stops to offer the download).
 
 ## Pinned toolchain (compatibility-constrained)
 
