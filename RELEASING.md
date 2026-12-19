@@ -16,6 +16,10 @@
 
 ## Notes
 
+- A tag with a pre-release part, such as `v0.10.0-multilang.1` (built from the `multilang` branch), is
+  published as a GitHub **pre-release**, so the README's "latest release" link keeps pointing at the
+  stable version. Pre-releases share app data (projects, models, settings) with the normal install.
+
 - Push the version tag on its own: GitHub starts no workflow for tags when more than three are
   pushed at once (`v0.9.0` was published by hand with `gh release create` for that reason).
 - The installer is **not code-signed** yet, so Windows SmartScreen warns on first run. Signing

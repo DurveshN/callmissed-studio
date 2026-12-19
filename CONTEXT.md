@@ -81,6 +81,7 @@ CallMissed Studio — open-source (MIT) Windows Electron app: local OCR/segmenta
   - PDF writer: runs containing combining marks (`\p{M}`: Thai/Indic vowel signs) are drawn as **outlines** (pdf-lib's embedded text keeps glyph advances but drops GPOS mark offsets), with invisible text written **one character at a time in reading order** (`logicalText`: shaped glyph order puts ि before its consonant; the dotted-circle placeholder fontkit adds to lone marks is removed), so copy/search returns the text as written. Outline cache key includes the face's PostScript name.
   - e2e `scripts.spec.ts` adds Hindi (`ocr-devanagari` + `font-deva`; Nirmala UI may win the match on Windows).
   - `THIRD_PARTY_LICENSES.md` regenerated (i18next, react-i18next, language and font packs).
+- **Pre-release prepared (not pushed)**: version `0.10.0-multilang.1`; `release.yml` publishes tags containing `-` as GitHub pre-releases (README's latest link stays on the stable release; see RELEASING.md). Local `npm run dist` → 135.5 MB installer; `npm run test:packaged` passes. Nothing pushed yet: the owner pushes `multilang` and the tag, then the issue #1 comment (text approved first).
 
 ## Pinned toolchain (compatibility-constrained)
 

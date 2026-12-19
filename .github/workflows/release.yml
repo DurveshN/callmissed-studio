@@ -30,8 +30,12 @@ jobs:
         run: |
           dir="release/${TAG#v}"
           files=("$dir"/*.exe "$dir"/*.blockmap)
+          # Tags with a pre-release part (v0.10.0-multilang.1) are published as pre-releases, so the
+          # repository's "latest" release, which the README links to, stays the stable one.
+          prerelease=()
+          if [[ "$TAG" == *-* ]]; then prerelease=(--prerelease); fi
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "${files[@]}" --clobber
           else
-            gh release create "$TAG" "${files[@]}" --title "CallMissed Studio ${TAG#v}" --generate-notes
+            gh release create "$TAG" "${files[@]}" --title "CallMissed Studio ${TAG#v}" --generate-notes "${prerelease[@]}"
           fi

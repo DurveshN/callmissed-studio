@@ -53,6 +53,8 @@ export function DetectBar() {
       {(status === 'ready' || status === 'error') && languages.length > 1 && (
         <select
           className={ui.select}
+          // Long language lists would otherwise push the status text out of the bar.
+          style={{ width: 'auto', maxWidth: 170 }}
           aria-label={t('detect.bar.language')}
           title={t('detect.bar.language')}
           value={pack}
