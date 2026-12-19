@@ -7,6 +7,7 @@ import { getHistory, useDocumentStore } from '../document/store'
 import { renderThumbnail } from '../export/render-page'
 import { cancelDetect } from '../text-detect/detect'
 import { flushAutosave } from './autosave'
+import { registerDocumentFonts } from '../fonts/added-fonts'
 
 async function documentFromSource(opened: OpenedSource): Promise<StudioDocument> {
   const name = opened.fileName.replace(/\.[^.]+$/, '') || 'Untitled'
@@ -66,7 +67,11 @@ export async function closeDocument(): Promise<void> {
   await call('window:set-dirty', { dirty: false })
 }
 
-function loadProject(opened: OpenedProject, dirty: boolean): void {
+async function loadProject(opened: OpenedProject, dirty: boolean): Promise<void> {
+  // Text is measured when it is first drawn, so the project's own fonts must be usable before that.
+  await registerDocumentFonts(opened.docId, opened.document.fonts ?? []).catch((error: unknown) =>
+    console.error('Failed to load the project fonts', error)
+  )
   useDocumentStore.getState().load({
     docId: opened.docId,
     doc: opened.document,
@@ -81,7 +86,7 @@ export async function openPath(path: string): Promise<void> {
   const opened = await call('workspace:open-path', { path })
   await closeDocument()
   if (opened.kind === 'project') {
-    loadProject(opened, false)
+    await loadProject(opened, false)
     return
   }
   try {
@@ -103,7 +108,7 @@ export async function openPath(path: string): Promise<void> {
 export async function recoverDocument(docId: string): Promise<void> {
   await closeDocument()
   // Recovered work was never saved to its project file, so it starts dirty.
-  loadProject(await call('workspace:recover', { docId }), true)
+  await loadProject(await call('workspace:recover', { docId }), true)
 }
 
 /** Saves to the project file (asking for a path when needed). Returns false if cancelled. */

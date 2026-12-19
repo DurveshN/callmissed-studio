@@ -16,6 +16,7 @@ import { ARRANGE_ACTIONS, arrange, canArrange } from '../arrange/arrange'
 import { ArrangeIcon } from '../arrange/ArrangeIcon'
 import { availableWeights, fontByFamily } from '../fonts/catalog'
 import { FontSelect } from '../fonts/FontSelect'
+import { addedWeights, useAddedFonts } from '../fonts/added-fonts'
 import { fontSizeUnit } from '../text/text-style'
 import { useDocumentColors } from '../document/document-colors'
 import { ColorPicker } from '../../ui/ColorPicker'
@@ -87,9 +88,12 @@ function GeometrySection({ layer }: { layer: Layer }) {
 
 function TextSection({ layer }: { layer: TextLayer }) {
   const doc = useDocumentStore((s) => s.doc)
+  const library = useAddedFonts((s) => s.library)
   const page = useDocumentStore(selectActivePage)
   const known = fontByFamily(layer.fontFamily)
-  const weights = known ? availableWeights(known) : WEIGHTS.map(([w]) => w)
+  const addedFaces = [...(doc?.fonts ?? []), ...library]
+  const added = addedWeights(addedFaces, layer.fontFamily)
+  const weights = known ? availableWeights(known) : added.length ? added : WEIGHTS.map(([w]) => w)
   const unit = doc && page ? fontSizeUnit(doc, page) : { perUnit: 1, suffix: 'px' }
   const colors = useDocumentColors()
   return (
