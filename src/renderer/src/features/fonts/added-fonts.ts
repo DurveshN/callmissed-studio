@@ -45,6 +45,9 @@ export function onFaceLoaded(listener: (face: LoadedFace) => void): () => void {
   return () => listeners.delete(listener)
 }
 
+/** Settles once every face registered so far has loaded (or failed). */
+export const facesSettled = (): Promise<unknown> => Promise.allSettled([...loaded.values()])
+
 /** Registers a face with the page once (by `key`), so text can use its family. */
 function register(key: string, face: FaceInfo, read: () => Promise<Uint8Array>): Promise<LoadedFace> {
   let pending = loaded.get(key)

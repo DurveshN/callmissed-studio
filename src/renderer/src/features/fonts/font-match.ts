@@ -1,4 +1,4 @@
-import { onFaceLoaded } from './added-fonts'
+import { facesSettled, onFaceLoaded } from './added-fonts'
 import type {
   FontMatchRequest,
   FontMatchResult,
@@ -7,6 +7,8 @@ import type {
 } from './font-match-protocol'
 
 let worker: Worker | null = null
+/** Faces loaded before the worker started have been posted to it (replays are asynchronous). */
+let facesPosted: Promise<unknown> = Promise.resolve()
 let nextId = 1
 const pending = new Map<number, { resolve(r: FontMatchResult | null): void; reject(e: Error): void }>()
 
@@ -35,14 +37,18 @@ function getWorker(): Worker {
       }
     } satisfies FontWorkerMessage)
   )
+  // Replayed faces are posted as their promises settle; matches must not overtake them.
+  facesPosted = facesSettled()
   return worker
 }
 
-/** Finds the bundled, system or added font that best reproduces the ink of a text line (null if none fits). */
-export function matchFont(request: FontMatchRequest): Promise<FontMatchResult | null> {
+/** Finds the bundled, system, pack or added font that best reproduces the ink of a text line (null if none fits). */
+export async function matchFont(request: FontMatchRequest): Promise<FontMatchResult | null> {
   const id = nextId++
+  const target = getWorker()
+  await facesPosted
   return new Promise((resolve, reject) => {
     pending.set(id, { resolve, reject })
-    getWorker().postMessage({ type: 'match', id, request } satisfies FontWorkerMessage)
+    target.postMessage({ type: 'match', id, request } satisfies FontWorkerMessage)
   })
 }
