@@ -10,8 +10,8 @@ export interface FontFile {
 export interface FontFamily {
   family: string
   category: FontCategory
-  /** Bundled (OFL, always available) or a font that ships with Windows 10/11. */
-  source: 'bundled' | 'system'
+  /** Bundled (OFL, always available), a font that ships with Windows 10/11, or a font the user added. */
+  source: 'bundled' | 'system' | 'added'
   /** Has no lowercase letters (lowercase input renders as capitals), so it can't match mixed-case text. */
   capsOnly?: boolean
   files: FontFile[]

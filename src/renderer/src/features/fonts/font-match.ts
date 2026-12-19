@@ -1,3 +1,4 @@
+import { onFaceLoaded } from './added-fonts'
 import type {
   FontMatchRequest,
   FontMatchResult,
@@ -21,10 +22,17 @@ function getWorker(): Worker {
     else entry.resolve(reply.result)
   }
   worker.postMessage({ type: 'init', baseUrl: document.baseURI } satisfies FontWorkerMessage)
+  // Added fonts (library and project copies) are candidates too, including ones added later.
+  onFaceLoaded(({ face, bytes }) =>
+    worker?.postMessage({
+      type: 'add-face',
+      face: { family: face.family, weight: face.weight, italic: face.italic, bytes }
+    } satisfies FontWorkerMessage)
+  )
   return worker
 }
 
-/** Finds the bundled or system font that best reproduces the ink of a text line (null if none fits). */
+/** Finds the bundled, system or added font that best reproduces the ink of a text line (null if none fits). */
 export function matchFont(request: FontMatchRequest): Promise<FontMatchResult | null> {
   const id = nextId++
   return new Promise((resolve, reject) => {

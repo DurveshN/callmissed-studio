@@ -29,7 +29,17 @@ export interface FontMatchResult extends FontCandidate {
   alternatives: FontCandidate[]
 }
 
+/** An added font face for the worker to register and consider. */
+export interface WorkerFace {
+  family: string
+  weight: number | [number, number]
+  italic: boolean
+  bytes: Uint8Array
+}
+
 export type FontWorkerMessage =
-  { type: 'init'; baseUrl: string } | { type: 'match'; id: number; request: FontMatchRequest }
+  | { type: 'init'; baseUrl: string }
+  | { type: 'add-face'; face: WorkerFace }
+  | { type: 'match'; id: number; request: FontMatchRequest }
 
 export type FontWorkerReply = { id: number; result: FontMatchResult | null } | { id: number; error: string }

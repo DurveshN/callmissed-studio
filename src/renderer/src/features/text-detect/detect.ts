@@ -6,6 +6,8 @@ import { measureTextHeight } from '../canvas/text-metrics'
 import { DEFAULT_FONT } from '../fonts/catalog'
 import { chooseFonts } from '../fonts/font-consensus'
 import { matchFont } from '../fonts/font-match'
+import { ensureFamilyInDocument } from '../fonts/added-fonts'
+import { fontByFamily } from '../fonts/catalog'
 import { TEXT_LINE_HEIGHT, type FontCandidate, type FontMatchResult } from '../fonts/font-match-protocol'
 import { MlError, runJob } from '../ml/ml-client'
 import { ensureModel } from '../models/ensure-model'
@@ -276,6 +278,9 @@ async function replaceLines(
   try {
     // Built from the untouched snapshot, before anything is erased.
     const layers = await make(lines, snap, docId)
+    // Text matched to an added font needs that font inside the project.
+    for (const family of new Set(layers.flatMap((l) => (l.type === 'text' ? [l.fontFamily] : []))))
+      if (!fontByFamily(family)) await ensureFamilyInDocument(family)
     const { image } = snap
     const regions = lineRegions(lines, image.width, image.height)
     const filled = new Uint8ClampedArray(image.data)

@@ -6,7 +6,8 @@ import {
   type FontCandidate,
   type FontMatchRequest,
   type FontMatchResult,
-  type FontWorkerMessage
+  type FontWorkerMessage,
+  type WorkerFace
 } from './font-match-protocol'
 
 /** Longest side of the ink box when scoring (keeps every comparison cheap). */
@@ -259,12 +260,32 @@ function match(req: FontMatchRequest): FontMatchResult | null {
   return { ...(alternatives[0] as FontCandidate), alternatives }
 }
 
+/** Registers an added face and makes its family a candidate (faces of one family share an entry). */
+async function addFace(face: WorkerFace): Promise<void> {
+  const weight = Array.isArray(face.weight) ? `${face.weight[0]} ${face.weight[1]}` : String(face.weight)
+  const fontFace = new FontFace(face.family, face.bytes as Uint8Array<ArrayBuffer>, {
+    weight,
+    style: face.italic ? 'italic' : 'normal'
+  })
+  scope.fonts.add(await fontFace.load())
+  // The matcher only tries upright text; italic faces are registered but not candidates.
+  if (face.italic) return
+  const file = { path: '', weight: face.weight }
+  const existing = usable.find((f) => f.source === 'added' && f.family === face.family)
+  if (existing) existing.files.push(file)
+  else usable = [...usable, { family: face.family, category: 'sans', source: 'added', files: [file] }]
+}
+
 scope.onmessage = (event: MessageEvent<FontWorkerMessage>) => {
   const msg = event.data
   if (msg.type === 'init') {
     ready = loadBundledFonts(scope, msg.baseUrl).then(() => {
-      usable = ALL_FONTS.filter(installed)
+      usable = [...ALL_FONTS.filter(installed), ...usable.filter((f) => f.source === 'added')]
     })
+    return
+  }
+  if (msg.type === 'add-face') {
+    ready = ready.then(() => addFace(msg.face)).catch((error: unknown) => console.error(error))
     return
   }
   void ready
