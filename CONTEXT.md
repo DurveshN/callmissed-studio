@@ -43,6 +43,12 @@ CallMissed Studio — open-source (MIT) Windows Electron app: local OCR/segmenta
   - Colours: an in-app `ColorPicker` (`ui/ColorPicker.tsx`: saturation/value square, hue, hex, presets, colours used in the document, and Chromium's `EyeDropper` to pick from anywhere on screen) replaces native `<input type="color">` everywhere (text bar, Inspector text colour, shape fill/stroke). The owner could not recolour an added text box on a PDF page with the native Windows dialog; automated input could not reproduce it, so that dialog is no longer used. Presses inside the popover keep the text editor focused.
   - Text: the Text tool draws a box by dragging (click still places one). `TextBar` floats above the selected or edited text box (font, size, colour, bold, italic, align); its buttons keep the editor focused. Sizes show in pt on PDF pages and px on pictures (`fontSizeUnit`).
 
+## Branch `multilang` (started 2026-12-19, issue #1)
+
+- `main` stays the owner's working version; multi-language work lives only on `multilang` and is not merged for now.
+- Spec: `docs/superpowers/specs/2026-12-19-multilang-design.md` (approved 2026-12-19). Milestones L1 custom fonts → L2 i18n → L3 CJK editing → L4 language packs → L5 more scripts.
+- Issue #1 reply posted 2026-12-19 promising the branch name once created; post it (owner approves the text) after L1.
+
 ## Pinned toolchain (compatibility-constrained)
 
 - Electron 44.7.0, electron-vite 5.0.0 → Vite must stay ≤ 7 (7.3.7), so `@vitejs/plugin-react` 5.2.0 (v6 needs Vite 8).
