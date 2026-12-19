@@ -1,0 +1,32 @@
+{
+  "general": {
+    "heading": "Geral",
+    "language": "Idioma"
+  },
+  "title": "Configurações",
+  "models": {
+    "heading": "Modelos de IA",
+    "hint": "Os modelos são executados neste computador. Os downloads são retomados se forem interrompidos."
+  },
+  "performance": {
+    "heading": "Desempenho",
+    "gpu": "Usar aceleração por GPU quando disponível",
+    "gpuHint": "Usa DirectML em placas de vídeo compatíveis e volta para a CPU automaticamente. Desative se notar falhas de renderização ou erros de driver."
+  },
+  "callmissed": {
+    "heading": "CallMissed (geração com IA)",
+    "hint": "A geração com IA usa sua própria chave de API do CallMissed (ela precisa da permissão \"image\"). Ela é armazenada criptografada neste PC e só é enviada ao CallMissed. Crie uma no console do CallMissed.",
+    "key": "Chave",
+    "test": "Testar",
+    "keyLabel": "Chave de API do CallMissed",
+    "saveKey": "Salvar chave",
+    "noSecureStorage": "O armazenamento seguro não está disponível neste PC, então não é possível salvar uma chave com segurança.",
+    "checking": "Verificando a chave…",
+    "works": "A chave funciona.",
+    "errors": {
+      "read": "Não foi possível ler a chave de API",
+      "save": "Não foi possível salvar a chave",
+      "remove": "Não foi possível remover a chave"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "general": {
+    "heading": "Général",
+    "language": "Langue"
+  },
+  "title": "Paramètres",
+  "models": {
+    "heading": "Modèles d’IA",
+    "hint": "Les modèles s’exécutent sur cet ordinateur. Les téléchargements interrompus reprennent automatiquement."
+  },
+  "performance": {
+    "heading": "Performances",
+    "gpu": "Utiliser l’accélération GPU si elle est disponible",
+    "gpuHint": "Utilise DirectML sur les cartes graphiques compatibles et bascule automatiquement sur le processeur. Désactivez cette option en cas de problèmes d’affichage ou d’erreurs de pilote."
+  },
+  "callmissed": {
+    "heading": "CallMissed (génération par IA)",
+    "hint": "La génération par IA utilise votre propre clé API CallMissed (elle doit disposer de l’autorisation « image »). Elle est stockée chiffrée sur ce PC et n’est envoyée qu’à CallMissed. Créez-en une dans la console CallMissed.",
+    "key": "Clé",
+    "test": "Tester",
+    "keyLabel": "Clé API CallMissed",
+    "saveKey": "Enregistrer la clé",
+    "noSecureStorage": "Le stockage sécurisé n’est pas disponible sur ce PC : aucune clé ne peut être enregistrée en toute sécurité.",
+    "checking": "Vérification de la clé…",
+    "works": "La clé fonctionne.",
+    "errors": {
+      "read": "Impossible de lire la clé API",
+      "save": "Impossible d’enregistrer la clé",
+      "remove": "Impossible de supprimer la clé"
+    }
+  }
+}

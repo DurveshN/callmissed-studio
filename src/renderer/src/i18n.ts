@@ -11,3 +11,10 @@ export function applyUiLanguage(language: UiLanguage | undefined): void {
   document.documentElement.lang = lng
   if (i18n.language !== lng) void i18n.changeLanguage(lng)
 }
+
+/**
+ * A name as it reads inside a sentence ("Download text detection?", "Ajouter rectangle"): lowercased,
+ * except in German, which capitalises nouns (scripts without case are unaffected).
+ */
+export const midSentence = (name: string): string =>
+  i18n.language === 'de' ? name : name.toLocaleLowerCase(i18n.language)

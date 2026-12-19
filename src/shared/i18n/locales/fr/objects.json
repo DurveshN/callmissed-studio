@@ -1,0 +1,69 @@
+{
+  "crop": {
+    "hintPage": "Faites glisser le cadre ou ses poignées pour rogner la page",
+    "hintImage": "Faites glisser le cadre ou ses poignées pour rogner l’image",
+    "cancel": "Annuler le rognage"
+  },
+  "background": {
+    "tooLarge": "Les images de plus de {{max}} px de côté ne peuvent pas devenir la page.",
+    "previousLayer": "Arrière-plan précédent",
+    "undoSet": "Définir comme arrière-plan",
+    "errorSet": "Impossible de définir l’arrière-plan",
+    "layer": "Arrière-plan",
+    "undoMakeLayer": "Convertir l’arrière-plan en calque",
+    "errorMakeLayer": "Impossible de convertir l’arrière-plan en calque"
+  },
+  "geometry": {
+    "pageSize": "Les pages doivent mesurer entre {{min}} et {{max}} px de côté.",
+    "failed": "Impossible de modifier la page.",
+    "rotateRight": "Faire pivoter la page à droite",
+    "rotateLeft": "Faire pivoter la page à gauche",
+    "resize": "Redimensionner la page",
+    "cropPage": "Rogner la page",
+    "cropImage": "Rogner l’image",
+    "cropFailed": "Échec du rognage"
+  },
+  "select": {
+    "applying": "Application…",
+    "selecting": "Sélection…",
+    "refineHint": "Maj+clic pour ajouter, Alt+clic pour retirer des parties",
+    "hint": "Cliquez sur un objet ou tracez un cadre autour",
+    "clear": "Effacer la sélection",
+    "close": "Fermer la Sélection magique",
+    "cut": "Couper vers un calque",
+    "copy": "Copier vers un calque",
+    "failed": "Échec de la sélection.",
+    "error": "Impossible de sélectionner l’objet",
+    "analyzing": "Analyse de l’image…",
+    "purpose": "Sélection d’objets",
+    "downloading": "Téléchargement du modèle de sélection d’objets…",
+    "nothingFound": "Rien n’a été trouvé à cet endroit. Cliquez à l’intérieur de l’objet ou tracez un cadre autour.",
+    "clickPicture": "Cliquez sur l’image pour sélectionner quelque chose.",
+    "undoCopy": "Copier l’objet vers un calque",
+    "undoCut": "Couper l’objet vers un calque",
+    "undoRemove": "Supprimer l’objet",
+    "pictureChanged": "L’image a changé, la sélection a donc été effacée. Sélectionnez de nouveau l’objet.",
+    "layerName": "Objet"
+  },
+  "eraser": {
+    "erasing": "Effacement…",
+    "hint": "Peignez sur ce qu’il faut supprimer",
+    "close": "Fermer la Gomme",
+    "size": "Taille",
+    "bestTitle": "Meilleur résultat (utilise la Gomme haute qualité si elle est installée)",
+    "fastTitle": "Remplissage instantané, idéal sur les fonds unis",
+    "best": "Optimal",
+    "fast": "Rapide",
+    "undo": "Effacer",
+    "error": "Impossible d’effacer",
+    "qualityTip": "Conseil : installez la Gomme haute qualité dans les paramètres pour des arrière-plans plus propres là où des éléments ont été supprimés."
+  },
+  "removeBg": {
+    "working": "Suppression de l’arrière-plan…",
+    "purpose": "Suppression des arrière-plans",
+    "downloading": "Téléchargement du modèle de suppression d’arrière-plan…",
+    "noSubject": "Aucun sujet net n’a été trouvé à conserver.",
+    "layerName": "Sujet",
+    "undo": "Supprimer l’arrière-plan"
+  }
+}

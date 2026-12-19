@@ -1,0 +1,9 @@
+{
+  "bar": {
+    "label": "Estilo de texto",
+    "fontSize": "Tamaño de fuente",
+    "smaller": "Texto más pequeño",
+    "larger": "Texto más grande",
+    "bold": "Negrita"
+  }
+}

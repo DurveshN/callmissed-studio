@@ -1,0 +1,47 @@
+{
+  "bar": {
+    "preparing": "Préparation…",
+    "findingLayer": "Recherche de texte dans l’image sélectionnée…",
+    "findingPage": "Recherche de texte sur cette page…",
+    "converting": "Conversion en texte modifiable…",
+    "failed": "Échec de la détection du texte.",
+    "noText": "Aucun texte trouvé.",
+    "foundLayer_one": "{{count}} ligne de texte trouvée dans l’image sélectionnée",
+    "foundLayer_many": "{{count}} lignes de texte trouvées dans l’image sélectionnée",
+    "foundLayer_other": "{{count}} lignes de texte trouvées dans l’image sélectionnée",
+    "foundPage_one": "{{count}} ligne de texte trouvée sur cette page",
+    "foundPage_many": "{{count}} lignes de texte trouvées sur cette page",
+    "foundPage_other": "{{count}} lignes de texte trouvées sur cette page",
+    "foundHandwritten": "{{found}} · manuscrites : {{count}}",
+    "foundClick": "{{found}} : cliquez sur une ligne pour la modifier",
+    "close": "Fermer la détection du texte",
+    "liftTitle": "Placer les signatures et l’écriture manuscrite sur des calques d’image que vous pouvez déplacer et redimensionner (cliquez sur l’une d’elles pour la convertir en texte)",
+    "lift": "Extraire l’écriture manuscrite",
+    "convertAll": "Tout convertir",
+    "language": "Langue du texte",
+    "languageOption": "{{name}} (téléchargement de {{size}})"
+  },
+  "messages": {
+    "allEdited": "Tout le texte de cette page a déjà été modifié.",
+    "purpose": "Détection du texte",
+    "downloading": "Téléchargement du modèle de détection du texte…",
+    "analyzingFonts": "Analyse des polices…",
+    "noTextHere": "Aucun texte trouvé ici."
+  },
+  "undo": {
+    "convert_one": "Convertir le texte",
+    "convert_many": "Convertir {{count}} lignes de texte",
+    "convert_other": "Convertir {{count}} lignes de texte",
+    "lift_one": "Extraire l’écriture manuscrite",
+    "lift_many": "Extraire {{count}} éléments manuscrits",
+    "lift_other": "Extraire {{count}} éléments manuscrits"
+  },
+  "errors": {
+    "convert": "Impossible de convertir le texte",
+    "lift": "Impossible d’extraire l’écriture manuscrite"
+  },
+  "layers": {
+    "handwriting": "Écriture manuscrite",
+    "handwritingNumbered": "Écriture manuscrite {{number}}"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "crop": {
+    "hintPage": "Arrastra el cuadro o sus controladores para recortar la página",
+    "hintImage": "Arrastra el cuadro o sus controladores para recortar la imagen",
+    "cancel": "Cancelar recorte"
+  },
+  "background": {
+    "tooLarge": "Las imágenes de más de {{max}} px por lado no pueden ser la página.",
+    "previousLayer": "Fondo anterior",
+    "undoSet": "Establecer como fondo",
+    "errorSet": "No se pudo establecer el fondo",
+    "layer": "Fondo",
+    "undoMakeLayer": "Convertir el fondo en capa",
+    "errorMakeLayer": "No se pudo convertir el fondo en capa"
+  },
+  "geometry": {
+    "pageSize": "Las páginas deben medir entre {{min}} y {{max}} px por lado.",
+    "failed": "No se pudo cambiar la página.",
+    "rotateRight": "Girar página a la derecha",
+    "rotateLeft": "Girar página a la izquierda",
+    "resize": "Cambiar tamaño de página",
+    "cropPage": "Recortar página",
+    "cropImage": "Recortar imagen",
+    "cropFailed": "Error al recortar"
+  },
+  "select": {
+    "applying": "Aplicando…",
+    "selecting": "Seleccionando…",
+    "refineHint": "Shift+clic para agregar, Alt+clic para quitar partes",
+    "hint": "Haz clic en un objeto o arrastra un cuadro alrededor de él",
+    "clear": "Borrar selección",
+    "close": "Cerrar Selección mágica",
+    "cut": "Cortar a capa",
+    "copy": "Copiar a capa",
+    "failed": "Error en la selección.",
+    "error": "No se pudo seleccionar el objeto",
+    "analyzing": "Analizando la imagen…",
+    "purpose": "Seleccionar objetos",
+    "downloading": "Descargando el modelo de selección de objetos…",
+    "nothingFound": "No se encontró nada ahí. Haz clic dentro del objeto o arrastra un cuadro alrededor de él.",
+    "clickPicture": "Haz clic en la imagen para seleccionar algo.",
+    "undoCopy": "Copiar objeto a capa",
+    "undoCut": "Cortar objeto a capa",
+    "undoRemove": "Quitar objeto",
+    "pictureChanged": "La imagen cambió, así que se borró la selección. Vuelve a seleccionar el objeto.",
+    "layerName": "Objeto"
+  },
+  "eraser": {
+    "erasing": "Borrando…",
+    "hint": "Pinta sobre lo que quieras quitar",
+    "close": "Cerrar Borrador",
+    "size": "Tamaño",
+    "bestTitle": "Mejor resultado (usa el Borrador de alta calidad si está instalado)",
+    "fastTitle": "Relleno instantáneo, ideal en fondos lisos",
+    "best": "Mejor",
+    "fast": "Rápido",
+    "undo": "Borrar",
+    "error": "No se pudo borrar",
+    "qualityTip": "Sugerencia: instala el Borrador de alta calidad en Configuración para obtener fondos más limpios donde quitaste cosas."
+  },
+  "removeBg": {
+    "working": "Quitando el fondo…",
+    "purpose": "Quitar fondos",
+    "downloading": "Descargando el modelo de eliminación de fondo…",
+    "noSubject": "No se encontró un sujeto claro para conservar.",
+    "layerName": "Sujeto",
+    "undo": "Quitar fondo"
+  }
+}

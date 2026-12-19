@@ -1,0 +1,69 @@
+{
+  "crop": {
+    "hintPage": "Ziehen Sie den Rahmen oder seine Griffe, um die Seite zuzuschneiden",
+    "hintImage": "Ziehen Sie den Rahmen oder seine Griffe, um das Bild zuzuschneiden",
+    "cancel": "Zuschneiden abbrechen"
+  },
+  "background": {
+    "tooLarge": "Bilder mit mehr als {{max}} px Seitenlänge können nicht zur Seite werden.",
+    "previousLayer": "Vorheriger Hintergrund",
+    "undoSet": "Als Hintergrund festlegen",
+    "errorSet": "Der Hintergrund konnte nicht festgelegt werden",
+    "layer": "Hintergrund",
+    "undoMakeLayer": "Hintergrund in Ebene umwandeln",
+    "errorMakeLayer": "Der Hintergrund konnte nicht in eine Ebene umgewandelt werden"
+  },
+  "geometry": {
+    "pageSize": "Seiten müssen auf jeder Seite {{min}}–{{max}} px groß sein.",
+    "failed": "Die Seite konnte nicht geändert werden.",
+    "rotateRight": "Seite nach rechts drehen",
+    "rotateLeft": "Seite nach links drehen",
+    "resize": "Seitengröße ändern",
+    "cropPage": "Seite zuschneiden",
+    "cropImage": "Bild zuschneiden",
+    "cropFailed": "Zuschneiden fehlgeschlagen"
+  },
+  "select": {
+    "applying": "Wird angewendet…",
+    "selecting": "Wird ausgewählt…",
+    "refineHint": "Umschalt+Klick zum Hinzufügen, Alt+Klick zum Entfernen von Teilen",
+    "hint": "Klicken Sie auf ein Objekt oder ziehen Sie einen Rahmen darum",
+    "clear": "Auswahl aufheben",
+    "close": "Zauberauswahl schließen",
+    "cut": "In Ebene ausschneiden",
+    "copy": "In Ebene kopieren",
+    "failed": "Auswahl fehlgeschlagen.",
+    "error": "Das Objekt konnte nicht ausgewählt werden",
+    "analyzing": "Bild wird analysiert…",
+    "purpose": "Objektauswahl",
+    "downloading": "Modell für die Objektauswahl wird heruntergeladen…",
+    "nothingFound": "Dort wurde nichts gefunden. Klicken Sie in das Objekt oder ziehen Sie einen Rahmen darum.",
+    "clickPicture": "Klicken Sie auf das Bild, um etwas auszuwählen.",
+    "undoCopy": "Objekt in Ebene kopieren",
+    "undoCut": "Objekt in Ebene ausschneiden",
+    "undoRemove": "Objekt entfernen",
+    "pictureChanged": "Das Bild hat sich geändert, daher wurde die Auswahl aufgehoben. Wählen Sie das Objekt erneut aus.",
+    "layerName": "Objekt"
+  },
+  "eraser": {
+    "erasing": "Wird radiert…",
+    "hint": "Übermalen Sie, was entfernt werden soll",
+    "close": "Radierer schließen",
+    "size": "Größe",
+    "bestTitle": "Bestes Ergebnis (verwendet den hochwertigen Radierer, falls installiert)",
+    "fastTitle": "Sofortige Füllung, am besten bei einfarbigem Hintergrund",
+    "best": "Optimal",
+    "fast": "Schnell",
+    "undo": "Radieren",
+    "error": "Radieren nicht möglich",
+    "qualityTip": "Tipp: Installieren Sie den hochwertigen Radierer in den Einstellungen, um sauberere Hintergründe an entfernten Stellen zu erhalten."
+  },
+  "removeBg": {
+    "working": "Hintergrund wird entfernt…",
+    "purpose": "Hintergrundentfernung",
+    "downloading": "Modell für die Hintergrundentfernung wird heruntergeladen…",
+    "noSubject": "Kein klares Motiv zum Behalten gefunden.",
+    "layerName": "Motiv",
+    "undo": "Hintergrund entfernen"
+  }
+}

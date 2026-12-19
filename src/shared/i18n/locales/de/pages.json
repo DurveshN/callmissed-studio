@@ -1,0 +1,43 @@
+{
+  "navigator": {
+    "label": "Seiten",
+    "previous": "Vorherige Seite (Page Up)",
+    "next": "Nächste Seite (Page Down)",
+    "position": "Seite {{page}} von {{count}}"
+  },
+  "menu": {
+    "insertAfter": "PDF oder Bilder danach einfügen",
+    "blankAfter": "Leere Seite danach hinzufügen",
+    "duplicate": "Seite duplizieren",
+    "moveToStart": "An den Anfang",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "moveToEnd": "Ans Ende",
+    "rotateLeft": "Nach links drehen",
+    "rotateRight": "Nach rechts drehen",
+    "delete": "Seite löschen"
+  },
+  "panel": {
+    "insertTitle": "Seiten aus PDFs oder Bildern nach der aktuellen Seite einfügen",
+    "insert": "PDF / Bilder einfügen",
+    "blankTitle": "Leere Seite nach der aktuellen Seite hinzufügen",
+    "blank": "Leere Seite",
+    "hint": "Ziehen Sie Seiten, um sie neu anzuordnen. Rechtsklick auf eine Seite für weitere Optionen.",
+    "page": "Seite {{page}}",
+    "actions": "Aktionen für Seite {{page}}"
+  },
+  "undo": {
+    "move": "Seite verschieben",
+    "delete": "Seite löschen",
+    "blank": "Leere Seite hinzufügen",
+    "duplicate": "Seite duplizieren",
+    "insert_one": "Seite einfügen",
+    "insert_other": "{{count}} Seiten einfügen"
+  },
+  "inserted_one": "{{count}} Seite eingefügt",
+  "inserted_other": "{{count}} Seiten eingefügt",
+  "errors": {
+    "add": "Die Seite konnte nicht hinzugefügt werden",
+    "insert": "Die Seiten konnten nicht eingefügt werden"
+  }
+}

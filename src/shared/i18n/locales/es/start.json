@@ -1,0 +1,23 @@
+{
+  "language": {
+    "title": "Elige tu idioma",
+    "text": "CallMissed Studio usará este idioma. Puedes cambiarlo cuando quieras en Configuración."
+  },
+  "subtitle": "Edita texto y objetos en imágenes y archivos PDF.",
+  "settings": "Configuración",
+  "open": {
+    "title": "Abre una imagen, un PDF o un proyecto",
+    "hint": "o suelta un archivo en cualquier parte de esta ventana · PNG, JPEG, WebP, GIF, BMP, PDF, .cmsp"
+  },
+  "recover": {
+    "heading": "Recuperar trabajo sin guardar",
+    "lastChange": "Último cambio: {{date}}",
+    "recover": "Recuperar",
+    "discard": "Descartar"
+  },
+  "recent": {
+    "heading": "Proyectos recientes",
+    "forget": "Quitar de recientes",
+    "forgetNamed": "Quitar {{name}} de recientes"
+  }
+}

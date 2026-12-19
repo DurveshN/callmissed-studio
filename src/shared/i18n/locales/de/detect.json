@@ -1,0 +1,43 @@
+{
+  "bar": {
+    "preparing": "Wird vorbereitet…",
+    "findingLayer": "Text im ausgewählten Bild wird gesucht…",
+    "findingPage": "Text auf dieser Seite wird gesucht…",
+    "converting": "Wird in bearbeitbaren Text umgewandelt…",
+    "failed": "Texterkennung fehlgeschlagen.",
+    "noText": "Kein Text gefunden.",
+    "foundLayer_one": "{{count}} Textzeile im ausgewählten Bild gefunden",
+    "foundLayer_other": "{{count}} Textzeilen im ausgewählten Bild gefunden",
+    "foundPage_one": "{{count}} Textzeile auf dieser Seite gefunden",
+    "foundPage_other": "{{count}} Textzeilen auf dieser Seite gefunden",
+    "foundHandwritten": "{{found}} · {{count}} handschriftlich",
+    "foundClick": "{{found}} – zum Bearbeiten auf eine Zeile klicken",
+    "close": "Texterkennung schließen",
+    "liftTitle": "Unterschriften und Handschrift auf Bildebenen verschieben, die Sie verschieben und skalieren können (klicken Sie auf eine, um sie stattdessen in Text umzuwandeln)",
+    "lift": "Handschrift lösen",
+    "convertAll": "Alle umwandeln",
+    "language": "Textsprache",
+    "languageOption": "{{name}} ({{size}} herunterladen)"
+  },
+  "messages": {
+    "allEdited": "Der gesamte Text auf dieser Seite wurde bereits bearbeitet.",
+    "purpose": "Texterkennung",
+    "downloading": "Modell für die Texterkennung wird heruntergeladen…",
+    "analyzingFonts": "Schriftarten werden analysiert…",
+    "noTextHere": "Hier wurde kein Text gefunden."
+  },
+  "undo": {
+    "convert_one": "Text umwandeln",
+    "convert_other": "{{count}} Textzeilen umwandeln",
+    "lift_one": "Handschrift lösen",
+    "lift_other": "{{count}} handschriftliche Elemente lösen"
+  },
+  "errors": {
+    "convert": "Der Text konnte nicht umgewandelt werden",
+    "lift": "Die Handschrift konnte nicht gelöst werden"
+  },
+  "layers": {
+    "handwriting": "Handschrift",
+    "handwritingNumbered": "Handschrift {{number}}"
+  }
+}

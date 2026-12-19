@@ -1,0 +1,22 @@
+{
+  "addFile": "Agregar archivo de fuente…",
+  "picker": {
+    "label": "Fuente",
+    "included": "Fuentes incluidas",
+    "windows": "Fuentes de Windows",
+    "added": "Fuentes agregadas",
+    "packs": "Fuentes de idiomas"
+  },
+  "errors": {
+    "add": "No se pudo agregar la fuente",
+    "remove": "No se pudo quitar la fuente"
+  },
+  "settings": {
+    "heading": "Fuentes",
+    "hint": "Las fuentes que agregues están disponibles en todos los proyectos. Cada proyecto guarda su propia copia de las fuentes que usa, así se ve igual en otra computadora. Agrega solo fuentes que tengas permiso para usar e incrustar.",
+    "added": "Se agregó “{{family}}”.",
+    "italicStyle": "{{weight}} cursiva",
+    "notEmbeddable": "No se puede incrustar en PDF",
+    "removeNamed": "Quitar {{family}} {{style}}"
+  }
+}

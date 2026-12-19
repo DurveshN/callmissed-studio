@@ -1,0 +1,18 @@
+{
+  "crash": {
+    "text": "Tu trabajo se guarda automáticamente. Vuelve a cargar para continuar; se te ofrecerá recuperar los cambios sin guardar.",
+    "reload": "Volver a cargar"
+  },
+  "dropToOpen": "Suelta para abrir",
+  "untitled": "Sin título",
+  "errorWithReason": "{{message}}: {{reason}}",
+  "task": {
+    "busy": "Espera a que termine la tarea actual."
+  },
+  "color": {
+    "hue": "Tono",
+    "hex": "Color hexadecimal",
+    "eyedropper": "Tomar un color de la pantalla",
+    "inDocument": "En este documento"
+  }
+}

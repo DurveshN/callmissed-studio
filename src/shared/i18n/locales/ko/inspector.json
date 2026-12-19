@@ -1,0 +1,93 @@
+{
+  "geometry": {
+    "heading": "위치 및 크기",
+    "x": "X",
+    "y": "Y",
+    "length": "길이",
+    "width": "너비",
+    "height": "높이",
+    "rotation": "회전",
+    "opacity": "불투명도"
+  },
+  "undo": {
+    "move": "이동",
+    "resize": "크기 조정",
+    "rotate": "회전",
+    "editText": "텍스트 편집",
+    "changeFont": "글꼴 변경",
+    "fontSize": "글꼴 크기",
+    "fontWeight": "글꼴 두께",
+    "textColor": "텍스트 색",
+    "alignText": "텍스트 정렬"
+  },
+  "text": {
+    "heading": "텍스트",
+    "content": "내용",
+    "font": "글꼴",
+    "size": "크기",
+    "weight": "두께",
+    "lineHeight": "줄 높이",
+    "color": "색",
+    "align": {
+      "left": "왼쪽 정렬",
+      "center": "가운데 정렬",
+      "right": "오른쪽 정렬"
+    },
+    "italic": "기울임꼴"
+  },
+  "weights": {
+    "100": "Thin",
+    "300": "Light",
+    "400": "Regular",
+    "500": "Medium",
+    "600": "Semibold",
+    "700": "Bold",
+    "900": "Black"
+  },
+  "shape": {
+    "heading": "모양",
+    "fill": "채우기",
+    "hasFill": "채우기 사용",
+    "fillColor": "채우기 색",
+    "stroke": "선",
+    "hasStroke": "선 사용",
+    "strokeColor": "선 색",
+    "strokeWidth": "선 두께"
+  },
+  "document": {
+    "heading": "문서",
+    "name": "이름",
+    "source": "원본",
+    "pageSize": "페이지 크기",
+    "pages": "페이지 수"
+  },
+  "arrange": {
+    "heading": "정렬"
+  },
+  "page": {
+    "heading": "페이지",
+    "rotateLeft": "페이지 왼쪽으로 회전",
+    "rotateRight": "페이지 오른쪽으로 회전",
+    "crop": "페이지 자르기",
+    "detachHint": "페이지 이미지를 이동 및 크기 조정이 가능한 레이어로 옮기고, 그 아래에 빈 페이지를 둡니다",
+    "detach": "배경을 레이어로 만들기"
+  },
+  "multi": {
+    "selected_other": "레이어 {{count}}개 선택됨",
+    "delete": "선택 항목 삭제"
+  },
+  "image": {
+    "heading": "이미지",
+    "crop": "이미지 자르기",
+    "setAsBackgroundHint": "이 이미지를 페이지로 만들고 현재 배경은 레이어로 바꿉니다",
+    "setAsBackground": "배경으로 설정"
+  },
+  "adjust": {
+    "heading": "조정",
+    "brightness": "밝기",
+    "contrast": "대비",
+    "saturation": "채도",
+    "reset": "초기화",
+    "undo": "조정"
+  }
+}

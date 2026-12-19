@@ -1,0 +1,9 @@
+{
+  "bar": {
+    "label": "Style du texte",
+    "fontSize": "Taille de police",
+    "smaller": "Texte plus petit",
+    "larger": "Texte plus grand",
+    "bold": "Gras"
+  }
+}

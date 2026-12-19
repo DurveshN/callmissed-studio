@@ -39,6 +39,17 @@ describe('locales', () => {
         )
       })
 
+      it('has every plural form the language uses, and no others', () => {
+        const categories = new Intl.PluralRules(lang).resolvedOptions().pluralCategories
+        const plural = [...english.keys()].filter((k) => /_(one|other)$/.test(k)).map(base)
+        for (const key of new Set(plural)) {
+          const forms = [...strings.keys()]
+            .filter((k) => base(k) === key && k !== key)
+            .map((k) => k.slice(key.length + 1))
+          expect({ key, forms: forms.sort() }).toEqual({ key, forms: [...categories].sort() })
+        }
+      })
+
       it('uses the same placeholders', () => {
         for (const [key, text] of strings) {
           const source = english.get(key) ?? english.get(`${base(key)}_other`)
@@ -68,7 +79,10 @@ describe('locales', () => {
 describe('resolveUiLanguage', () => {
   it('maps system locales to interface languages', () => {
     expect(resolveUiLanguage('en-US')).toBe('en')
-    expect(resolveUiLanguage('de-DE')).toBe('en')
+    expect(resolveUiLanguage('de-DE')).toBe('de')
+    expect(resolveUiLanguage('pt-PT')).toBe('pt-BR')
+    expect(resolveUiLanguage('ja')).toBe('ja')
+    expect(resolveUiLanguage('it-IT')).toBe('en')
     expect(resolveUiLanguage('zh-CN')).toBe('zh-CN')
     expect(resolveUiLanguage('zh-SG')).toBe('zh-CN')
     expect(resolveUiLanguage('zh-Hans-CN')).toBe('zh-CN')

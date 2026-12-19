@@ -1,0 +1,70 @@
+{
+  "unsaved": {
+    "title": "Alterações não salvas",
+    "message": "Salvar as alterações antes de fechar?",
+    "detail": "Suas alterações serão perdidas se você não as salvar.",
+    "save": "Salvar",
+    "dontSave": "Não salvar",
+    "cancel": "Cancelar"
+  },
+  "filters": {
+    "openable": "Imagens, PDFs e projetos",
+    "project": "Projeto do CallMissed Studio",
+    "images": "Imagens",
+    "pdf": "PDF",
+    "pdfsAndImages": "PDFs e imagens",
+    "fonts": "Fontes"
+  },
+  "ai": {
+    "notOffered": "Este modelo não está disponível para edição de imagens. Atualize a lista de modelos.",
+    "unavailable": "{{name}} não está disponível: {{reason}}.",
+    "unknownReason": "motivo desconhecido",
+    "tooLarge": "A imagem da página é grande demais para {{name}}."
+  },
+  "pdf": {
+    "chooseFirst": "Primeiro escolha onde salvar o PDF"
+  },
+  "callmissed": {
+    "noKey": "Primeiro adicione sua chave de API do CallMissed em Configurações → CallMissed.",
+    "timeout": "O CallMissed não respondeu a tempo. A solicitação ainda pode ser concluída no CallMissed; confira Uso → histórico da conta antes de tentar novamente.",
+    "offline": "Não foi possível conectar ao CallMissed. Verifique sua conexão com a internet.",
+    "badLink": "Link de imagem inválido",
+    "httpsOnly": "Só é possível baixar links de imagem https",
+    "downloadFailed": "Não foi possível baixar a imagem. O link pode ter expirado; atualize o histórico.",
+    "linkExpired": "O link da imagem expirou. Atualize o histórico e tente novamente.",
+    "imageTooLarge": "A imagem é grande demais para ser importada.",
+    "notImage": "O link não retornou uma imagem PNG ou JPEG.",
+    "keyFormat": "Isso não parece uma chave de API do CallMissed (ela começa com cm_).",
+    "noSecureStorage": "O armazenamento seguro não está disponível neste PC, então a chave não pode ser salva com segurança."
+  },
+  "project": {
+    "tooLarge": "O arquivo do projeto é grande demais ou está corrompido",
+    "notProject": "Não é um projeto válido do CallMissed Studio",
+    "missingEntry": "Está faltando {{name}} no projeto",
+    "corruptEntry": "{{name}} do projeto está corrompido",
+    "badManifest": "O manifesto do projeto é inválido",
+    "newerVersion": "Este projeto foi salvo por uma versão mais recente do CallMissed Studio",
+    "badDocument": "O documento do projeto é inválido",
+    "alreadyOpen": "Este projeto já está aberto"
+  },
+  "file": {
+    "notFound": "Arquivo não encontrado",
+    "tooLarge": "O arquivo tem mais de 1 GB",
+    "unsupported": "Arquivo não compatível. Abra um arquivo PNG, JPEG, WebP, GIF, BMP ou PDF.",
+    "chooseImage": "Escolha uma imagem PNG, JPEG, WebP, GIF ou BMP",
+    "choosePdfOrImage": "Escolha um PDF ou uma imagem PNG, JPEG, WebP, GIF ou BMP"
+  },
+  "fonts": {
+    "collection": "Coleções de fontes (.ttc) ainda não são compatíveis. Use um único arquivo .ttf ou .otf.",
+    "webFont": "Fontes da web (.woff, .woff2) não são compatíveis. Use um arquivo .ttf ou .otf.",
+    "notFont": "Este arquivo não é uma fonte TrueType ou OpenType.",
+    "damaged": "Este arquivo de fonte está danificado e não pode ser lido.",
+    "noFamily": "Esta fonte não tem nome de família.",
+    "noCharacters": "Esta fonte não tem caracteres que possam ser desenhados.",
+    "unreadable": "Não foi possível ler o arquivo de fonte.",
+    "tooLarge": "Este arquivo de fonte tem mais de 64 MB.",
+    "alreadyAvailable": "“{{family}}” já está disponível na lista de fontes.",
+    "notInLibrary": "Essa fonte não está na biblioteca de fontes.",
+    "noEmbedding": "“{{family}}” não permite incorporação em PDFs. Escolha outra fonte para esse texto."
+  }
+}

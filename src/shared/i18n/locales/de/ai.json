@@ -1,0 +1,106 @@
+{
+  "credits_one": "{{credits}} Credit",
+  "credits_other": "{{credits}} Credits",
+  "time": {
+    "justNow": "gerade eben",
+    "minutesAgo_one": "vor {{count}} Min.",
+    "minutesAgo_other": "vor {{count}} Min.",
+    "hoursAgo_one": "vor {{count}} Std.",
+    "hoursAgo_other": "vor {{count}} Std."
+  },
+  "panel": {
+    "label": "KI",
+    "results": "Ergebnisse",
+    "usage": "Nutzung",
+    "empty": "Beschreiben Sie eine Änderung in der Leiste unter der Arbeitsfläche. Die Seite wird mit Ihren Bearbeitungen an CallMissed gesendet. Die Ergebnisse erscheinen hier: Sie können sie vergleichen, als Seite verwenden oder als Ebene hinzufügen."
+  },
+  "results": {
+    "page": "Seite {{page}}",
+    "compareTitle": "Mit der Seite vergleichen",
+    "compare": "Vergleichen",
+    "useAsPage": "Als Seite verwenden",
+    "addAsLayer": "Als Ebene hinzufügen",
+    "export": "Exportieren",
+    "undoUseAsPage": "KI-Ergebnis als Seite verwenden",
+    "useError": "Das Ergebnis konnte nicht verwendet werden",
+    "layerName": "KI-Ergebnis",
+    "undoAddLayer": "KI-Ergebnis hinzufügen",
+    "addError": "Das Ergebnis konnte nicht hinzugefügt werden",
+    "exported": "Exportiert",
+    "exportError": "Export fehlgeschlagen",
+    "deleteTitle": "Dieses KI-Ergebnis löschen?",
+    "deleteMessage": "Es wird aus diesem Projekt entfernt. Dies kann nicht rückgängig gemacht werden."
+  },
+  "compare": {
+    "hint": "Vorher | nachher: Trennlinie ziehen",
+    "close": "Vergleich schließen"
+  },
+  "plans": {
+    "free": "Kostenloser Tarif",
+    "starter": "Starter+",
+    "pro": "Pro+",
+    "enterprise": "Enterprise"
+  },
+  "picker": {
+    "perImage_one": "{{credits}} Credit / Bild",
+    "perImage_other": "{{credits}} Credits / Bild",
+    "unavailable": "Nicht verfügbar",
+    "label": "KI-Modell",
+    "loading": "Modelle werden geladen…",
+    "choose": "Modell auswählen",
+    "heading": "Bildmodelle für Ihren Schlüssel",
+    "refreshTitle": "Modelle erneut von CallMissed abrufen",
+    "refresh": "Modelle aktualisieren",
+    "noKey": "Fügen Sie Ihren CallMissed-API-Schlüssel hinzu, um die verfügbaren Modelle zu sehen.",
+    "openSettings": "Einstellungen öffnen",
+    "none": "Keine Modelle zur Bildbearbeitung gefunden.",
+    "listLabel": "KI-Modelle",
+    "updated": "Von CallMissed · aktualisiert {{when}}",
+    "notChecked": "nicht mit Ihrem Schlüssel geprüft",
+    "loadError": "Die Bildmodelle konnten nicht geladen werden"
+  },
+  "prompt": {
+    "pageChipTitle": "Diese Seite wird mit Ihren Bearbeitungen als zu änderndes Bild an CallMissed gesendet",
+    "page": "Seite {{page}}",
+    "placeholder": "Beschreiben Sie, wie KI diese Seite ändern soll – z. B. „mach den Hintergrund zu einem Strand bei Sonnenuntergang“",
+    "label": "KI-Prompt",
+    "imageCount": "Anzahl der Bilder",
+    "images_one": "{{count}} Bild",
+    "images_other": "{{count}} Bilder",
+    "generating": "Wird generiert… {{seconds}} s",
+    "hint": "Eingabetaste zum Generieren · Umschalt+Eingabetaste für eine neue Zeile",
+    "costTitle": "Von CallMissed berechnet (1 Credit = 1 ₹)",
+    "cancel": "Generierung abbrechen",
+    "addKey": "API-Schlüssel hinzufügen",
+    "generate": "Generieren"
+  },
+  "usage": {
+    "imported": "In Ergebnisse importiert",
+    "importError": "Das Bild konnte nicht importiert werden",
+    "readError": "Die Nutzung konnte nicht gelesen werden",
+    "historyError": "Der Kontoverlauf konnte nicht geladen werden",
+    "spent": "In dieser App verbraucht",
+    "creditsUnit_one": "Credit",
+    "creditsUnit_other": "Credits",
+    "imagesUnit_one": "Bild",
+    "imagesUnit_other": "Bilder",
+    "generationsUnit_one": "Generierung",
+    "generationsUnit_other": "Generierungen",
+    "failedUnit_one": "fehlgeschlagen (nicht berechnet)",
+    "failedUnit_other": "fehlgeschlagen (nicht berechnet)",
+    "byModel": "{{images}} · {{credits}}",
+    "estimateNote": "Credits werden anhand der CallMissed-Preisliste geschätzt (1 Credit = 1 ₹). Ihr Guthaben wird in der CallMissed-Konsole angezeigt.",
+    "accountImages": "Bilder in Ihrem CallMissed-Konto",
+    "noKey": "Fügen Sie Ihren API-Schlüssel in den Einstellungen hinzu, um die damit erstellten Bilder zu sehen.",
+    "show": "Kontobilder anzeigen",
+    "empty": "Noch keine Bilder in diesem Konto.",
+    "noPrompt": "(kein Prompt)",
+    "import": "Importieren",
+    "loadMore": "Mehr laden"
+  },
+  "generate": {
+    "ready_one": "Ihr KI-Ergebnis ist im Tab „KI“ bereit.",
+    "ready_other": "{{count}} KI-Ergebnisse sind im Tab „KI“ bereit.",
+    "failed": "Generierung fehlgeschlagen"
+  }
+}

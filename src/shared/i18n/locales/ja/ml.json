@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "INVALID_JOB": "処理を実行できませんでした。",
+    "MODEL_MISSING": "AI モデルがインストールされていません。設定でダウンロードしてください。",
+    "MODEL_LOAD_FAILED": "AI モデルを読み込めませんでした。",
+    "CANCELLED": "キャンセルしました",
+    "NOT_PREPARED": "画像の準備ができていませんでした。もう一度お試しください。",
+    "WORKER_RESTARTED": "AI エンジンが再起動しました。もう一度お試しください。",
+    "WORKER_UNAVAILABLE": "AI エンジンが動作していません。アプリを再起動してください。",
+    "INTERNAL": "AI エンジンで予期しないエラーが発生しました。"
+  }
+}

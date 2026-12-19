@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "INVALID_JOB": "Não foi possível executar a tarefa.",
+    "MODEL_MISSING": "O modelo de IA não está instalado. Baixe-o em Configurações.",
+    "MODEL_LOAD_FAILED": "Não foi possível carregar o modelo de IA.",
+    "CANCELLED": "Cancelado",
+    "NOT_PREPARED": "A imagem não estava pronta. Tente novamente.",
+    "WORKER_RESTARTED": "O mecanismo de IA foi reiniciado. Tente novamente.",
+    "WORKER_UNAVAILABLE": "O mecanismo de IA não está em execução. Reinicie o app.",
+    "INTERNAL": "O mecanismo de IA encontrou um erro inesperado."
+  }
+}

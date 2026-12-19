@@ -1,0 +1,39 @@
+{
+  "bar": {
+    "preparing": "準備中…",
+    "findingLayer": "選択した画像のテキストを検出しています…",
+    "findingPage": "このページのテキストを検出しています…",
+    "converting": "編集可能なテキストに変換しています…",
+    "failed": "テキストの検出に失敗しました。",
+    "noText": "テキストが見つかりませんでした。",
+    "foundLayer_other": "選択した画像で {{count}} 行のテキストが見つかりました",
+    "foundPage_other": "このページで {{count}} 行のテキストが見つかりました",
+    "foundHandwritten": "{{found}} · 手書き {{count}} 件",
+    "foundClick": "{{found}} — クリックして編集",
+    "close": "テキスト検出を閉じる",
+    "liftTitle": "署名や手書き文字を、移動やサイズ変更ができる画像レイヤーにします（クリックするとテキストに変換できます）",
+    "lift": "手書きを抽出",
+    "convertAll": "すべて変換",
+    "language": "テキストの言語",
+    "languageOption": "{{name}}（ダウンロード {{size}}）"
+  },
+  "messages": {
+    "allEdited": "このページのテキストはすべて編集済みです。",
+    "purpose": "テキストの検出",
+    "downloading": "テキスト検出モデルをダウンロードしています…",
+    "analyzingFonts": "フォントを分析しています…",
+    "noTextHere": "ここにはテキストが見つかりませんでした。"
+  },
+  "undo": {
+    "convert_other": "{{count}} 行のテキストを変換",
+    "lift_other": "{{count}} 件の手書きを抽出"
+  },
+  "errors": {
+    "convert": "テキストを変換できませんでした",
+    "lift": "手書きを抽出できませんでした"
+  },
+  "layers": {
+    "handwriting": "手書き",
+    "handwritingNumbered": "手書き {{number}}"
+  }
+}

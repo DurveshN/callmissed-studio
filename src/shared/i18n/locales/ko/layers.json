@@ -1,0 +1,19 @@
+{
+  "menu": {
+    "setAsBackground": "배경으로 설정",
+    "lock": "잠금",
+    "unlock": "잠금 해제",
+    "show": "표시",
+    "hide": "숨기기"
+  },
+  "undo": {
+    "rename": "레이어 이름 바꾸기",
+    "lock": "레이어 잠금",
+    "unlock": "레이어 잠금 해제",
+    "hide": "레이어 숨기기",
+    "show": "레이어 표시"
+  },
+  "deleteLayer": "레이어 삭제",
+  "empty": "아직 레이어가 없습니다. 도구 모음에서 텍스트, 도형 또는 이미지를 추가하세요.",
+  "background": "배경"
+}

@@ -1,0 +1,19 @@
+{
+  "menu": {
+    "setAsBackground": "Establecer como fondo",
+    "lock": "Bloquear",
+    "unlock": "Desbloquear",
+    "show": "Mostrar",
+    "hide": "Ocultar"
+  },
+  "undo": {
+    "rename": "Cambiar nombre de capa",
+    "lock": "Bloquear capa",
+    "unlock": "Desbloquear capa",
+    "hide": "Ocultar capa",
+    "show": "Mostrar capa"
+  },
+  "deleteLayer": "Eliminar capa",
+  "empty": "Todavía no hay capas. Agrega texto, formas o imágenes desde la barra de herramientas.",
+  "background": "Fondo"
+}

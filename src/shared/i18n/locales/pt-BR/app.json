@@ -1,0 +1,18 @@
+{
+  "crash": {
+    "text": "Seu trabalho é salvo automaticamente. Recarregue para continuar — as alterações não salvas poderão ser recuperadas.",
+    "reload": "Recarregar"
+  },
+  "dropToOpen": "Solte para abrir",
+  "untitled": "Sem título",
+  "errorWithReason": "{{message}}: {{reason}}",
+  "task": {
+    "busy": "Aguarde a tarefa atual terminar."
+  },
+  "color": {
+    "hue": "Matiz",
+    "hex": "Cor hexadecimal",
+    "eyedropper": "Escolher uma cor da tela",
+    "inDocument": "Neste documento"
+  }
+}

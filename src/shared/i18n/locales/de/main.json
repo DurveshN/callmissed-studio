@@ -1,0 +1,70 @@
+{
+  "unsaved": {
+    "title": "Nicht gespeicherte Änderungen",
+    "message": "Änderungen vor dem Schließen speichern?",
+    "detail": "Ihre Änderungen gehen verloren, wenn Sie sie nicht speichern.",
+    "save": "Speichern",
+    "dontSave": "Nicht speichern",
+    "cancel": "Abbrechen"
+  },
+  "filters": {
+    "openable": "Bilder, PDFs und Projekte",
+    "project": "CallMissed Studio-Projekt",
+    "images": "Bilder",
+    "pdf": "PDF",
+    "pdfsAndImages": "PDFs und Bilder",
+    "fonts": "Schriftarten"
+  },
+  "ai": {
+    "notOffered": "Dieses Modell wird nicht für die Bildbearbeitung angeboten. Aktualisieren Sie die Modellliste.",
+    "unavailable": "{{name}} ist nicht verfügbar: {{reason}}.",
+    "unknownReason": "unbekannter Grund",
+    "tooLarge": "Das Seitenbild ist zu groß für {{name}}."
+  },
+  "pdf": {
+    "chooseFirst": "Wählen Sie zuerst aus, wo das PDF gespeichert werden soll"
+  },
+  "callmissed": {
+    "noKey": "Fügen Sie zuerst Ihren CallMissed-API-Schlüssel unter Einstellungen → CallMissed hinzu.",
+    "timeout": "CallMissed hat nicht rechtzeitig geantwortet. Die Anfrage wird auf CallMissed möglicherweise noch abgeschlossen. Prüfen Sie Nutzung → Kontoverlauf, bevor Sie es erneut versuchen.",
+    "offline": "CallMissed ist nicht erreichbar. Prüfen Sie Ihre Internetverbindung.",
+    "badLink": "Ungültiger Bildlink",
+    "httpsOnly": "Nur https-Bildlinks können heruntergeladen werden",
+    "downloadFailed": "Das Bild konnte nicht heruntergeladen werden. Der Link ist möglicherweise abgelaufen; aktualisieren Sie den Verlauf.",
+    "linkExpired": "Der Bildlink ist abgelaufen. Aktualisieren Sie den Verlauf und versuchen Sie es erneut.",
+    "imageTooLarge": "Das Bild ist zu groß zum Importieren.",
+    "notImage": "Der Link hat kein PNG- oder JPEG-Bild geliefert.",
+    "keyFormat": "Das sieht nicht wie ein CallMissed-API-Schlüssel aus (er beginnt mit cm_).",
+    "noSecureStorage": "Auf diesem PC ist kein sicherer Speicher verfügbar, daher kann der Schlüssel nicht sicher gespeichert werden."
+  },
+  "project": {
+    "tooLarge": "Die Projektdatei ist zu groß oder beschädigt",
+    "notProject": "Kein gültiges CallMissed Studio-Projekt",
+    "missingEntry": "Im Projekt fehlt {{name}}",
+    "corruptEntry": "{{name}} im Projekt ist beschädigt",
+    "badManifest": "Das Projektmanifest ist ungültig",
+    "newerVersion": "Dieses Projekt wurde mit einer neueren Version von CallMissed Studio gespeichert",
+    "badDocument": "Das Projektdokument ist ungültig",
+    "alreadyOpen": "Dieses Projekt ist bereits geöffnet"
+  },
+  "file": {
+    "notFound": "Datei nicht gefunden",
+    "tooLarge": "Die Datei ist größer als 1 GB",
+    "unsupported": "Nicht unterstützte Datei. Öffnen Sie eine PNG-, JPEG-, WebP-, GIF-, BMP- oder PDF-Datei.",
+    "chooseImage": "Wählen Sie ein PNG-, JPEG-, WebP-, GIF- oder BMP-Bild",
+    "choosePdfOrImage": "Wählen Sie ein PDF oder ein PNG-, JPEG-, WebP-, GIF- oder BMP-Bild"
+  },
+  "fonts": {
+    "collection": "Schriftartsammlungen (.ttc) werden noch nicht unterstützt. Verwenden Sie eine einzelne .ttf- oder .otf-Datei.",
+    "webFont": "Webschriftarten (.woff, .woff2) werden nicht unterstützt. Verwenden Sie eine .ttf- oder .otf-Datei.",
+    "notFont": "Diese Datei ist keine TrueType- oder OpenType-Schriftart.",
+    "damaged": "Diese Schriftartdatei ist beschädigt und kann nicht gelesen werden.",
+    "noFamily": "Diese Schriftart hat keinen Familiennamen.",
+    "noCharacters": "Diese Schriftart enthält keine darstellbaren Zeichen.",
+    "unreadable": "Die Schriftartdatei konnte nicht gelesen werden.",
+    "tooLarge": "Diese Schriftartdatei ist größer als 64 MB.",
+    "alreadyAvailable": "„{{family}}“ ist bereits in der Schriftartenliste verfügbar.",
+    "notInLibrary": "Diese Schriftart ist nicht in der Schriftartenbibliothek.",
+    "noEmbedding": "„{{family}}“ erlaubt keine Einbettung in PDFs. Wählen Sie für diesen Text eine andere Schriftart."
+  }
+}

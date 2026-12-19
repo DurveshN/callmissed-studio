@@ -1,0 +1,94 @@
+{
+  "geometry": {
+    "heading": "Position und Größe",
+    "x": "X",
+    "y": "Y",
+    "length": "Länge",
+    "width": "Breite",
+    "height": "Höhe",
+    "rotation": "Drehung",
+    "opacity": "Deckkraft"
+  },
+  "undo": {
+    "move": "Verschieben",
+    "resize": "Größe ändern",
+    "rotate": "Drehen",
+    "editText": "Text bearbeiten",
+    "changeFont": "Schriftart ändern",
+    "fontSize": "Schriftgröße",
+    "fontWeight": "Schriftstärke",
+    "textColor": "Textfarbe",
+    "alignText": "Text ausrichten"
+  },
+  "text": {
+    "heading": "Text",
+    "content": "Inhalt",
+    "font": "Schriftart",
+    "size": "Größe",
+    "weight": "Stärke",
+    "lineHeight": "Zeilenhöhe",
+    "color": "Farbe",
+    "align": {
+      "left": "Linksbündig",
+      "center": "Zentriert",
+      "right": "Rechtsbündig"
+    },
+    "italic": "Kursiv"
+  },
+  "weights": {
+    "100": "Dünn",
+    "300": "Leicht",
+    "400": "Normal",
+    "500": "Mittel",
+    "600": "Halbfett",
+    "700": "Fett",
+    "900": "Extrafett"
+  },
+  "shape": {
+    "heading": "Darstellung",
+    "fill": "Füllung",
+    "hasFill": "Mit Füllung",
+    "fillColor": "Füllfarbe",
+    "stroke": "Kontur",
+    "hasStroke": "Mit Kontur",
+    "strokeColor": "Konturfarbe",
+    "strokeWidth": "Konturstärke"
+  },
+  "document": {
+    "heading": "Dokument",
+    "name": "Name",
+    "source": "Quelle",
+    "pageSize": "Seitengröße",
+    "pages": "Seiten"
+  },
+  "arrange": {
+    "heading": "Anordnen"
+  },
+  "page": {
+    "heading": "Seite",
+    "rotateLeft": "Seite nach links drehen",
+    "rotateRight": "Seite nach rechts drehen",
+    "crop": "Seite zuschneiden",
+    "detachHint": "Das Seitenbild auf eine verschiebbare und skalierbare Ebene über einer leeren Seite legen",
+    "detach": "Hintergrund in Ebene umwandeln"
+  },
+  "multi": {
+    "selected_one": "{{count}} Ebene ausgewählt",
+    "selected_other": "{{count}} Ebenen ausgewählt",
+    "delete": "Auswahl löschen"
+  },
+  "image": {
+    "heading": "Bild",
+    "crop": "Bild zuschneiden",
+    "setAsBackgroundHint": "Dieses Bild zur Seite machen; der aktuelle Hintergrund wird zu einer Ebene",
+    "setAsBackground": "Als Hintergrund festlegen"
+  },
+  "adjust": {
+    "heading": "Korrekturen",
+    "brightness": "Helligkeit",
+    "contrast": "Kontrast",
+    "saturation": "Sättigung",
+    "reset": "Zurücksetzen",
+    "undo": "Korrektur"
+  }
+}

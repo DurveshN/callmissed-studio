@@ -1,0 +1,32 @@
+{
+  "general": {
+    "heading": "Allgemein",
+    "language": "Sprache"
+  },
+  "title": "Einstellungen",
+  "models": {
+    "heading": "KI-Modelle",
+    "hint": "Die Modelle laufen auf diesem Computer. Unterbrochene Downloads werden fortgesetzt."
+  },
+  "performance": {
+    "heading": "Leistung",
+    "gpu": "GPU-Beschleunigung verwenden, wenn verfügbar",
+    "gpuHint": "Verwendet DirectML auf unterstützten Grafikkarten und wechselt automatisch zur CPU. Deaktivieren Sie die Option bei Darstellungsfehlern oder Treiberfehlern."
+  },
+  "callmissed": {
+    "heading": "CallMissed (KI-Generierung)",
+    "hint": "Die KI-Generierung verwendet Ihren eigenen CallMissed-API-Schlüssel (er benötigt die Berechtigung „image“). Er wird verschlüsselt auf diesem PC gespeichert und nur an CallMissed gesendet. Erstellen Sie einen in der CallMissed-Konsole.",
+    "key": "Schlüssel",
+    "test": "Testen",
+    "keyLabel": "CallMissed-API-Schlüssel",
+    "saveKey": "Schlüssel speichern",
+    "noSecureStorage": "Auf diesem PC ist kein sicherer Speicher verfügbar, daher kann kein Schlüssel sicher gespeichert werden.",
+    "checking": "Schlüssel wird geprüft…",
+    "works": "Der Schlüssel funktioniert.",
+    "errors": {
+      "read": "Der API-Schlüssel konnte nicht gelesen werden",
+      "save": "Der Schlüssel konnte nicht gespeichert werden",
+      "remove": "Der Schlüssel konnte nicht entfernt werden"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "unsaved": {
+    "title": "Modifications non enregistrées",
+    "message": "Enregistrer les modifications avant de fermer ?",
+    "detail": "Vos modifications seront perdues si vous ne les enregistrez pas.",
+    "save": "Enregistrer",
+    "dontSave": "Ne pas enregistrer",
+    "cancel": "Annuler"
+  },
+  "filters": {
+    "openable": "Images, PDF et projets",
+    "project": "Projet CallMissed Studio",
+    "images": "Images",
+    "pdf": "PDF",
+    "pdfsAndImages": "PDF et images",
+    "fonts": "Polices"
+  },
+  "ai": {
+    "notOffered": "Ce modèle n’est pas proposé pour la retouche d’image. Actualisez la liste des modèles.",
+    "unavailable": "{{name}} n’est pas disponible : {{reason}}.",
+    "unknownReason": "raison inconnue",
+    "tooLarge": "L’image de la page est trop grande pour {{name}}."
+  },
+  "pdf": {
+    "chooseFirst": "Choisissez d’abord où enregistrer le PDF"
+  },
+  "callmissed": {
+    "noKey": "Ajoutez d’abord votre clé API CallMissed dans Paramètres → CallMissed.",
+    "timeout": "CallMissed n’a pas répondu à temps. La requête peut encore aboutir sur CallMissed ; consultez Utilisation → historique du compte avant de réessayer.",
+    "offline": "Impossible de joindre CallMissed. Vérifiez votre connexion Internet.",
+    "badLink": "Lien d’image non valide",
+    "httpsOnly": "Seuls les liens d’image https peuvent être téléchargés",
+    "downloadFailed": "Impossible de télécharger l’image. Le lien a peut-être expiré ; actualisez l’historique.",
+    "linkExpired": "Le lien de l’image a expiré. Actualisez l’historique et réessayez.",
+    "imageTooLarge": "L’image est trop grande pour être importée.",
+    "notImage": "Le lien n’a pas renvoyé d’image PNG ou JPEG.",
+    "keyFormat": "Ceci ne ressemble pas à une clé API CallMissed (elle commence par cm_).",
+    "noSecureStorage": "Le stockage sécurisé n’est pas disponible sur ce PC : la clé ne peut pas être enregistrée en toute sécurité."
+  },
+  "project": {
+    "tooLarge": "Le fichier de projet est trop volumineux ou endommagé",
+    "notProject": "Ce n’est pas un projet CallMissed Studio valide",
+    "missingEntry": "Le projet ne contient pas {{name}}",
+    "corruptEntry": "L’élément {{name}} du projet est endommagé",
+    "badManifest": "Le manifeste du projet n’est pas valide",
+    "newerVersion": "Ce projet a été enregistré avec une version plus récente de CallMissed Studio",
+    "badDocument": "Le document du projet n’est pas valide",
+    "alreadyOpen": "Ce projet est déjà ouvert"
+  },
+  "file": {
+    "notFound": "Fichier introuvable",
+    "tooLarge": "Le fichier dépasse 1 Go",
+    "unsupported": "Fichier non pris en charge. Ouvrez un fichier PNG, JPEG, WebP, GIF, BMP ou PDF.",
+    "chooseImage": "Choisissez une image PNG, JPEG, WebP, GIF ou BMP",
+    "choosePdfOrImage": "Choisissez un PDF ou une image PNG, JPEG, WebP, GIF ou BMP"
+  },
+  "fonts": {
+    "collection": "Les collections de polices (.ttc) ne sont pas encore prises en charge. Utilisez un fichier .ttf ou .otf unique.",
+    "webFont": "Les polices web (.woff, .woff2) ne sont pas prises en charge. Utilisez un fichier .ttf ou .otf.",
+    "notFont": "Ce fichier n’est pas une police TrueType ou OpenType.",
+    "damaged": "Ce fichier de police est endommagé et ne peut pas être lu.",
+    "noFamily": "Cette police n’a pas de nom de famille.",
+    "noCharacters": "Cette police ne contient aucun caractère affichable.",
+    "unreadable": "Impossible de lire le fichier de police.",
+    "tooLarge": "Ce fichier de police dépasse 64 Mo.",
+    "alreadyAvailable": "« {{family}} » est déjà disponible dans la liste des polices.",
+    "notInLibrary": "Cette police ne figure pas dans la bibliothèque de polices.",
+    "noEmbedding": "« {{family}} » n’autorise pas l’incorporation dans les PDF. Choisissez une autre police pour ce texte."
+  }
+}

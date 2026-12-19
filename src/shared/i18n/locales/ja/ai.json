@@ -1,0 +1,96 @@
+{
+  "credits_other": "{{credits}} クレジット",
+  "time": {
+    "justNow": "たった今",
+    "minutesAgo_other": "{{count}} 分前",
+    "hoursAgo_other": "{{count}} 時間前"
+  },
+  "panel": {
+    "label": "AI",
+    "results": "結果",
+    "usage": "使用量",
+    "empty": "キャンバスの下のバーに変更内容を入力してください。編集を反映したページが CallMissed に送信され、結果がここに表示されます。比較したり、ページとして使用したり、レイヤーとして追加したりできます。"
+  },
+  "results": {
+    "page": "{{page}} ページ",
+    "compareTitle": "ページと比較",
+    "compare": "比較",
+    "useAsPage": "ページとして使用",
+    "addAsLayer": "レイヤーとして追加",
+    "export": "書き出し",
+    "undoUseAsPage": "AI の結果をページとして使用",
+    "useError": "結果を使用できませんでした",
+    "layerName": "AI の結果",
+    "undoAddLayer": "AI の結果を追加",
+    "addError": "結果を追加できませんでした",
+    "exported": "書き出しました",
+    "exportError": "書き出しに失敗しました",
+    "deleteTitle": "この AI の結果を削除しますか？",
+    "deleteMessage": "このプロジェクトから削除されます。元に戻すことはできません。"
+  },
+  "compare": {
+    "hint": "変更前 | 変更後：区切り線をドラッグ",
+    "close": "比較を閉じる"
+  },
+  "plans": {
+    "free": "無料プラン",
+    "starter": "Starter+",
+    "pro": "Pro+",
+    "enterprise": "Enterprise"
+  },
+  "picker": {
+    "perImage_other": "{{credits}} クレジット / 画像",
+    "unavailable": "利用不可",
+    "label": "AI モデル",
+    "loading": "モデルを読み込み中…",
+    "choose": "モデルを選択",
+    "heading": "このキーで使える画像モデル",
+    "refreshTitle": "CallMissed からモデルを再取得",
+    "refresh": "モデルを更新",
+    "noKey": "CallMissed の API キーを追加すると、使用できるモデルが表示されます。",
+    "openSettings": "設定を開く",
+    "none": "画像編集モデルが見つかりませんでした。",
+    "listLabel": "AI モデル",
+    "updated": "CallMissed から取得 · {{when}}に更新",
+    "notChecked": "キーとの照合は未確認",
+    "loadError": "画像モデルを読み込めませんでした"
+  },
+  "prompt": {
+    "pageChipTitle": "編集を反映したこのページが、変更する画像として CallMissed に送信されます",
+    "page": "{{page}} ページ",
+    "placeholder": "AI でこのページをどう変えるかを入力してください — 例：「背景を夕焼けのビーチにする」",
+    "label": "AI プロンプト",
+    "imageCount": "画像の枚数",
+    "images_other": "{{count}} 枚",
+    "generating": "生成中… {{seconds}} 秒",
+    "hint": "Enter で生成 · Shift+Enter で改行",
+    "costTitle": "CallMissed により課金されます（1 クレジット = ₹1）",
+    "cancel": "生成をキャンセル",
+    "addKey": "API キーを追加",
+    "generate": "生成"
+  },
+  "usage": {
+    "imported": "結果に読み込みました",
+    "importError": "画像を読み込めませんでした",
+    "readError": "使用量を取得できませんでした",
+    "historyError": "アカウントの履歴を読み込めませんでした",
+    "spent": "このアプリでの使用量",
+    "creditsUnit_other": "クレジット",
+    "imagesUnit_other": "枚",
+    "generationsUnit_other": "回生成",
+    "failedUnit_other": "回失敗（課金なし）",
+    "byModel": "{{images}} · {{credits}}",
+    "estimateNote": "クレジットは CallMissed の料金表から算出した推定値です（1 クレジット = ₹1）。残高は CallMissed コンソールで確認できます。",
+    "accountImages": "CallMissed アカウントの画像",
+    "noKey": "設定で API キーを追加すると、そのキーで作成した画像が表示されます。",
+    "show": "アカウントの画像を表示",
+    "empty": "このアカウントにはまだ画像がありません。",
+    "noPrompt": "（プロンプトなし）",
+    "import": "読み込み",
+    "loadMore": "さらに読み込む"
+  },
+  "generate": {
+    "ready_other": "{{count}} 件の AI の結果が AI タブに用意できました。",
+    "failed": "生成に失敗しました"
+  }
+}

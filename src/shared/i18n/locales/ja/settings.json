@@ -1,0 +1,32 @@
+{
+  "general": {
+    "heading": "全般",
+    "language": "言語"
+  },
+  "title": "設定",
+  "models": {
+    "heading": "AI モデル",
+    "hint": "モデルはこのコンピューター上で動作します。ダウンロードが中断された場合は再開されます。"
+  },
+  "performance": {
+    "heading": "パフォーマンス",
+    "gpu": "利用可能な場合は GPU アクセラレーションを使用する",
+    "gpuHint": "対応するグラフィックスカードでは DirectML を使用し、使用できない場合は自動的に CPU に切り替えます。表示の乱れやドライバーのエラーが起きる場合はオフにしてください。"
+  },
+  "callmissed": {
+    "heading": "CallMissed（AI 生成）",
+    "hint": "AI 生成にはご自身の CallMissed API キーを使用します（\"image\" 権限が必要です）。キーはこの PC に暗号化して保存され、CallMissed にのみ送信されます。キーは CallMissed コンソールで作成できます。",
+    "key": "キー",
+    "test": "テスト",
+    "keyLabel": "CallMissed API キー",
+    "saveKey": "キーを保存",
+    "noSecureStorage": "この PC では安全な保存領域を利用できないため、キーを安全に保存できません。",
+    "checking": "キーを確認しています…",
+    "works": "キーは有効です。",
+    "errors": {
+      "read": "API キーを読み取れませんでした",
+      "save": "キーを保存できませんでした",
+      "remove": "キーを削除できませんでした"
+    }
+  }
+}

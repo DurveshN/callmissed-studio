@@ -1,0 +1,70 @@
+{
+  "unsaved": {
+    "title": "저장되지 않은 변경 내용",
+    "message": "닫기 전에 변경 내용을 저장하시겠습니까?",
+    "detail": "저장하지 않으면 변경 내용이 손실됩니다.",
+    "save": "저장",
+    "dontSave": "저장 안 함",
+    "cancel": "취소"
+  },
+  "filters": {
+    "openable": "이미지, PDF 및 프로젝트",
+    "project": "CallMissed Studio 프로젝트",
+    "images": "이미지",
+    "pdf": "PDF",
+    "pdfsAndImages": "PDF 및 이미지",
+    "fonts": "글꼴"
+  },
+  "ai": {
+    "notOffered": "이 모델은 이미지 편집에 제공되지 않습니다. 모델 목록을 새로 고치세요.",
+    "unavailable": "{{name}}을(를) 사용할 수 없습니다: {{reason}}.",
+    "unknownReason": "알 수 없는 이유",
+    "tooLarge": "페이지 이미지가 너무 커서 {{name}}에서 처리할 수 없습니다."
+  },
+  "pdf": {
+    "chooseFirst": "먼저 PDF를 저장할 위치를 선택하세요"
+  },
+  "callmissed": {
+    "noKey": "먼저 설정 → CallMissed에서 CallMissed API 키를 추가하세요.",
+    "timeout": "CallMissed가 제때 응답하지 않았습니다. 요청은 CallMissed에서 계속 처리될 수 있으니, 다시 시도하기 전에 사용량 → 계정 기록을 확인하세요.",
+    "offline": "CallMissed에 연결할 수 없습니다. 인터넷 연결을 확인하세요.",
+    "badLink": "잘못된 이미지 링크입니다",
+    "httpsOnly": "https 이미지 링크만 다운로드할 수 있습니다",
+    "downloadFailed": "이미지를 다운로드할 수 없습니다. 링크가 만료되었을 수 있으니 기록을 새로 고치세요.",
+    "linkExpired": "이미지 링크가 만료되었습니다. 기록을 새로 고친 후 다시 시도하세요.",
+    "imageTooLarge": "이미지가 너무 커서 가져올 수 없습니다.",
+    "notImage": "링크에서 PNG 또는 JPEG 이미지를 받지 못했습니다.",
+    "keyFormat": "CallMissed API 키가 아닌 것 같습니다(키는 cm_로 시작합니다).",
+    "noSecureStorage": "이 PC에서는 보안 저장소를 사용할 수 없어 키를 안전하게 저장할 수 없습니다."
+  },
+  "project": {
+    "tooLarge": "프로젝트 파일이 너무 크거나 손상되었습니다",
+    "notProject": "올바른 CallMissed Studio 프로젝트가 아닙니다",
+    "missingEntry": "프로젝트에 {{name}}이(가) 없습니다",
+    "corruptEntry": "프로젝트의 {{name}}이(가) 손상되었습니다",
+    "badManifest": "프로젝트 매니페스트가 올바르지 않습니다",
+    "newerVersion": "이 프로젝트는 최신 버전의 CallMissed Studio에서 저장되었습니다",
+    "badDocument": "프로젝트 문서가 올바르지 않습니다",
+    "alreadyOpen": "이 프로젝트는 이미 열려 있습니다"
+  },
+  "file": {
+    "notFound": "파일을 찾을 수 없습니다",
+    "tooLarge": "파일이 1GB보다 큽니다",
+    "unsupported": "지원하지 않는 파일입니다. PNG, JPEG, WebP, GIF, BMP 또는 PDF를 여세요.",
+    "chooseImage": "PNG, JPEG, WebP, GIF 또는 BMP 이미지를 선택하세요",
+    "choosePdfOrImage": "PDF 또는 PNG, JPEG, WebP, GIF, BMP 이미지를 선택하세요"
+  },
+  "fonts": {
+    "collection": "글꼴 컬렉션(.ttc)은 아직 지원하지 않습니다. 단일 .ttf 또는 .otf 파일을 사용하세요.",
+    "webFont": "웹 글꼴(.woff, .woff2)은 지원하지 않습니다. .ttf 또는 .otf 파일을 사용하세요.",
+    "notFont": "이 파일은 TrueType 또는 OpenType 글꼴이 아닙니다.",
+    "damaged": "이 글꼴 파일은 손상되어 읽을 수 없습니다.",
+    "noFamily": "이 글꼴에는 패밀리 이름이 없습니다.",
+    "noCharacters": "이 글꼴에는 표시할 수 있는 문자가 없습니다.",
+    "unreadable": "글꼴 파일을 읽을 수 없습니다.",
+    "tooLarge": "이 글꼴 파일은 64MB보다 큽니다.",
+    "alreadyAvailable": "“{{family}}”은(는) 이미 글꼴 목록에 있습니다.",
+    "notInLibrary": "해당 글꼴은 글꼴 라이브러리에 없습니다.",
+    "noEmbedding": "“{{family}}”은(는) PDF 포함을 허용하지 않습니다. 해당 텍스트에 다른 글꼴을 선택하세요."
+  }
+}

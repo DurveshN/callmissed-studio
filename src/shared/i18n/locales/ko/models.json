@@ -1,0 +1,148 @@
+{
+  "download": "다운로드",
+  "gpuUnavailable": "이 장치에서는 GPU 가속을 사용할 수 없어 AI 기능이 CPU에서 실행됩니다.",
+  "errors": {
+    "status": "AI 모델 상태를 읽을 수 없습니다",
+    "download": "다운로드를 시작할 수 없습니다",
+    "remove": "모델을 제거할 수 없습니다",
+    "settings": "설정을 저장할 수 없습니다"
+  },
+  "ensure": {
+    "anyModel": "AI",
+    "title": "{{name}}을(를) 다운로드하시겠습니까?",
+    "message": "{{purpose}}에는 {{name}} 모델(약 {{size}})이 필요합니다. 한 번만 다운로드하면 이후에는 오프라인으로 작동합니다."
+  },
+  "setup": {
+    "title": "AI 기능 설정",
+    "text": "CallMissed Studio는 텍스트와 개체를 내 컴퓨터에서 감지하며, 아무것도 업로드하지 않습니다. 이 모델들은 한 번만 다운로드하면 이후에는 오프라인으로 작동합니다. 나중에 설정에서 변경할 수 있습니다.",
+    "continueInBackground": "백그라운드에서 계속",
+    "skip": "나중에",
+    "downloadSize": "다운로드({{size}})"
+  },
+  "state": {
+    "missing": "설치되지 않음",
+    "queued": "대기 중…",
+    "downloading": "다운로드 중",
+    "verifying": "확인 중…",
+    "installed": "설치됨",
+    "error": "실패"
+  },
+  "row": {
+    "optional": "선택 사항",
+    "progress": "다운로드 진행률",
+    "test": "테스트",
+    "downloadNamed": "{{name}} 다운로드",
+    "removeNamed": "{{name}} 제거",
+    "deviceGpu": "GPU (DirectML)",
+    "deviceCpu": "CPU",
+    "testOk": "{{name}}이(가) 정상 작동합니다 — {{device}}에서 {{ms}}ms 만에 불러왔습니다.",
+    "testFailed": "{{name}}을(를) 불러올 수 없습니다"
+  },
+  "packs": {
+    "ocr": {
+      "name": "텍스트 감지",
+      "description": "이미지와 스캔한 페이지에서 텍스트를 찾아 읽습니다(PaddleOCR PP-OCRv5 mobile)."
+    },
+    "segment": {
+      "name": "개체 선택",
+      "description": "클릭한 개체를 선택합니다(Meta SAM 2.1 tiny, onnx-community의 ONNX 변환)."
+    },
+    "inpaint": {
+      "name": "고품질 지우개",
+      "description": "지운 부분을 자연스럽게 채웁니다(LaMa big, Carve의 ONNX 내보내기). 없으면 빠른 기본 채우기를 사용합니다."
+    },
+    "remove-bg": {
+      "name": "배경 제거",
+      "description": "사진에서 주 피사체를 잘라냅니다(BiRefNet lite, onnx-community의 ONNX 변환)."
+    },
+    "ocr-ko": {
+      "name": "한국어",
+      "description": "한국어(및 영어) 텍스트를 읽습니다(PaddleOCR PP-OCRv5 한국어 인식 모델)."
+    },
+    "ocr-latin": {
+      "name": "라틴 문자 언어",
+      "description": "프랑스어, 독일어, 스페인어, 이탈리아어, 포르투갈어, 네덜란드어, 폴란드어, 터키어, 베트남어 등 라틴 문자 언어를 읽습니다(PaddleOCR PP-OCRv5)."
+    },
+    "ocr-cyrillic": {
+      "name": "키릴 문자 언어",
+      "description": "러시아어, 우크라이나어, 벨라루스어, 불가리아어, 세르비아어, 카자흐어, 몽골어 등 키릴 문자 언어를 읽습니다(PaddleOCR PP-OCRv5)."
+    },
+    "ocr-devanagari": {
+      "name": "데바나가리 문자 언어",
+      "description": "힌디어, 마라티어, 네팔어, 산스크리트어 등 데바나가리 문자 언어를 읽습니다(PaddleOCR PP-OCRv5)."
+    },
+    "ocr-th": {
+      "name": "태국어",
+      "description": "태국어(및 영어) 텍스트를 읽습니다(PaddleOCR PP-OCRv5)."
+    },
+    "ocr-el": {
+      "name": "그리스어",
+      "description": "그리스어(및 영어) 텍스트를 읽습니다(PaddleOCR PP-OCRv5)."
+    },
+    "ocr-ta": {
+      "name": "타밀어",
+      "description": "타밀어(및 영어) 텍스트를 읽습니다(PaddleOCR PP-OCRv5)."
+    },
+    "ocr-te": {
+      "name": "텔루구어",
+      "description": "텔루구어(및 영어) 텍스트를 읽습니다(PaddleOCR PP-OCRv5)."
+    },
+    "font-sc": {
+      "name": "중국어 글꼴(간체), 고딕",
+      "description": "중국어 간체 텍스트용 Noto Sans SC."
+    },
+    "font-sc-serif": {
+      "name": "중국어 글꼴(간체), 명조",
+      "description": "중국어 간체 텍스트용 Noto Serif SC."
+    },
+    "font-tc": {
+      "name": "중국어 글꼴(번체), 고딕",
+      "description": "중국어 번체 텍스트용 Noto Sans TC."
+    },
+    "font-jp": {
+      "name": "일본어 글꼴, 고딕",
+      "description": "일본어 텍스트용 Noto Sans JP."
+    },
+    "font-kr": {
+      "name": "한국어 글꼴, 고딕",
+      "description": "한국어 텍스트용 Noto Sans KR."
+    },
+    "font-deva": {
+      "name": "데바나가리 글꼴(힌디어, 마라티어, 네팔어)",
+      "description": "힌디어, 마라티어, 네팔어, 산스크리트어 텍스트용 Noto Sans Devanagari."
+    },
+    "font-thai": {
+      "name": "태국어 글꼴",
+      "description": "태국어 텍스트용 Noto Sans Thai."
+    },
+    "font-taml": {
+      "name": "타밀어 글꼴",
+      "description": "타밀어 텍스트용 Noto Sans Tamil."
+    },
+    "font-telu": {
+      "name": "텔루구어 글꼴",
+      "description": "텔루구어 텍스트용 Noto Sans Telugu."
+    }
+  },
+  "languages": {
+    "ocr": "중국어, 영어, 일본어",
+    "ocr-ko": "한국어",
+    "ocr-latin": "프랑스어, 독일어, 스페인어 등 라틴 문자 언어",
+    "ocr-cyrillic": "러시아어, 우크라이나어 등 키릴 문자 언어",
+    "ocr-devanagari": "힌디어, 마라티어, 네팔어, 산스크리트어",
+    "ocr-th": "태국어",
+    "ocr-el": "그리스어",
+    "ocr-ta": "타밀어",
+    "ocr-te": "텔루구어"
+  },
+  "groups": {
+    "tool": "도구",
+    "ocr-language": "텍스트 언어",
+    "font": "기타 문자용 글꼴"
+  },
+  "groupHints": {
+    "tool": "모든 이미지에서 사용할 수 있는 AI 기능입니다.",
+    "ocr-language": "텍스트 감지는 중국어, 영어, 일본어를 읽습니다. 다른 언어를 읽으려면 언어를 추가하세요.",
+    "font": "이 문자로 된 감지된 텍스트를 바꾸고, 내보낸 PDF에서도 유지하는 글꼴입니다."
+  }
+}

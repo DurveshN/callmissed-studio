@@ -1,6 +1,6 @@
 import type { ModelId } from '@shared/ml/models'
 import { confirm } from '../../ui/confirm'
-import { i18n } from '../../i18n'
+import { i18n, midSentence } from '../../i18n'
 import { formatBytes, modelActions, packName, useModelsStore } from './models-store'
 
 /**
@@ -18,7 +18,8 @@ export async function ensureModel(
   if (current?.state === 'installed') return true
   const name = current ? packName(current) : i18n.t('models.ensure.anyModel')
   const choice = await confirm({
-    title: i18n.t('models.ensure.title', { name: name.toLowerCase() }),
+    // Pack names read mid-sentence; the fallback ("AI") is an acronym and stays as written.
+    title: i18n.t('models.ensure.title', { name: current ? midSentence(name) : name }),
     message: i18n.t('models.ensure.message', {
       purpose,
       name,

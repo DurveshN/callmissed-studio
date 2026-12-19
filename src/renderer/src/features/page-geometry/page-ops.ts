@@ -85,7 +85,7 @@ function rebuildPage(plan: (page: Page) => Rebuild | null): Promise<void> {
         target.layers = page.layers.map(op.layer)
       })
     } catch (error) {
-      notify.error(error, i18n.t('objects.geometry.failed', { action: op.label }))
+      notify.error(error, i18n.t('objects.geometry.failed'))
     }
   })
 }

@@ -1,0 +1,41 @@
+{
+  "navigator": {
+    "label": "ページ",
+    "previous": "前のページ (Page Up)",
+    "next": "次のページ (Page Down)",
+    "position": "{{page}} / {{count}} ページ"
+  },
+  "menu": {
+    "insertAfter": "後ろに PDF または画像を挿入",
+    "blankAfter": "後ろに空白ページを追加",
+    "duplicate": "ページを複製",
+    "moveToStart": "先頭へ移動",
+    "moveUp": "上へ移動",
+    "moveDown": "下へ移動",
+    "moveToEnd": "末尾へ移動",
+    "rotateLeft": "左に回転",
+    "rotateRight": "右に回転",
+    "delete": "ページを削除"
+  },
+  "panel": {
+    "insertTitle": "現在のページの後ろに PDF のページや画像を挿入します",
+    "insert": "PDF / 画像を挿入",
+    "blankTitle": "現在のページの後ろに空白ページを追加します",
+    "blank": "空白ページ",
+    "hint": "ページをドラッグして並べ替えます。右クリックでその他の操作ができます。",
+    "page": "{{page}} ページ",
+    "actions": "{{page}} ページの操作"
+  },
+  "undo": {
+    "move": "ページの移動",
+    "delete": "ページの削除",
+    "blank": "空白ページの追加",
+    "duplicate": "ページの複製",
+    "insert_other": "{{count}} ページを挿入"
+  },
+  "inserted_other": "{{count}} ページを挿入しました",
+  "errors": {
+    "add": "ページを追加できませんでした",
+    "insert": "ページを挿入できませんでした"
+  }
+}

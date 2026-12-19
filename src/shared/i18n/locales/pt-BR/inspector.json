@@ -1,0 +1,95 @@
+{
+  "geometry": {
+    "heading": "Posição e tamanho",
+    "x": "X",
+    "y": "Y",
+    "length": "Comprimento",
+    "width": "Largura",
+    "height": "Altura",
+    "rotation": "Rotação",
+    "opacity": "Opacidade"
+  },
+  "undo": {
+    "move": "Mover",
+    "resize": "Redimensionar",
+    "rotate": "Girar",
+    "editText": "Editar texto",
+    "changeFont": "Alterar fonte",
+    "fontSize": "Tamanho da fonte",
+    "fontWeight": "Peso da fonte",
+    "textColor": "Cor do texto",
+    "alignText": "Alinhar texto"
+  },
+  "text": {
+    "heading": "Texto",
+    "content": "Conteúdo",
+    "font": "Fonte",
+    "size": "Tamanho",
+    "weight": "Peso",
+    "lineHeight": "Altura da linha",
+    "color": "Cor",
+    "align": {
+      "left": "Alinhar à esquerda",
+      "center": "Centralizar",
+      "right": "Alinhar à direita"
+    },
+    "italic": "Itálico"
+  },
+  "weights": {
+    "100": "Fino",
+    "300": "Leve",
+    "400": "Regular",
+    "500": "Médio",
+    "600": "Seminegrito",
+    "700": "Negrito",
+    "900": "Extranegrito"
+  },
+  "shape": {
+    "heading": "Aparência",
+    "fill": "Preenchimento",
+    "hasFill": "Com preenchimento",
+    "fillColor": "Cor de preenchimento",
+    "stroke": "Contorno",
+    "hasStroke": "Com contorno",
+    "strokeColor": "Cor do contorno",
+    "strokeWidth": "Espessura do contorno"
+  },
+  "document": {
+    "heading": "Documento",
+    "name": "Nome",
+    "source": "Origem",
+    "pageSize": "Tamanho da página",
+    "pages": "Páginas"
+  },
+  "arrange": {
+    "heading": "Organizar"
+  },
+  "page": {
+    "heading": "Página",
+    "rotateLeft": "Girar página para a esquerda",
+    "rotateRight": "Girar página para a direita",
+    "crop": "Cortar página",
+    "detachHint": "Move a imagem da página para uma camada que você pode mover e redimensionar, sobre uma página em branco",
+    "detach": "Transformar fundo em camada"
+  },
+  "multi": {
+    "selected_one": "{{count}} camada selecionada",
+    "selected_many": "{{count}} camadas selecionadas",
+    "selected_other": "{{count}} camadas selecionadas",
+    "delete": "Excluir selecionadas"
+  },
+  "image": {
+    "heading": "Imagem",
+    "crop": "Cortar imagem",
+    "setAsBackgroundHint": "Transforma esta imagem na página; o fundo atual vira uma camada",
+    "setAsBackground": "Definir como fundo"
+  },
+  "adjust": {
+    "heading": "Ajustes",
+    "brightness": "Brilho",
+    "contrast": "Contraste",
+    "saturation": "Saturação",
+    "reset": "Redefinir",
+    "undo": "Ajustar"
+  }
+}

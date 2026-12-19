@@ -1,0 +1,70 @@
+{
+  "unsaved": {
+    "title": "未保存の変更",
+    "message": "閉じる前に変更を保存しますか？",
+    "detail": "保存しないと、変更内容は失われます。",
+    "save": "保存",
+    "dontSave": "保存しない",
+    "cancel": "キャンセル"
+  },
+  "filters": {
+    "openable": "画像、PDF、プロジェクト",
+    "project": "CallMissed Studio プロジェクト",
+    "images": "画像",
+    "pdf": "PDF",
+    "pdfsAndImages": "PDF と画像",
+    "fonts": "フォント"
+  },
+  "ai": {
+    "notOffered": "このモデルは画像編集に対応していません。モデルの一覧を更新してください。",
+    "unavailable": "{{name}} は利用できません：{{reason}}。",
+    "unknownReason": "不明な理由",
+    "tooLarge": "ページの画像が大きすぎるため、{{name}} で処理できません。"
+  },
+  "pdf": {
+    "chooseFirst": "先に PDF の保存先を選択してください"
+  },
+  "callmissed": {
+    "noKey": "先に [設定] → [CallMissed] で CallMissed の API キーを追加してください。",
+    "timeout": "CallMissed から時間内に応答がありませんでした。リクエストは CallMissed 側で完了する可能性があります。再試行する前に [使用量] → アカウントの履歴を確認してください。",
+    "offline": "CallMissed に接続できませんでした。インターネット接続を確認してください。",
+    "badLink": "画像のリンクが無効です",
+    "httpsOnly": "ダウンロードできるのは https の画像リンクのみです",
+    "downloadFailed": "画像をダウンロードできませんでした。リンクの有効期限が切れている可能性があります。履歴を更新してください。",
+    "linkExpired": "画像のリンクの有効期限が切れています。履歴を更新してから、もう一度お試しください。",
+    "imageTooLarge": "画像が大きすぎるため読み込めません。",
+    "notImage": "リンク先が PNG または JPEG 画像ではありませんでした。",
+    "keyFormat": "CallMissed の API キーではないようです（キーは cm_ で始まります）。",
+    "noSecureStorage": "この PC では安全な保存領域を利用できないため、キーを安全に保存できません。"
+  },
+  "project": {
+    "tooLarge": "プロジェクトファイルが大きすぎるか、破損しています",
+    "notProject": "有効な CallMissed Studio プロジェクトではありません",
+    "missingEntry": "プロジェクトに {{name}} がありません",
+    "corruptEntry": "プロジェクトの {{name}} が破損しています",
+    "badManifest": "プロジェクトのマニフェストが無効です",
+    "newerVersion": "このプロジェクトは新しいバージョンの CallMissed Studio で保存されています",
+    "badDocument": "プロジェクトのドキュメントが無効です",
+    "alreadyOpen": "このプロジェクトはすでに開いています"
+  },
+  "file": {
+    "notFound": "ファイルが見つかりません",
+    "tooLarge": "ファイルが 1 GB を超えています",
+    "unsupported": "対応していないファイルです。PNG、JPEG、WebP、GIF、BMP、PDF を開いてください。",
+    "chooseImage": "PNG、JPEG、WebP、GIF、BMP 画像を選択してください",
+    "choosePdfOrImage": "PDF、または PNG、JPEG、WebP、GIF、BMP 画像を選択してください"
+  },
+  "fonts": {
+    "collection": "フォントコレクション (.ttc) にはまだ対応していません。単体の .ttf または .otf ファイルを使用してください。",
+    "webFont": "Web フォント (.woff、.woff2) には対応していません。.ttf または .otf ファイルを使用してください。",
+    "notFont": "このファイルは TrueType または OpenType フォントではありません。",
+    "damaged": "このフォントファイルは破損しているため読み取れません。",
+    "noFamily": "このフォントにはファミリー名がありません。",
+    "noCharacters": "このフォントには描画できる文字がありません。",
+    "unreadable": "フォントファイルを読み取れませんでした。",
+    "tooLarge": "このフォントファイルは 64 MB を超えています。",
+    "alreadyAvailable": "「{{family}}」はすでにフォント一覧にあります。",
+    "notInLibrary": "そのフォントはフォントライブラリにありません。",
+    "noEmbedding": "「{{family}}」は PDF への埋め込みが許可されていません。このテキストには別のフォントを選択してください。"
+  }
+}

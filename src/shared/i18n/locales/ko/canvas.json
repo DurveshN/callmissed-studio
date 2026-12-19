@@ -1,0 +1,16 @@
+{
+  "layerNames": {
+    "text": "텍스트",
+    "rect": "사각형",
+    "ellipse": "타원",
+    "line": "선"
+  },
+  "undo": {
+    "transform": "변형",
+    "move": "이동"
+  },
+  "textTool": {
+    "hint": "클릭하여 텍스트를 추가하거나 드래그하여 텍스트 상자를 만드세요",
+    "stop": "텍스트 추가 종료"
+  }
+}

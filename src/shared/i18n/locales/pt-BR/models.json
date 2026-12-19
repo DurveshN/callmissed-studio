@@ -1,0 +1,148 @@
+{
+  "download": "Baixar",
+  "gpuUnavailable": "A aceleração por GPU não está disponível neste dispositivo, então os recursos de IA serão executados na CPU.",
+  "errors": {
+    "status": "Não foi possível ler o status dos modelos de IA",
+    "download": "Não foi possível iniciar o download",
+    "remove": "Não foi possível remover o modelo",
+    "settings": "Não foi possível salvar as configurações"
+  },
+  "ensure": {
+    "anyModel": "IA",
+    "title": "Baixar {{name}}?",
+    "message": "{{purpose}} precisa do modelo {{name}} (cerca de {{size}}). Ele é baixado uma vez e depois funciona offline."
+  },
+  "setup": {
+    "title": "Configurar os recursos de IA",
+    "text": "O CallMissed Studio detecta texto e objetos no seu computador — nada é enviado. Estes modelos são baixados uma vez e depois funcionam offline. Você pode alterar isso depois em Configurações.",
+    "continueInBackground": "Continuar em segundo plano",
+    "skip": "Pular por enquanto",
+    "downloadSize": "Baixar ({{size}})"
+  },
+  "state": {
+    "missing": "Não instalado",
+    "queued": "Aguardando…",
+    "downloading": "Baixando",
+    "verifying": "Verificando…",
+    "installed": "Instalado",
+    "error": "Falhou"
+  },
+  "row": {
+    "optional": "Opcional",
+    "progress": "Progresso do download",
+    "test": "Testar",
+    "downloadNamed": "Baixar {{name}}",
+    "removeNamed": "Remover {{name}}",
+    "deviceGpu": "GPU (DirectML)",
+    "deviceCpu": "CPU",
+    "testOk": "{{name}} funciona — carregado em {{device}} em {{ms}} ms.",
+    "testFailed": "Não foi possível carregar {{name}}"
+  },
+  "packs": {
+    "ocr": {
+      "name": "Detecção de texto",
+      "description": "Encontra e lê texto em imagens e páginas digitalizadas (PaddleOCR PP-OCRv5 mobile)."
+    },
+    "segment": {
+      "name": "Seleção de objetos",
+      "description": "Seleciona qualquer objeto em que você clicar (Meta SAM 2.1 tiny, conversão para ONNX por onnx-community)."
+    },
+    "inpaint": {
+      "name": "Borracha de alta qualidade",
+      "description": "Preenche as áreas apagadas de forma realista (LaMa big, exportação para ONNX por Carve). Sem ela, é usado um preenchimento básico rápido."
+    },
+    "remove-bg": {
+      "name": "Remoção de fundo",
+      "description": "Recorta o objeto principal de uma foto (BiRefNet lite, conversão para ONNX por onnx-community)."
+    },
+    "ocr-ko": {
+      "name": "Coreano",
+      "description": "Lê texto em coreano (e em inglês) (reconhecedor coreano do PaddleOCR PP-OCRv5)."
+    },
+    "ocr-latin": {
+      "name": "Idiomas de escrita latina",
+      "description": "Lê francês, alemão, espanhol, italiano, português, holandês, polonês, turco, vietnamita e outros idiomas de escrita latina (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-cyrillic": {
+      "name": "Idiomas de escrita cirílica",
+      "description": "Lê russo, ucraniano, bielorrusso, búlgaro, sérvio, cazaque, mongol e outros idiomas de escrita cirílica (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-devanagari": {
+      "name": "Idiomas de escrita devanágari",
+      "description": "Lê híndi, marati, nepali, sânscrito e outros idiomas de escrita devanágari (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-th": {
+      "name": "Tailandês",
+      "description": "Lê texto em tailandês (e em inglês) (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-el": {
+      "name": "Grego",
+      "description": "Lê texto em grego (e em inglês) (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-ta": {
+      "name": "Tâmil",
+      "description": "Lê texto em tâmil (e em inglês) (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-te": {
+      "name": "Télugo",
+      "description": "Lê texto em télugo (e em inglês) (PaddleOCR PP-OCRv5)."
+    },
+    "font-sc": {
+      "name": "Fonte chinesa (simplificado), sem serifa",
+      "description": "Noto Sans SC para texto em chinês simplificado."
+    },
+    "font-sc-serif": {
+      "name": "Fonte chinesa (simplificado), com serifa",
+      "description": "Noto Serif SC para texto em chinês simplificado."
+    },
+    "font-tc": {
+      "name": "Fonte chinesa (tradicional), sem serifa",
+      "description": "Noto Sans TC para texto em chinês tradicional."
+    },
+    "font-jp": {
+      "name": "Fonte japonesa, sem serifa",
+      "description": "Noto Sans JP para texto em japonês."
+    },
+    "font-kr": {
+      "name": "Fonte coreana, sem serifa",
+      "description": "Noto Sans KR para texto em coreano."
+    },
+    "font-deva": {
+      "name": "Fonte devanágari (híndi, marati, nepali)",
+      "description": "Noto Sans Devanagari para texto em híndi, marati, nepali e sânscrito."
+    },
+    "font-thai": {
+      "name": "Fonte tailandesa",
+      "description": "Noto Sans Thai para texto em tailandês."
+    },
+    "font-taml": {
+      "name": "Fonte tâmil",
+      "description": "Noto Sans Tamil para texto em tâmil."
+    },
+    "font-telu": {
+      "name": "Fonte télugo",
+      "description": "Noto Sans Telugu para texto em télugo."
+    }
+  },
+  "languages": {
+    "ocr": "Chinês, inglês, japonês",
+    "ocr-ko": "Coreano",
+    "ocr-latin": "Francês, alemão, espanhol e outros idiomas de escrita latina",
+    "ocr-cyrillic": "Russo, ucraniano e outros idiomas de escrita cirílica",
+    "ocr-devanagari": "Híndi, marati, nepali, sânscrito",
+    "ocr-th": "Tailandês",
+    "ocr-el": "Grego",
+    "ocr-ta": "Tâmil",
+    "ocr-te": "Télugo"
+  },
+  "groups": {
+    "tool": "Ferramentas",
+    "ocr-language": "Idiomas do texto",
+    "font": "Fontes para outras escritas"
+  },
+  "groupHints": {
+    "tool": "Recursos de IA que funcionam em qualquer imagem.",
+    "ocr-language": "A detecção de texto lê chinês, inglês e japonês. Adicione um idioma para ler outros.",
+    "font": "Fontes que substituem o texto detectado nessas escritas e o mantêm nos PDFs exportados."
+  }
+}

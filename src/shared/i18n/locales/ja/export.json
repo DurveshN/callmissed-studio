@@ -1,0 +1,21 @@
+{
+  "dialog": {
+    "titleDocument": "ドキュメントを書き出し",
+    "titlePage": "ページを書き出し",
+    "format": "形式",
+    "formatPdf": "PDF（テキストはテキストのまま）",
+    "formatPng": "PNG（可逆圧縮、透明部分を保持）",
+    "pages": "ページ",
+    "allPages_other": "全 {{count}} ページ",
+    "currentPage": "現在のページ ({{page}})",
+    "choosePages": "ページを選択…",
+    "pageNumbers": "ページ番号 (1–{{count}})",
+    "rangePlaceholder": "例：1-3, 5",
+    "searchable": "スキャンしたページを検索可能にする（テキストを認識します）",
+    "removeReplacedTitle": "オフにすると、置き換えた元のテキストが編集の下にファイル内に残り、選択や検索ができる状態になります。",
+    "removeReplaced": "置き換えたテキストを削除（編集したページは画像になります）",
+    "size": "サイズ",
+    "quality": "品質 — {{quality}}%",
+    "export": "書き出し"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "continue": "Continuer",
+  "cancel": "Annuler",
+  "close": "Fermer",
+  "done": "Terminé",
+  "ok": "OK",
+  "save": "Enregistrer",
+  "delete": "Supprimer",
+  "remove": "Retirer",
+  "retry": "Réessayer",
+  "apply": "Appliquer",
+  "open": "Ouvrir",
+  "rename": "Renommer",
+  "duplicate": "Dupliquer",
+  "undo": "Annuler",
+  "redo": "Rétablir",
+  "yes": "Oui",
+  "no": "Non",
+  "dismiss": "Ignorer",
+  "loading": "Chargement…",
+  "somethingWentWrong": "Une erreur s’est produite",
+  "cancelled": "Annulé"
+}

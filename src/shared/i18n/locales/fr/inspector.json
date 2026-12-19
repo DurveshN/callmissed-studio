@@ -1,0 +1,95 @@
+{
+  "geometry": {
+    "heading": "Position et taille",
+    "x": "X",
+    "y": "Y",
+    "length": "Longueur",
+    "width": "Largeur",
+    "height": "Hauteur",
+    "rotation": "Rotation",
+    "opacity": "Opacité"
+  },
+  "undo": {
+    "move": "Déplacer",
+    "resize": "Redimensionner",
+    "rotate": "Faire pivoter",
+    "editText": "Modifier le texte",
+    "changeFont": "Changer de police",
+    "fontSize": "Taille de police",
+    "fontWeight": "Graisse de police",
+    "textColor": "Couleur du texte",
+    "alignText": "Aligner le texte"
+  },
+  "text": {
+    "heading": "Texte",
+    "content": "Contenu",
+    "font": "Police",
+    "size": "Taille",
+    "weight": "Graisse",
+    "lineHeight": "Interligne",
+    "color": "Couleur",
+    "align": {
+      "left": "Aligner à gauche",
+      "center": "Centrer",
+      "right": "Aligner à droite"
+    },
+    "italic": "Italique"
+  },
+  "weights": {
+    "100": "Fin",
+    "300": "Léger",
+    "400": "Normal",
+    "500": "Moyen",
+    "600": "Demi-gras",
+    "700": "Gras",
+    "900": "Noir"
+  },
+  "shape": {
+    "heading": "Apparence",
+    "fill": "Remplissage",
+    "hasFill": "Avec remplissage",
+    "fillColor": "Couleur de remplissage",
+    "stroke": "Contour",
+    "hasStroke": "Avec contour",
+    "strokeColor": "Couleur du contour",
+    "strokeWidth": "Épaisseur du contour"
+  },
+  "document": {
+    "heading": "Document",
+    "name": "Nom",
+    "source": "Source",
+    "pageSize": "Taille de page",
+    "pages": "Pages"
+  },
+  "arrange": {
+    "heading": "Disposition"
+  },
+  "page": {
+    "heading": "Page",
+    "rotateLeft": "Faire pivoter la page à gauche",
+    "rotateRight": "Faire pivoter la page à droite",
+    "crop": "Rogner la page",
+    "detachHint": "Placer l’image de la page sur un calque que vous pouvez déplacer et redimensionner, au-dessus d’une page vierge",
+    "detach": "Convertir l’arrière-plan en calque"
+  },
+  "multi": {
+    "selected_one": "{{count}} calque sélectionné",
+    "selected_many": "{{count}} calques sélectionnés",
+    "selected_other": "{{count}} calques sélectionnés",
+    "delete": "Supprimer la sélection"
+  },
+  "image": {
+    "heading": "Image",
+    "crop": "Rogner l’image",
+    "setAsBackgroundHint": "Faire de cette image la page ; l’arrière-plan actuel devient un calque",
+    "setAsBackground": "Définir comme arrière-plan"
+  },
+  "adjust": {
+    "heading": "Réglages",
+    "brightness": "Luminosité",
+    "contrast": "Contraste",
+    "saturation": "Saturation",
+    "reset": "Réinitialiser",
+    "undo": "Régler"
+  }
+}

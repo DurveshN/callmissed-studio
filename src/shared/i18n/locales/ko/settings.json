@@ -1,0 +1,32 @@
+{
+  "general": {
+    "heading": "일반",
+    "language": "언어"
+  },
+  "title": "설정",
+  "models": {
+    "heading": "AI 모델",
+    "hint": "모델은 이 컴퓨터에서 실행됩니다. 다운로드가 중단되면 이어서 받습니다."
+  },
+  "performance": {
+    "heading": "성능",
+    "gpu": "가능한 경우 GPU 가속 사용",
+    "gpuHint": "지원되는 그래픽 카드에서는 DirectML을 사용하고, 그렇지 않으면 자동으로 CPU로 전환합니다. 화면 깨짐이나 드라이버 오류가 발생하면 끄세요."
+  },
+  "callmissed": {
+    "heading": "CallMissed(AI 생성)",
+    "hint": "AI 생성에는 본인의 CallMissed API 키가 사용됩니다(\"image\" 권한 필요). 키는 이 PC에 암호화되어 저장되며 CallMissed로만 전송됩니다. 키는 CallMissed 콘솔에서 만들 수 있습니다.",
+    "key": "키",
+    "test": "테스트",
+    "keyLabel": "CallMissed API 키",
+    "saveKey": "키 저장",
+    "noSecureStorage": "이 PC에서는 보안 저장소를 사용할 수 없어 키를 안전하게 저장할 수 없습니다.",
+    "checking": "키를 확인하는 중…",
+    "works": "키가 정상적으로 작동합니다.",
+    "errors": {
+      "read": "API 키를 읽을 수 없습니다",
+      "save": "키를 저장할 수 없습니다",
+      "remove": "키를 제거할 수 없습니다"
+    }
+  }
+}

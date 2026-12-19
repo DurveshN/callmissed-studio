@@ -1,0 +1,95 @@
+{
+  "geometry": {
+    "heading": "Posición y tamaño",
+    "x": "X",
+    "y": "Y",
+    "length": "Longitud",
+    "width": "Ancho",
+    "height": "Alto",
+    "rotation": "Rotación",
+    "opacity": "Opacidad"
+  },
+  "undo": {
+    "move": "Mover",
+    "resize": "Cambiar tamaño",
+    "rotate": "Girar",
+    "editText": "Editar texto",
+    "changeFont": "Cambiar fuente",
+    "fontSize": "Tamaño de fuente",
+    "fontWeight": "Grosor de fuente",
+    "textColor": "Color del texto",
+    "alignText": "Alinear texto"
+  },
+  "text": {
+    "heading": "Texto",
+    "content": "Contenido",
+    "font": "Fuente",
+    "size": "Tamaño",
+    "weight": "Grosor",
+    "lineHeight": "Interlineado",
+    "color": "Color",
+    "align": {
+      "left": "Alinear a la izquierda",
+      "center": "Centrar",
+      "right": "Alinear a la derecha"
+    },
+    "italic": "Cursiva"
+  },
+  "weights": {
+    "100": "Fina",
+    "300": "Ligera",
+    "400": "Normal",
+    "500": "Media",
+    "600": "Seminegrita",
+    "700": "Negrita",
+    "900": "Extranegrita"
+  },
+  "shape": {
+    "heading": "Apariencia",
+    "fill": "Relleno",
+    "hasFill": "Con relleno",
+    "fillColor": "Color de relleno",
+    "stroke": "Trazo",
+    "hasStroke": "Con trazo",
+    "strokeColor": "Color del trazo",
+    "strokeWidth": "Grosor del trazo"
+  },
+  "document": {
+    "heading": "Documento",
+    "name": "Nombre",
+    "source": "Origen",
+    "pageSize": "Tamaño de página",
+    "pages": "Páginas"
+  },
+  "arrange": {
+    "heading": "Organizar"
+  },
+  "page": {
+    "heading": "Página",
+    "rotateLeft": "Girar página a la izquierda",
+    "rotateRight": "Girar página a la derecha",
+    "crop": "Recortar página",
+    "detachHint": "Mueve la imagen de la página a una capa que puedes mover y cambiar de tamaño, sobre una página en blanco",
+    "detach": "Convertir el fondo en capa"
+  },
+  "multi": {
+    "selected_one": "{{count}} capa seleccionada",
+    "selected_many": "{{count}} capas seleccionadas",
+    "selected_other": "{{count}} capas seleccionadas",
+    "delete": "Eliminar selección"
+  },
+  "image": {
+    "heading": "Imagen",
+    "crop": "Recortar imagen",
+    "setAsBackgroundHint": "Convierte esta imagen en la página; el fondo actual pasa a ser una capa",
+    "setAsBackground": "Establecer como fondo"
+  },
+  "adjust": {
+    "heading": "Ajustes",
+    "brightness": "Brillo",
+    "contrast": "Contraste",
+    "saturation": "Saturación",
+    "reset": "Restablecer",
+    "undo": "Ajustar"
+  }
+}

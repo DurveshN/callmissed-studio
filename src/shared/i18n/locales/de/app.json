@@ -1,0 +1,18 @@
+{
+  "crash": {
+    "text": "Ihre Arbeit wird automatisch gespeichert. Laden Sie neu, um fortzufahren – nicht gespeicherte Änderungen werden zur Wiederherstellung angeboten.",
+    "reload": "Neu laden"
+  },
+  "dropToOpen": "Zum Öffnen ablegen",
+  "untitled": "Unbenannt",
+  "errorWithReason": "{{message}}: {{reason}}",
+  "task": {
+    "busy": "Bitte warten Sie, bis die aktuelle Aufgabe abgeschlossen ist."
+  },
+  "color": {
+    "hue": "Farbton",
+    "hex": "Hex-Farbe",
+    "eyedropper": "Farbe vom Bildschirm aufnehmen",
+    "inDocument": "In diesem Dokument"
+  }
+}

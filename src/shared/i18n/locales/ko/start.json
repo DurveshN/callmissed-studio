@@ -1,0 +1,23 @@
+{
+  "language": {
+    "title": "언어를 선택하세요",
+    "text": "CallMissed Studio가 이 언어로 표시됩니다. 언제든지 설정에서 변경할 수 있습니다."
+  },
+  "subtitle": "이미지와 PDF의 텍스트와 개체를 편집하세요.",
+  "settings": "설정",
+  "open": {
+    "title": "이미지, PDF 또는 프로젝트 열기",
+    "hint": "또는 이 창 아무 곳에나 파일을 놓으세요 · PNG, JPEG, WebP, GIF, BMP, PDF, .cmsp"
+  },
+  "recover": {
+    "heading": "저장하지 않은 작업 복구",
+    "lastChange": "마지막 변경: {{date}}",
+    "recover": "복구",
+    "discard": "버리기"
+  },
+  "recent": {
+    "heading": "최근 프로젝트",
+    "forget": "최근 항목에서 제거",
+    "forgetNamed": "최근 항목에서 {{name}} 제거"
+  }
+}

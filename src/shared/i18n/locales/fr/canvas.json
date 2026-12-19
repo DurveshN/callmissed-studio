@@ -1,0 +1,16 @@
+{
+  "layerNames": {
+    "text": "Texte",
+    "rect": "Rectangle",
+    "ellipse": "Ellipse",
+    "line": "Ligne"
+  },
+  "undo": {
+    "transform": "Transformer",
+    "move": "Déplacer"
+  },
+  "textTool": {
+    "hint": "Cliquez pour ajouter du texte, ou faites glisser pour tracer une zone de texte",
+    "stop": "Arrêter l’ajout de texte"
+  }
+}

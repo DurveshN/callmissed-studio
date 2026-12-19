@@ -1,0 +1,18 @@
+{
+  "crash": {
+    "text": "Votre travail est enregistré automatiquement. Rechargez pour continuer : les modifications non enregistrées vous seront proposées pour récupération.",
+    "reload": "Recharger"
+  },
+  "dropToOpen": "Déposer pour ouvrir",
+  "untitled": "Sans titre",
+  "errorWithReason": "{{message}} : {{reason}}",
+  "task": {
+    "busy": "Veuillez attendre la fin de la tâche en cours."
+  },
+  "color": {
+    "hue": "Teinte",
+    "hex": "Couleur hexadécimale",
+    "eyedropper": "Prélever une couleur à l’écran",
+    "inDocument": "Dans ce document"
+  }
+}

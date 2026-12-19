@@ -1,0 +1,148 @@
+{
+  "download": "ダウンロード",
+  "gpuUnavailable": "このデバイスでは GPU アクセラレーションを利用できないため、AI 機能は CPU で動作します。",
+  "errors": {
+    "status": "AI モデルの状態を取得できませんでした",
+    "download": "ダウンロードを開始できませんでした",
+    "remove": "モデルを削除できませんでした",
+    "settings": "設定を保存できませんでした"
+  },
+  "ensure": {
+    "anyModel": "AI",
+    "title": "{{name}} をダウンロードしますか？",
+    "message": "{{purpose}}には {{name}} モデル（約 {{size}}）が必要です。ダウンロードは一度だけで、その後はオフラインで動作します。"
+  },
+  "setup": {
+    "title": "AI 機能のセットアップ",
+    "text": "CallMissed Studio は、テキストやオブジェクトの検出をお使いのコンピューター上で行います。データがアップロードされることはありません。以下のモデルは一度ダウンロードすれば、その後はオフラインで動作します。この設定は後から [設定] で変更できます。",
+    "continueInBackground": "バックグラウンドで続行",
+    "skip": "後で行う",
+    "downloadSize": "ダウンロード ({{size}})"
+  },
+  "state": {
+    "missing": "未インストール",
+    "queued": "待機中…",
+    "downloading": "ダウンロード中",
+    "verifying": "検証中…",
+    "installed": "インストール済み",
+    "error": "失敗"
+  },
+  "row": {
+    "optional": "オプション",
+    "progress": "ダウンロードの進行状況",
+    "test": "テスト",
+    "downloadNamed": "{{name}} をダウンロード",
+    "removeNamed": "{{name}} を削除",
+    "deviceGpu": "GPU (DirectML)",
+    "deviceCpu": "CPU",
+    "testOk": "{{name}} は正常に動作しています — {{device}} で {{ms}} ms で読み込みました。",
+    "testFailed": "{{name}} を読み込めませんでした"
+  },
+  "packs": {
+    "ocr": {
+      "name": "テキスト検出",
+      "description": "画像やスキャンしたページのテキストを検出して読み取ります（PaddleOCR PP-OCRv5 mobile）。"
+    },
+    "segment": {
+      "name": "オブジェクト選択",
+      "description": "クリックしたオブジェクトを選択します（Meta SAM 2.1 tiny、onnx-community による ONNX 変換）。"
+    },
+    "inpaint": {
+      "name": "高品質消しゴム",
+      "description": "消去した部分を自然に塗りつぶします（LaMa big、Carve による ONNX エクスポート）。ない場合は高速な簡易塗りつぶしを使用します。"
+    },
+    "remove-bg": {
+      "name": "背景の削除",
+      "description": "写真からメインの被写体を切り抜きます（BiRefNet lite、onnx-community による ONNX 変換）。"
+    },
+    "ocr-ko": {
+      "name": "韓国語",
+      "description": "韓国語（と英語）のテキストを読み取ります（PaddleOCR PP-OCRv5 韓国語認識モデル）。"
+    },
+    "ocr-latin": {
+      "name": "ラテン文字の言語",
+      "description": "フランス語、ドイツ語、スペイン語、イタリア語、ポルトガル語、オランダ語、ポーランド語、トルコ語、ベトナム語など、ラテン文字の言語を読み取ります（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-cyrillic": {
+      "name": "キリル文字の言語",
+      "description": "ロシア語、ウクライナ語、ベラルーシ語、ブルガリア語、セルビア語、カザフ語、モンゴル語など、キリル文字の言語を読み取ります（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-devanagari": {
+      "name": "デーヴァナーガリー文字の言語",
+      "description": "ヒンディー語、マラーティー語、ネパール語、サンスクリット語など、デーヴァナーガリー文字の言語を読み取ります（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-th": {
+      "name": "タイ語",
+      "description": "タイ語（と英語）のテキストを読み取ります（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-el": {
+      "name": "ギリシャ語",
+      "description": "ギリシャ語（と英語）のテキストを読み取ります（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-ta": {
+      "name": "タミル語",
+      "description": "タミル語（と英語）のテキストを読み取ります（PaddleOCR PP-OCRv5）。"
+    },
+    "ocr-te": {
+      "name": "テルグ語",
+      "description": "テルグ語（と英語）のテキストを読み取ります（PaddleOCR PP-OCRv5）。"
+    },
+    "font-sc": {
+      "name": "中国語フォント（簡体字）、ゴシック体",
+      "description": "簡体字中国語のテキスト用の Noto Sans SC。"
+    },
+    "font-sc-serif": {
+      "name": "中国語フォント（簡体字）、明朝体",
+      "description": "簡体字中国語のテキスト用の Noto Serif SC。"
+    },
+    "font-tc": {
+      "name": "中国語フォント（繁体字）、ゴシック体",
+      "description": "繁体字中国語のテキスト用の Noto Sans TC。"
+    },
+    "font-jp": {
+      "name": "日本語フォント、ゴシック体",
+      "description": "日本語のテキスト用の Noto Sans JP。"
+    },
+    "font-kr": {
+      "name": "韓国語フォント、ゴシック体",
+      "description": "韓国語のテキスト用の Noto Sans KR。"
+    },
+    "font-deva": {
+      "name": "デーヴァナーガリー文字フォント（ヒンディー語、マラーティー語、ネパール語）",
+      "description": "ヒンディー語、マラーティー語、ネパール語、サンスクリット語のテキスト用の Noto Sans Devanagari。"
+    },
+    "font-thai": {
+      "name": "タイ語フォント",
+      "description": "タイ語のテキスト用の Noto Sans Thai。"
+    },
+    "font-taml": {
+      "name": "タミル語フォント",
+      "description": "タミル語のテキスト用の Noto Sans Tamil。"
+    },
+    "font-telu": {
+      "name": "テルグ語フォント",
+      "description": "テルグ語のテキスト用の Noto Sans Telugu。"
+    }
+  },
+  "languages": {
+    "ocr": "中国語、英語、日本語",
+    "ocr-ko": "韓国語",
+    "ocr-latin": "フランス語、ドイツ語、スペイン語などのラテン文字の言語",
+    "ocr-cyrillic": "ロシア語、ウクライナ語などのキリル文字の言語",
+    "ocr-devanagari": "ヒンディー語、マラーティー語、ネパール語、サンスクリット語",
+    "ocr-th": "タイ語",
+    "ocr-el": "ギリシャ語",
+    "ocr-ta": "タミル語",
+    "ocr-te": "テルグ語"
+  },
+  "groups": {
+    "tool": "ツール",
+    "ocr-language": "テキストの言語",
+    "font": "その他の文字のフォント"
+  },
+  "groupHints": {
+    "tool": "どの画像でも使える AI 機能です。",
+    "ocr-language": "テキスト検出は中国語、英語、日本語を読み取れます。ほかの言語を読み取るには、言語を追加してください。",
+    "font": "これらの文字で検出したテキストを置き換え、書き出した PDF にも保持するためのフォントです。"
+  }
+}

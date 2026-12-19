@@ -1,0 +1,148 @@
+{
+  "download": "Télécharger",
+  "gpuUnavailable": "L’accélération GPU n’est pas disponible sur cet appareil : les fonctions d’IA s’exécuteront sur le processeur.",
+  "errors": {
+    "status": "Impossible de lire l’état des modèles d’IA",
+    "download": "Impossible de lancer le téléchargement",
+    "remove": "Impossible de supprimer le modèle",
+    "settings": "Impossible d’enregistrer les paramètres"
+  },
+  "ensure": {
+    "anyModel": "IA",
+    "title": "Télécharger « {{name}} » ?",
+    "message": "{{purpose}} : le modèle « {{name}} » est nécessaire (environ {{size}}). Il est téléchargé une seule fois, puis fonctionne hors connexion."
+  },
+  "setup": {
+    "title": "Configurer les fonctions d’IA",
+    "text": "CallMissed Studio détecte le texte et les objets sur votre ordinateur : rien n’est envoyé en ligne. Ces modèles sont téléchargés une seule fois, puis fonctionnent hors connexion. Vous pourrez modifier ce choix plus tard dans les paramètres.",
+    "continueInBackground": "Continuer en arrière-plan",
+    "skip": "Plus tard",
+    "downloadSize": "Télécharger ({{size}})"
+  },
+  "state": {
+    "missing": "Non installé",
+    "queued": "En attente…",
+    "downloading": "Téléchargement",
+    "verifying": "Vérification…",
+    "installed": "Installé",
+    "error": "Échec"
+  },
+  "row": {
+    "optional": "Facultatif",
+    "progress": "Progression du téléchargement",
+    "test": "Tester",
+    "downloadNamed": "Télécharger {{name}}",
+    "removeNamed": "Supprimer {{name}}",
+    "deviceGpu": "GPU (DirectML)",
+    "deviceCpu": "Processeur",
+    "testOk": "{{name}} fonctionne : chargé sur {{device}} en {{ms}} ms.",
+    "testFailed": "Impossible de charger {{name}}"
+  },
+  "packs": {
+    "ocr": {
+      "name": "Détection du texte",
+      "description": "Trouve et lit le texte dans les images et les pages numérisées (PaddleOCR PP-OCRv5 mobile)."
+    },
+    "segment": {
+      "name": "Sélection d’objets",
+      "description": "Sélectionne n’importe quel objet sur lequel vous cliquez (Meta SAM 2.1 tiny, conversion ONNX par onnx-community)."
+    },
+    "inpaint": {
+      "name": "Gomme haute qualité",
+      "description": "Remplit les zones effacées de façon réaliste (LaMa big, export ONNX par Carve). Sans elle, un remplissage simple et rapide est utilisé."
+    },
+    "remove-bg": {
+      "name": "Suppression de l’arrière-plan",
+      "description": "Détoure le sujet principal d’une photo (BiRefNet lite, conversion ONNX par onnx-community)."
+    },
+    "ocr-ko": {
+      "name": "Coréen",
+      "description": "Lit le texte en coréen (et en anglais) (reconnaissance coréenne PaddleOCR PP-OCRv5)."
+    },
+    "ocr-latin": {
+      "name": "Langues à alphabet latin",
+      "description": "Lit le français, l’allemand, l’espagnol, l’italien, le portugais, le néerlandais, le polonais, le turc, le vietnamien et d’autres langues à alphabet latin (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-cyrillic": {
+      "name": "Langues à alphabet cyrillique",
+      "description": "Lit le russe, l’ukrainien, le biélorusse, le bulgare, le serbe, le kazakh, le mongol et d’autres langues à alphabet cyrillique (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-devanagari": {
+      "name": "Langues en devanagari",
+      "description": "Lit l’hindi, le marathi, le népalais, le sanskrit et d’autres langues écrites en devanagari (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-th": {
+      "name": "Thaï",
+      "description": "Lit le texte en thaï (et en anglais) (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-el": {
+      "name": "Grec",
+      "description": "Lit le texte en grec (et en anglais) (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-ta": {
+      "name": "Tamoul",
+      "description": "Lit le texte en tamoul (et en anglais) (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-te": {
+      "name": "Télougou",
+      "description": "Lit le texte en télougou (et en anglais) (PaddleOCR PP-OCRv5)."
+    },
+    "font-sc": {
+      "name": "Police chinoise (simplifié), sans empattement",
+      "description": "Noto Sans SC pour le texte en chinois simplifié."
+    },
+    "font-sc-serif": {
+      "name": "Police chinoise (simplifié), avec empattement",
+      "description": "Noto Serif SC pour le texte en chinois simplifié."
+    },
+    "font-tc": {
+      "name": "Police chinoise (traditionnel), sans empattement",
+      "description": "Noto Sans TC pour le texte en chinois traditionnel."
+    },
+    "font-jp": {
+      "name": "Police japonaise, sans empattement",
+      "description": "Noto Sans JP pour le texte en japonais."
+    },
+    "font-kr": {
+      "name": "Police coréenne, sans empattement",
+      "description": "Noto Sans KR pour le texte en coréen."
+    },
+    "font-deva": {
+      "name": "Police devanagari (hindi, marathi, népalais)",
+      "description": "Noto Sans Devanagari pour le texte en hindi, marathi, népalais et sanskrit."
+    },
+    "font-thai": {
+      "name": "Police thaïe",
+      "description": "Noto Sans Thai pour le texte en thaï."
+    },
+    "font-taml": {
+      "name": "Police tamoule",
+      "description": "Noto Sans Tamil pour le texte en tamoul."
+    },
+    "font-telu": {
+      "name": "Police télougoue",
+      "description": "Noto Sans Telugu pour le texte en télougou."
+    }
+  },
+  "languages": {
+    "ocr": "Chinois, anglais, japonais",
+    "ocr-ko": "Coréen",
+    "ocr-latin": "Français, allemand, espagnol et autres langues à alphabet latin",
+    "ocr-cyrillic": "Russe, ukrainien et autres langues à alphabet cyrillique",
+    "ocr-devanagari": "Hindi, marathi, népalais, sanskrit",
+    "ocr-th": "Thaï",
+    "ocr-el": "Grec",
+    "ocr-ta": "Tamoul",
+    "ocr-te": "Télougou"
+  },
+  "groups": {
+    "tool": "Outils",
+    "ocr-language": "Langues du texte",
+    "font": "Polices pour d’autres écritures"
+  },
+  "groupHints": {
+    "tool": "Fonctions d’IA utilisables sur n’importe quelle image.",
+    "ocr-language": "La détection du texte lit le chinois, l’anglais et le japonais. Ajoutez une langue pour en lire d’autres.",
+    "font": "Polices qui remplacent le texte détecté dans ces écritures et le conservent dans les PDF exportés."
+  }
+}

@@ -15,7 +15,7 @@
   },
   "geometry": {
     "pageSize": "頁面每邊必須為 {{min}}–{{max}} px。",
-    "failed": "{{action}}失敗",
+    "failed": "無法變更頁面。",
     "rotateRight": "向右旋轉頁面",
     "rotateLeft": "向左旋轉頁面",
     "resize": "調整頁面大小",

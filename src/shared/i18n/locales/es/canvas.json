@@ -1,0 +1,16 @@
+{
+  "layerNames": {
+    "text": "Texto",
+    "rect": "Rectángulo",
+    "ellipse": "Elipse",
+    "line": "Línea"
+  },
+  "undo": {
+    "transform": "Transformar",
+    "move": "Mover"
+  },
+  "textTool": {
+    "hint": "Haz clic para agregar texto o arrastra para dibujar un cuadro de texto",
+    "stop": "Dejar de agregar texto"
+  }
+}

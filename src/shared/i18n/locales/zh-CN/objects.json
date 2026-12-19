@@ -15,7 +15,7 @@
   },
   "geometry": {
     "pageSize": "页面每边必须为 {{min}}–{{max}} px。",
-    "failed": "{{action}}失败",
+    "failed": "无法更改页面。",
     "rotateRight": "向右旋转页面",
     "rotateLeft": "向左旋转页面",
     "resize": "调整页面大小",

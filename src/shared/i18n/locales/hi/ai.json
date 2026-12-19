@@ -1,0 +1,106 @@
+{
+  "credits_one": "{{credits}} क्रेडिट",
+  "credits_other": "{{credits}} क्रेडिट",
+  "time": {
+    "justNow": "अभी-अभी",
+    "minutesAgo_one": "{{count}} मिनट पहले",
+    "minutesAgo_other": "{{count}} मिनट पहले",
+    "hoursAgo_one": "{{count}} घंटा पहले",
+    "hoursAgo_other": "{{count}} घंटे पहले"
+  },
+  "panel": {
+    "label": "AI",
+    "results": "परिणाम",
+    "usage": "उपयोग",
+    "empty": "कैनवास के नीचे वाली पट्टी में बदलाव लिखें। आपके बदलावों वाला पेज CallMissed को भेजा जाता है, और परिणाम यहाँ दिखते हैं। आप उनकी तुलना कर सकते हैं, उन्हें पेज बना सकते हैं या लेयर के रूप में जोड़ सकते हैं।"
+  },
+  "results": {
+    "page": "पेज {{page}}",
+    "compareTitle": "पेज से तुलना करें",
+    "compare": "तुलना करें",
+    "useAsPage": "पेज बनाएँ",
+    "addAsLayer": "लेयर के रूप में जोड़ें",
+    "export": "एक्सपोर्ट करें",
+    "undoUseAsPage": "AI परिणाम को पेज बनाएँ",
+    "useError": "परिणाम का उपयोग नहीं किया जा सका",
+    "layerName": "AI परिणाम",
+    "undoAddLayer": "AI परिणाम जोड़ें",
+    "addError": "परिणाम नहीं जोड़ा जा सका",
+    "exported": "एक्सपोर्ट हो गया",
+    "exportError": "एक्सपोर्ट नहीं हो सका",
+    "deleteTitle": "यह AI परिणाम हटाएँ?",
+    "deleteMessage": "इसे इस प्रोजेक्ट से हटा दिया जाएगा। इसे पूर्ववत नहीं किया जा सकता।"
+  },
+  "compare": {
+    "hint": "पहले | बाद में: डिवाइडर को खींचें",
+    "close": "तुलना बंद करें"
+  },
+  "plans": {
+    "free": "मुफ़्त प्लान",
+    "starter": "Starter+",
+    "pro": "Pro+",
+    "enterprise": "Enterprise"
+  },
+  "picker": {
+    "perImage_one": "{{credits}} क्रेडिट / इमेज",
+    "perImage_other": "{{credits}} क्रेडिट / इमेज",
+    "unavailable": "उपलब्ध नहीं",
+    "label": "AI मॉडल",
+    "loading": "मॉडल लोड हो रहे हैं…",
+    "choose": "मॉडल चुनें",
+    "heading": "आपकी कुंजी के लिए इमेज मॉडल",
+    "refreshTitle": "CallMissed से मॉडल फिर से लाएँ",
+    "refresh": "मॉडल रीफ़्रेश करें",
+    "noKey": "आपकी CallMissed API कुंजी किन मॉडल का उपयोग कर सकती है, यह देखने के लिए कुंजी जोड़ें।",
+    "openSettings": "सेटिंग्स खोलें",
+    "none": "इमेज एडिट करने वाला कोई मॉडल नहीं मिला।",
+    "listLabel": "AI मॉडल",
+    "updated": "CallMissed से · {{when}} अपडेट किया गया",
+    "notChecked": "आपकी कुंजी से जाँचा नहीं गया",
+    "loadError": "इमेज मॉडल लोड नहीं हो सके"
+  },
+  "prompt": {
+    "pageChipTitle": "आपके बदलावों के साथ यह पेज, बदली जाने वाली तस्वीर के रूप में CallMissed को भेजा जाता है",
+    "page": "पेज {{page}}",
+    "placeholder": "लिखें कि AI इस पेज को कैसे बदले — जैसे “बैकग्राउंड को सूर्यास्त वाले समुद्र तट में बदल दो”",
+    "label": "AI प्रॉम्प्ट",
+    "imageCount": "इमेज की संख्या",
+    "images_one": "{{count}} इमेज",
+    "images_other": "{{count}} इमेज",
+    "generating": "जनरेट हो रहा है… {{seconds}} से.",
+    "hint": "जनरेट करने के लिए Enter · नई लाइन के लिए Shift+Enter",
+    "costTitle": "CallMissed द्वारा शुल्क लिया जाता है (1 क्रेडिट = ₹1)",
+    "cancel": "जनरेशन रद्द करें",
+    "addKey": "API कुंजी जोड़ें",
+    "generate": "जनरेट करें"
+  },
+  "usage": {
+    "imported": "परिणाम में इम्पोर्ट किया गया",
+    "importError": "इमेज इम्पोर्ट नहीं की जा सकी",
+    "readError": "उपयोग की जानकारी नहीं पढ़ी जा सकी",
+    "historyError": "खाते का इतिहास लोड नहीं हो सका",
+    "spent": "इस ऐप से खर्च",
+    "creditsUnit_one": "क्रेडिट",
+    "creditsUnit_other": "क्रेडिट",
+    "imagesUnit_one": "इमेज",
+    "imagesUnit_other": "इमेज",
+    "generationsUnit_one": "जनरेशन",
+    "generationsUnit_other": "जनरेशन",
+    "failedUnit_one": "विफल (शुल्क नहीं लगा)",
+    "failedUnit_other": "विफल (शुल्क नहीं लगा)",
+    "byModel": "{{images}} · {{credits}}",
+    "estimateNote": "क्रेडिट CallMissed की मूल्य सूची से अनुमानित हैं (1 क्रेडिट = ₹1)। आपका बैलेंस CallMissed कंसोल में दिखता है।",
+    "accountImages": "आपके CallMissed खाते की इमेज",
+    "noKey": "इससे बनी इमेज देखने के लिए सेटिंग्स में अपनी API कुंजी जोड़ें।",
+    "show": "खाते की इमेज दिखाएँ",
+    "empty": "इस खाते में अभी कोई इमेज नहीं है।",
+    "noPrompt": "(कोई प्रॉम्प्ट नहीं)",
+    "import": "इम्पोर्ट करें",
+    "loadMore": "और लोड करें"
+  },
+  "generate": {
+    "ready_one": "आपका AI परिणाम AI टैब में तैयार है।",
+    "ready_other": "{{count}} AI परिणाम AI टैब में तैयार हैं।",
+    "failed": "जनरेशन विफल रहा"
+  }
+}

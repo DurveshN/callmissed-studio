@@ -1,0 +1,47 @@
+{
+  "bar": {
+    "preparing": "Preparando…",
+    "findingLayer": "Procurando texto na imagem selecionada…",
+    "findingPage": "Procurando texto nesta página…",
+    "converting": "Convertendo em texto editável…",
+    "failed": "Falha na detecção de texto.",
+    "noText": "Nenhum texto encontrado.",
+    "foundLayer_one": "{{count}} linha de texto encontrada na imagem selecionada",
+    "foundLayer_many": "{{count}} linhas de texto encontradas na imagem selecionada",
+    "foundLayer_other": "{{count}} linhas de texto encontradas na imagem selecionada",
+    "foundPage_one": "{{count}} linha de texto encontrada nesta página",
+    "foundPage_many": "{{count}} linhas de texto encontradas nesta página",
+    "foundPage_other": "{{count}} linhas de texto encontradas nesta página",
+    "foundHandwritten": "{{found}} · {{count}} à mão",
+    "foundClick": "{{found}} — clique em uma para editá-la",
+    "close": "Fechar detecção de texto",
+    "liftTitle": "Mova assinaturas e textos à mão para camadas de imagem que você pode mover e redimensionar (clique em um para transformá-lo em texto)",
+    "lift": "Separar escrita à mão",
+    "convertAll": "Converter tudo",
+    "language": "Idioma do texto",
+    "languageOption": "{{name}} (download de {{size}})"
+  },
+  "messages": {
+    "allEdited": "Todo o texto desta página já foi editado.",
+    "purpose": "Detectar texto",
+    "downloading": "Baixando o modelo de detecção de texto…",
+    "analyzingFonts": "Analisando fontes…",
+    "noTextHere": "Nenhum texto encontrado aqui."
+  },
+  "undo": {
+    "convert_one": "Converter texto",
+    "convert_many": "Converter {{count}} linhas de texto",
+    "convert_other": "Converter {{count}} linhas de texto",
+    "lift_one": "Separar escrita à mão",
+    "lift_many": "Separar {{count}} itens escritos à mão",
+    "lift_other": "Separar {{count}} itens escritos à mão"
+  },
+  "errors": {
+    "convert": "Não foi possível converter o texto",
+    "lift": "Não foi possível separar a escrita à mão"
+  },
+  "layers": {
+    "handwriting": "Escrita à mão",
+    "handwritingNumbered": "Escrita à mão {{number}}"
+  }
+}

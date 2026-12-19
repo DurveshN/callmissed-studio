@@ -1,0 +1,45 @@
+{
+  "navigator": {
+    "label": "Páginas",
+    "previous": "Página anterior (Page Up)",
+    "next": "Página siguiente (Page Down)",
+    "position": "Página {{page}} de {{count}}"
+  },
+  "menu": {
+    "insertAfter": "Insertar PDF o imágenes después",
+    "blankAfter": "Agregar página en blanco después",
+    "duplicate": "Duplicar página",
+    "moveToStart": "Mover al principio",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "moveToEnd": "Mover al final",
+    "rotateLeft": "Girar a la izquierda",
+    "rotateRight": "Girar a la derecha",
+    "delete": "Eliminar página"
+  },
+  "panel": {
+    "insertTitle": "Insertar las páginas de archivos PDF o imágenes después de la página actual",
+    "insert": "Insertar PDF / imágenes",
+    "blankTitle": "Agregar una página en blanco después de la página actual",
+    "blank": "Página en blanco",
+    "hint": "Arrastra las páginas para reordenarlas. Haz clic derecho en una página para ver más opciones.",
+    "page": "Página {{page}}",
+    "actions": "Acciones de la página {{page}}"
+  },
+  "undo": {
+    "move": "Mover página",
+    "delete": "Eliminar página",
+    "blank": "Agregar página en blanco",
+    "duplicate": "Duplicar página",
+    "insert_one": "Insertar página",
+    "insert_many": "Insertar {{count}} páginas",
+    "insert_other": "Insertar {{count}} páginas"
+  },
+  "inserted_one": "Se insertó {{count}} página",
+  "inserted_many": "Se insertaron {{count}} páginas",
+  "inserted_other": "Se insertaron {{count}} páginas",
+  "errors": {
+    "add": "No se pudo agregar una página",
+    "insert": "No se pudieron insertar las páginas"
+  }
+}

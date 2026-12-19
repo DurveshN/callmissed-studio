@@ -1,0 +1,74 @@
+{
+  "tools": {
+    "select": "選択",
+    "hand": "手のひら",
+    "text": "テキスト",
+    "rect": "長方形",
+    "ellipse": "楕円",
+    "line": "直線",
+    "magic": "マジック選択 — オブジェクトをクリック",
+    "erase": "消しゴム — 消したい部分をなぞる",
+    "crop": "トリミング — 選択した画像、またはページ"
+  },
+  "topBar": {
+    "open": "開く… (Ctrl+O)",
+    "save": "保存 (Ctrl+S)",
+    "export": "書き出し (Ctrl+E)",
+    "unsaved": "未保存の変更",
+    "tools": "ツール",
+    "withKey": "{{label}} ({{key}})",
+    "insertImage": "画像を挿入 (I)",
+    "detectText": "テキストを検出 (D) — 選択した画像、またはページ全体",
+    "removeBackground": "背景を削除 — 選択した画像、またはページ全体",
+    "undo": "元に戻す：{{label}} (Ctrl+Z)",
+    "redo": "やり直し：{{label}} (Ctrl+Y)",
+    "zoomOut": "縮小 (Ctrl+-)",
+    "actualSize": "実際のサイズ (Ctrl+1)",
+    "zoomIn": "拡大 (Ctrl+=)",
+    "fit": "画面に合わせる (Ctrl+0)",
+    "settings": "設定",
+    "close": "ドキュメントを閉じる"
+  },
+  "tabs": {
+    "inspector": "プロパティ",
+    "layers": "レイヤー",
+    "pages": "ページ",
+    "pagesCount": "ページ ({{n}})",
+    "ai": "AI",
+    "aiCount": "AI ({{n}})"
+  },
+  "unsaved": {
+    "title": "未保存の変更",
+    "message": "「{{name}}」の変更を先に保存しますか？",
+    "document": "ドキュメント",
+    "discard": "保存しない"
+  },
+  "commands": {
+    "openFailed": "ファイルを開けませんでした",
+    "recoverFailed": "ドキュメントを復元できませんでした",
+    "saved": "保存しました",
+    "saveFailed": "プロジェクトを保存できませんでした",
+    "insertImage": "画像を挿入",
+    "insertImageFailed": "画像を挿入できませんでした",
+    "exported": "書き出しました",
+    "exportFailed": "書き出しに失敗しました",
+    "searchablePurpose": "スキャンしたページを検索可能にする",
+    "exportingPdf": "PDF を書き出しています…",
+    "preparingPage": "ページを準備しています（{{done}} / {{total}}）…",
+    "writingPdf": "PDF を書き込んでいます…"
+  },
+  "undo": {
+    "addLayer": "{{name}} を追加",
+    "deleteLayers_other": "{{count}} 個のレイヤーを削除",
+    "copyName": "{{name}} のコピー",
+    "reorderLayers": "レイヤーの並べ替え",
+    "nudge": "微調整",
+    "renameDocument": "ドキュメント名の変更"
+  },
+  "arrange": {
+    "front": "最前面へ移動",
+    "forward": "前面へ移動",
+    "backward": "背面へ移動",
+    "back": "最背面へ移動"
+  }
+}

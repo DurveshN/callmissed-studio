@@ -1,0 +1,23 @@
+{
+  "language": {
+    "title": "言語を選択してください",
+    "text": "CallMissed Studio はこの言語で表示されます。設定でいつでも変更できます。"
+  },
+  "subtitle": "画像や PDF のテキストとオブジェクトを編集できます。",
+  "settings": "設定",
+  "open": {
+    "title": "画像、PDF、プロジェクトを開く",
+    "hint": "またはこのウィンドウにファイルをドロップ · PNG、JPEG、WebP、GIF、BMP、PDF、.cmsp"
+  },
+  "recover": {
+    "heading": "未保存の作業を復元",
+    "lastChange": "最終変更 {{date}}",
+    "recover": "復元",
+    "discard": "破棄"
+  },
+  "recent": {
+    "heading": "最近使ったプロジェクト",
+    "forget": "最近使った項目から削除",
+    "forgetNamed": "{{name}} を最近使った項目から削除"
+  }
+}

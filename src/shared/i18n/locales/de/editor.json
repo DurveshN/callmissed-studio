@@ -1,0 +1,75 @@
+{
+  "tools": {
+    "select": "Auswählen",
+    "hand": "Hand",
+    "text": "Text",
+    "rect": "Rechteck",
+    "ellipse": "Ellipse",
+    "line": "Linie",
+    "magic": "Zauberauswahl – auf ein Objekt klicken",
+    "erase": "Radierer – zu entfernende Bereiche übermalen",
+    "crop": "Zuschneiden – das ausgewählte Bild oder die Seite"
+  },
+  "topBar": {
+    "open": "Öffnen… (Ctrl+O)",
+    "save": "Speichern (Ctrl+S)",
+    "export": "Exportieren (Ctrl+E)",
+    "unsaved": "Nicht gespeicherte Änderungen",
+    "tools": "Werkzeuge",
+    "withKey": "{{label}} ({{key}})",
+    "insertImage": "Bild einfügen (I)",
+    "detectText": "Text erkennen (D) – im ausgewählten Bild oder auf der ganzen Seite",
+    "removeBackground": "Hintergrund entfernen – vom ausgewählten Bild oder von der ganzen Seite",
+    "undo": "{{label}} rückgängig machen (Ctrl+Z)",
+    "redo": "{{label}} wiederholen (Ctrl+Y)",
+    "zoomOut": "Verkleinern (Ctrl+-)",
+    "actualSize": "Originalgröße (Ctrl+1)",
+    "zoomIn": "Vergrößern (Ctrl+=)",
+    "fit": "An Bildschirm anpassen (Ctrl+0)",
+    "settings": "Einstellungen",
+    "close": "Dokument schließen"
+  },
+  "tabs": {
+    "inspector": "Eigenschaften",
+    "layers": "Ebenen",
+    "pages": "Seiten",
+    "pagesCount": "Seiten ({{n}})",
+    "ai": "KI",
+    "aiCount": "KI ({{n}})"
+  },
+  "unsaved": {
+    "title": "Nicht gespeicherte Änderungen",
+    "message": "Änderungen an „{{name}}“ zuerst speichern?",
+    "document": "Dokument",
+    "discard": "Nicht speichern"
+  },
+  "commands": {
+    "openFailed": "Die Datei konnte nicht geöffnet werden",
+    "recoverFailed": "Das Dokument konnte nicht wiederhergestellt werden",
+    "saved": "Gespeichert",
+    "saveFailed": "Das Projekt konnte nicht gespeichert werden",
+    "insertImage": "Bild einfügen",
+    "insertImageFailed": "Das Bild konnte nicht eingefügt werden",
+    "exported": "Exportiert",
+    "exportFailed": "Export fehlgeschlagen",
+    "searchablePurpose": "Gescannte Seiten durchsuchbar machen",
+    "exportingPdf": "PDF wird exportiert…",
+    "preparingPage": "Seite {{done}} von {{total}} wird vorbereitet…",
+    "writingPdf": "PDF wird geschrieben…"
+  },
+  "undo": {
+    "addLayer": "{{name}} hinzufügen",
+    "deleteLayers_one": "Ebene löschen",
+    "deleteLayers_other": "{{count}} Ebenen löschen",
+    "copyName": "{{name}} Kopie",
+    "reorderLayers": "Ebenen neu anordnen",
+    "nudge": "Verschieben",
+    "renameDocument": "Dokument umbenennen"
+  },
+  "arrange": {
+    "front": "In den Vordergrund",
+    "forward": "Eine Ebene nach vorne",
+    "backward": "Eine Ebene nach hinten",
+    "back": "In den Hintergrund"
+  }
+}

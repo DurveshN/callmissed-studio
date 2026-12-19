@@ -1,0 +1,96 @@
+{
+  "credits_other": "{{credits}}크레딧",
+  "time": {
+    "justNow": "방금",
+    "minutesAgo_other": "{{count}}분 전",
+    "hoursAgo_other": "{{count}}시간 전"
+  },
+  "panel": {
+    "label": "AI",
+    "results": "결과",
+    "usage": "사용량",
+    "empty": "캔버스 아래 입력란에 원하는 변경 내용을 입력하세요. 편집 내용이 반영된 페이지가 CallMissed로 전송되며, 결과가 여기에 표시됩니다. 결과를 비교하거나 페이지로 사용하거나 레이어로 추가할 수 있습니다."
+  },
+  "results": {
+    "page": "{{page}}페이지",
+    "compareTitle": "페이지와 비교",
+    "compare": "비교",
+    "useAsPage": "페이지로 사용",
+    "addAsLayer": "레이어로 추가",
+    "export": "내보내기",
+    "undoUseAsPage": "AI 결과를 페이지로 사용",
+    "useError": "결과를 사용할 수 없습니다",
+    "layerName": "AI 결과",
+    "undoAddLayer": "AI 결과 추가",
+    "addError": "결과를 추가할 수 없습니다",
+    "exported": "내보냈습니다",
+    "exportError": "내보내기에 실패했습니다",
+    "deleteTitle": "이 AI 결과를 삭제하시겠습니까?",
+    "deleteMessage": "이 프로젝트에서 삭제되며 되돌릴 수 없습니다."
+  },
+  "compare": {
+    "hint": "변경 전 | 변경 후: 구분선을 드래그하세요",
+    "close": "비교 닫기"
+  },
+  "plans": {
+    "free": "무료 플랜",
+    "starter": "Starter+",
+    "pro": "Pro+",
+    "enterprise": "Enterprise"
+  },
+  "picker": {
+    "perImage_other": "이미지당 {{credits}}크레딧",
+    "unavailable": "사용할 수 없음",
+    "label": "AI 모델",
+    "loading": "모델을 불러오는 중…",
+    "choose": "모델 선택",
+    "heading": "내 키로 사용할 수 있는 이미지 모델",
+    "refreshTitle": "CallMissed에서 모델을 다시 가져옵니다",
+    "refresh": "모델 새로 고침",
+    "noKey": "CallMissed API 키를 추가하면 사용할 수 있는 모델이 표시됩니다.",
+    "openSettings": "설정 열기",
+    "none": "이미지 편집 모델을 찾을 수 없습니다.",
+    "listLabel": "AI 모델",
+    "updated": "CallMissed 제공 · {{when}} 업데이트됨",
+    "notChecked": "내 키로 확인되지 않음",
+    "loadError": "이미지 모델을 불러올 수 없습니다"
+  },
+  "prompt": {
+    "pageChipTitle": "편집 내용이 반영된 이 페이지가 변경할 이미지로 CallMissed에 전송됩니다",
+    "page": "{{page}}페이지",
+    "placeholder": "AI로 이 페이지를 어떻게 바꿀지 입력하세요 — 예: “배경을 해 질 녘 해변으로 바꿔 줘”",
+    "label": "AI 프롬프트",
+    "imageCount": "이미지 수",
+    "images_other": "이미지 {{count}}개",
+    "generating": "생성 중… {{seconds}}초",
+    "hint": "Enter로 생성 · Shift+Enter로 줄 바꿈",
+    "costTitle": "CallMissed에서 요금이 부과됩니다(1크레딧 = ₹1)",
+    "cancel": "생성 취소",
+    "addKey": "API 키 추가",
+    "generate": "생성"
+  },
+  "usage": {
+    "imported": "결과로 가져왔습니다",
+    "importError": "이미지를 가져올 수 없습니다",
+    "readError": "사용량을 읽을 수 없습니다",
+    "historyError": "계정 기록을 불러올 수 없습니다",
+    "spent": "이 앱에서 사용한 양",
+    "creditsUnit_other": "크레딧",
+    "imagesUnit_other": "이미지",
+    "generationsUnit_other": "회 생성",
+    "failedUnit_other": "회 실패(요금 미부과)",
+    "byModel": "{{images}} · {{credits}}",
+    "estimateNote": "크레딧은 CallMissed 가격표를 기준으로 추정한 값입니다(1크레딧 = ₹1). 잔액은 CallMissed 콘솔에서 확인할 수 있습니다.",
+    "accountImages": "CallMissed 계정의 이미지",
+    "noKey": "설정에서 API 키를 추가하면 해당 키로 만든 이미지가 표시됩니다.",
+    "show": "계정 이미지 표시",
+    "empty": "이 계정에는 아직 이미지가 없습니다.",
+    "noPrompt": "(프롬프트 없음)",
+    "import": "가져오기",
+    "loadMore": "더 불러오기"
+  },
+  "generate": {
+    "ready_other": "AI 결과 {{count}}개가 AI 탭에 준비되었습니다.",
+    "failed": "생성에 실패했습니다"
+  }
+}

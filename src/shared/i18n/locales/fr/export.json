@@ -1,0 +1,23 @@
+{
+  "dialog": {
+    "titleDocument": "Exporter le document",
+    "titlePage": "Exporter la page",
+    "format": "Format",
+    "formatPdf": "PDF (le texte reste du texte)",
+    "formatPng": "PNG (sans perte, transparence)",
+    "pages": "Pages",
+    "allPages_one": "{{count}} page",
+    "allPages_many": "Les {{count}} pages",
+    "allPages_other": "Les {{count}} pages",
+    "currentPage": "Page actuelle ({{page}})",
+    "choosePages": "Choisir les pages…",
+    "pageNumbers": "Numéros de page (1–{{count}})",
+    "rangePlaceholder": "par ex. 1-3, 5",
+    "searchable": "Rendre les pages numérisées consultables (reconnaît leur texte)",
+    "removeReplacedTitle": "Sans cette option, le texte que vous avez remplacé reste dans le fichier sous la modification, où il peut encore être sélectionné et recherché.",
+    "removeReplaced": "Supprimer le texte remplacé (les pages modifiées deviennent des images)",
+    "size": "Taille",
+    "quality": "Qualité : {{quality}} %",
+    "export": "Exporter"
+  }
+}

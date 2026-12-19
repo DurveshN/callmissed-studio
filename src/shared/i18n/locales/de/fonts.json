@@ -1,0 +1,22 @@
+{
+  "addFile": "Schriftartdatei hinzufügen…",
+  "picker": {
+    "label": "Schriftart",
+    "included": "Mitgelieferte Schriftarten",
+    "windows": "Windows-Schriftarten",
+    "added": "Hinzugefügte Schriftarten",
+    "packs": "Sprachschriftarten"
+  },
+  "errors": {
+    "add": "Die Schriftart konnte nicht hinzugefügt werden",
+    "remove": "Die Schriftart konnte nicht entfernt werden"
+  },
+  "settings": {
+    "heading": "Schriftarten",
+    "hint": "Hinzugefügte Schriftarten sind in allen Projekten verfügbar. Ein Projekt speichert eine eigene Kopie der verwendeten Schriftarten, damit es auf einem anderen Computer gleich aussieht. Fügen Sie nur Schriftarten hinzu, die Sie verwenden und einbetten dürfen.",
+    "added": "„{{family}}“ hinzugefügt.",
+    "italicStyle": "{{weight}} kursiv",
+    "notEmbeddable": "Kann nicht in PDFs eingebettet werden",
+    "removeNamed": "{{family}} {{style}} entfernen"
+  }
+}

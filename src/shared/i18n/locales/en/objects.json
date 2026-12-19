@@ -15,7 +15,7 @@
   },
   "geometry": {
     "pageSize": "Pages must be {{min}}–{{max}} px on each side.",
-    "failed": "{{action}} failed",
+    "failed": "Could not change the page.",
     "rotateRight": "Rotate page right",
     "rotateLeft": "Rotate page left",
     "resize": "Resize page",

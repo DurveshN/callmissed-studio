@@ -1,0 +1,76 @@
+{
+  "tools": {
+    "select": "Selecionar",
+    "hand": "Mão",
+    "text": "Texto",
+    "rect": "Retângulo",
+    "ellipse": "Elipse",
+    "line": "Linha",
+    "magic": "Seleção mágica — clique em um objeto",
+    "erase": "Borracha — pinte sobre o que deseja remover",
+    "crop": "Cortar — a imagem selecionada ou a página"
+  },
+  "topBar": {
+    "open": "Abrir… (Ctrl+O)",
+    "save": "Salvar (Ctrl+S)",
+    "export": "Exportar (Ctrl+E)",
+    "unsaved": "Alterações não salvas",
+    "tools": "Ferramentas",
+    "withKey": "{{label}} ({{key}})",
+    "insertImage": "Inserir imagem (I)",
+    "detectText": "Detectar texto (D) — na imagem selecionada ou na página inteira",
+    "removeBackground": "Remover fundo — da imagem selecionada ou da página inteira",
+    "undo": "Desfazer {{label}} (Ctrl+Z)",
+    "redo": "Refazer {{label}} (Ctrl+Y)",
+    "zoomOut": "Diminuir zoom (Ctrl+-)",
+    "actualSize": "Tamanho real (Ctrl+1)",
+    "zoomIn": "Aumentar zoom (Ctrl+=)",
+    "fit": "Ajustar à tela (Ctrl+0)",
+    "settings": "Configurações",
+    "close": "Fechar documento"
+  },
+  "tabs": {
+    "inspector": "Inspetor",
+    "layers": "Camadas",
+    "pages": "Páginas",
+    "pagesCount": "Páginas ({{n}})",
+    "ai": "AI",
+    "aiCount": "AI ({{n}})"
+  },
+  "unsaved": {
+    "title": "Alterações não salvas",
+    "message": "Salvar primeiro as alterações em “{{name}}”?",
+    "document": "documento",
+    "discard": "Não salvar"
+  },
+  "commands": {
+    "openFailed": "Não foi possível abrir o arquivo",
+    "recoverFailed": "Não foi possível recuperar o documento",
+    "saved": "Salvo",
+    "saveFailed": "Não foi possível salvar o projeto",
+    "insertImage": "Inserir imagem",
+    "insertImageFailed": "Não foi possível inserir a imagem",
+    "exported": "Exportado",
+    "exportFailed": "Falha ao exportar",
+    "searchablePurpose": "Tornar pesquisáveis as páginas digitalizadas",
+    "exportingPdf": "Exportando PDF…",
+    "preparingPage": "Preparando a página {{done}} de {{total}}…",
+    "writingPdf": "Gravando o PDF…"
+  },
+  "undo": {
+    "addLayer": "Adicionar {{name}}",
+    "deleteLayers_one": "Excluir camada",
+    "deleteLayers_many": "Excluir {{count}} camadas",
+    "deleteLayers_other": "Excluir {{count}} camadas",
+    "copyName": "Cópia de {{name}}",
+    "reorderLayers": "Reordenar camadas",
+    "nudge": "Deslocar",
+    "renameDocument": "Renomear documento"
+  },
+  "arrange": {
+    "front": "Trazer para a frente",
+    "forward": "Avançar",
+    "backward": "Recuar",
+    "back": "Enviar para trás"
+  }
+}

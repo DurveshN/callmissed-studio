@@ -1,0 +1,9 @@
+{
+  "bar": {
+    "label": "Textstil",
+    "fontSize": "Schriftgröße",
+    "smaller": "Kleinerer Text",
+    "larger": "Größerer Text",
+    "bold": "Fett"
+  }
+}

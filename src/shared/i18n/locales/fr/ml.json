@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "INVALID_JOB": "La tâche n’a pas pu être exécutée.",
+    "MODEL_MISSING": "Le modèle d’IA n’est pas installé. Téléchargez-le dans les paramètres.",
+    "MODEL_LOAD_FAILED": "Le modèle d’IA n’a pas pu être chargé.",
+    "CANCELLED": "Annulé",
+    "NOT_PREPARED": "L’image n’était pas prête. Réessayez.",
+    "WORKER_RESTARTED": "Le moteur d’IA a redémarré. Réessayez.",
+    "WORKER_UNAVAILABLE": "Le moteur d’IA ne fonctionne pas. Redémarrez l’application.",
+    "INTERNAL": "Le moteur d’IA a rencontré une erreur inattendue."
+  }
+}

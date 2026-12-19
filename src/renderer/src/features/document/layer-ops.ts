@@ -1,4 +1,4 @@
-import { i18n } from '../../i18n'
+import { i18n, midSentence } from '../../i18n'
 import { current, type Draft } from 'immer'
 import type { Layer, StudioDocument, TextLayer } from '@shared/document/model'
 import { measureTextHeight } from '../canvas/text-metrics'
@@ -18,7 +18,7 @@ function refit(layer: Draft<Layer>): void {
 /** Adds a layer on top of the active page; `alsoApply` runs in the same undo step (e.g. registering its asset). */
 export function addLayer(
   layer: Layer,
-  label = i18n.t('editor.undo.addLayer', { name: layer.name.toLowerCase() }),
+  label = i18n.t('editor.undo.addLayer', { name: midSentence(layer.name) }),
   alsoApply?: (draft: Draft<StudioDocument>) => void
 ): void {
   const pageId = activePageId()

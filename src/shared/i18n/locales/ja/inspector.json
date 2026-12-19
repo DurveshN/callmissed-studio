@@ -1,0 +1,93 @@
+{
+  "geometry": {
+    "heading": "位置とサイズ",
+    "x": "X",
+    "y": "Y",
+    "length": "長さ",
+    "width": "幅",
+    "height": "高さ",
+    "rotation": "回転",
+    "opacity": "不透明度"
+  },
+  "undo": {
+    "move": "移動",
+    "resize": "サイズ変更",
+    "rotate": "回転",
+    "editText": "テキストの編集",
+    "changeFont": "フォントの変更",
+    "fontSize": "フォントサイズ",
+    "fontWeight": "フォントの太さ",
+    "textColor": "文字色",
+    "alignText": "テキストの配置"
+  },
+  "text": {
+    "heading": "テキスト",
+    "content": "内容",
+    "font": "フォント",
+    "size": "サイズ",
+    "weight": "太さ",
+    "lineHeight": "行の高さ",
+    "color": "色",
+    "align": {
+      "left": "左揃え",
+      "center": "中央揃え",
+      "right": "右揃え"
+    },
+    "italic": "斜体"
+  },
+  "weights": {
+    "100": "Thin",
+    "300": "Light",
+    "400": "Regular",
+    "500": "Medium",
+    "600": "Semibold",
+    "700": "Bold",
+    "900": "Black"
+  },
+  "shape": {
+    "heading": "外観",
+    "fill": "塗り",
+    "hasFill": "塗りあり",
+    "fillColor": "塗りの色",
+    "stroke": "線",
+    "hasStroke": "線あり",
+    "strokeColor": "線の色",
+    "strokeWidth": "線の幅"
+  },
+  "document": {
+    "heading": "ドキュメント",
+    "name": "名前",
+    "source": "ソース",
+    "pageSize": "ページサイズ",
+    "pages": "ページ数"
+  },
+  "arrange": {
+    "heading": "重ね順"
+  },
+  "page": {
+    "heading": "ページ",
+    "rotateLeft": "ページを左に回転",
+    "rotateRight": "ページを右に回転",
+    "crop": "ページをトリミング",
+    "detachHint": "ページの画像を、移動やサイズ変更ができるレイヤーにして、空白ページの上に配置します",
+    "detach": "背景をレイヤーにする"
+  },
+  "multi": {
+    "selected_other": "{{count}} 個のレイヤーを選択中",
+    "delete": "選択項目を削除"
+  },
+  "image": {
+    "heading": "画像",
+    "crop": "画像をトリミング",
+    "setAsBackgroundHint": "この画像をページにします。現在の背景はレイヤーになります",
+    "setAsBackground": "背景に設定"
+  },
+  "adjust": {
+    "heading": "調整",
+    "brightness": "明るさ",
+    "contrast": "コントラスト",
+    "saturation": "彩度",
+    "reset": "リセット",
+    "undo": "調整"
+  }
+}

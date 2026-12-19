@@ -1,0 +1,45 @@
+{
+  "navigator": {
+    "label": "Pages",
+    "previous": "Page précédente (Page Up)",
+    "next": "Page suivante (Page Down)",
+    "position": "Page {{page}} sur {{count}}"
+  },
+  "menu": {
+    "insertAfter": "Insérer un PDF ou des images après",
+    "blankAfter": "Ajouter une page vierge après",
+    "duplicate": "Dupliquer la page",
+    "moveToStart": "Déplacer au début",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "moveToEnd": "Déplacer à la fin",
+    "rotateLeft": "Faire pivoter à gauche",
+    "rotateRight": "Faire pivoter à droite",
+    "delete": "Supprimer la page"
+  },
+  "panel": {
+    "insertTitle": "Insérer les pages de PDF ou d’images après la page actuelle",
+    "insert": "Insérer PDF / images",
+    "blankTitle": "Ajouter une page vierge après la page actuelle",
+    "blank": "Page vierge",
+    "hint": "Faites glisser les pages pour les réorganiser. Clic droit sur une page pour plus d’options.",
+    "page": "Page {{page}}",
+    "actions": "Actions de la page {{page}}"
+  },
+  "undo": {
+    "move": "Déplacer la page",
+    "delete": "Supprimer la page",
+    "blank": "Ajouter une page vierge",
+    "duplicate": "Dupliquer la page",
+    "insert_one": "Insérer une page",
+    "insert_many": "Insérer {{count}} pages",
+    "insert_other": "Insérer {{count}} pages"
+  },
+  "inserted_one": "{{count}} page insérée",
+  "inserted_many": "{{count}} pages insérées",
+  "inserted_other": "{{count}} pages insérées",
+  "errors": {
+    "add": "Impossible d’ajouter une page",
+    "insert": "Impossible d’insérer les pages"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "tools": {
+    "select": "선택",
+    "hand": "손",
+    "text": "텍스트",
+    "rect": "사각형",
+    "ellipse": "타원",
+    "line": "선",
+    "magic": "매직 선택 — 개체를 클릭하세요",
+    "erase": "지우개 — 지울 부분을 칠하세요",
+    "crop": "자르기 — 선택한 이미지 또는 페이지"
+  },
+  "topBar": {
+    "open": "열기… (Ctrl+O)",
+    "save": "저장 (Ctrl+S)",
+    "export": "내보내기 (Ctrl+E)",
+    "unsaved": "저장되지 않은 변경 내용",
+    "tools": "도구",
+    "withKey": "{{label}} ({{key}})",
+    "insertImage": "이미지 삽입 (I)",
+    "detectText": "텍스트 감지 (D) — 선택한 이미지 또는 전체 페이지",
+    "removeBackground": "배경 제거 — 선택한 이미지 또는 전체 페이지",
+    "undo": "실행 취소: {{label}} (Ctrl+Z)",
+    "redo": "다시 실행: {{label}} (Ctrl+Y)",
+    "zoomOut": "축소 (Ctrl+-)",
+    "actualSize": "실제 크기 (Ctrl+1)",
+    "zoomIn": "확대 (Ctrl+=)",
+    "fit": "화면에 맞추기 (Ctrl+0)",
+    "settings": "설정",
+    "close": "문서 닫기"
+  },
+  "tabs": {
+    "inspector": "속성",
+    "layers": "레이어",
+    "pages": "페이지",
+    "pagesCount": "페이지 ({{n}})",
+    "ai": "AI",
+    "aiCount": "AI ({{n}})"
+  },
+  "unsaved": {
+    "title": "저장되지 않은 변경 내용",
+    "message": "먼저 “{{name}}”의 변경 내용을 저장하시겠습니까?",
+    "document": "문서",
+    "discard": "저장 안 함"
+  },
+  "commands": {
+    "openFailed": "파일을 열 수 없습니다",
+    "recoverFailed": "문서를 복구할 수 없습니다",
+    "saved": "저장했습니다",
+    "saveFailed": "프로젝트를 저장할 수 없습니다",
+    "insertImage": "이미지 삽입",
+    "insertImageFailed": "이미지를 삽입할 수 없습니다",
+    "exported": "내보냈습니다",
+    "exportFailed": "내보내기에 실패했습니다",
+    "searchablePurpose": "스캔한 페이지를 검색 가능하게 만들기",
+    "exportingPdf": "PDF를 내보내는 중…",
+    "preparingPage": "페이지 준비 중({{done}}/{{total}})…",
+    "writingPdf": "PDF를 쓰는 중…"
+  },
+  "undo": {
+    "addLayer": "{{name}} 추가",
+    "deleteLayers_other": "레이어 {{count}}개 삭제",
+    "copyName": "{{name}} 복사본",
+    "reorderLayers": "레이어 순서 변경",
+    "nudge": "미세 이동",
+    "renameDocument": "문서 이름 바꾸기"
+  },
+  "arrange": {
+    "front": "맨 앞으로 가져오기",
+    "forward": "앞으로 가져오기",
+    "backward": "뒤로 보내기",
+    "back": "맨 뒤로 보내기"
+  }
+}

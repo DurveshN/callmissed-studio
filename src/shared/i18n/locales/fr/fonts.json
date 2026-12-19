@@ -1,0 +1,22 @@
+{
+  "addFile": "Ajouter un fichier de police…",
+  "picker": {
+    "label": "Police",
+    "included": "Polices incluses",
+    "windows": "Polices Windows",
+    "added": "Polices ajoutées",
+    "packs": "Polices de langue"
+  },
+  "errors": {
+    "add": "Impossible d’ajouter la police",
+    "remove": "Impossible de retirer la police"
+  },
+  "settings": {
+    "heading": "Polices",
+    "hint": "Les polices que vous ajoutez sont disponibles dans tous les projets. Chaque projet garde sa propre copie des polices qu’il utilise, pour s’afficher de la même façon sur un autre ordinateur. N’ajoutez que des polices que vous avez le droit d’utiliser et d’incorporer.",
+    "added": "« {{family}} » ajoutée.",
+    "italicStyle": "{{weight}} italique",
+    "notEmbeddable": "Ne peut pas être incorporée dans les PDF",
+    "removeNamed": "Retirer {{family}} {{style}}"
+  }
+}

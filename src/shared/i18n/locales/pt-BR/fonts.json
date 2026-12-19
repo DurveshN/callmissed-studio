@@ -1,0 +1,22 @@
+{
+  "addFile": "Adicionar arquivo de fonte…",
+  "picker": {
+    "label": "Fonte",
+    "included": "Fontes incluídas",
+    "windows": "Fontes do Windows",
+    "added": "Fontes adicionadas",
+    "packs": "Fontes de idiomas"
+  },
+  "errors": {
+    "add": "Não foi possível adicionar a fonte",
+    "remove": "Não foi possível remover a fonte"
+  },
+  "settings": {
+    "heading": "Fontes",
+    "hint": "As fontes que você adiciona ficam disponíveis em todos os projetos. Cada projeto guarda a própria cópia das fontes que usa, para ter a mesma aparência em outro computador. Adicione apenas fontes que você tem permissão para usar e incorporar.",
+    "added": "“{{family}}” adicionada.",
+    "italicStyle": "{{weight}} itálico",
+    "notEmbeddable": "Não pode ser incorporada em PDFs",
+    "removeNamed": "Remover {{family}} {{style}}"
+  }
+}

@@ -7,12 +7,26 @@ import { ModelRow } from './ModelRow'
 import { formatBytes, isBusy, modelActions, packGroups, useModelsStore } from './models-store'
 import styles from './Models.module.css'
 
-/** Fonts suggested for each interface language (Chinese readers get Chinese fonts). */
-const SUGGESTED_FONTS: Partial<Record<UiLanguage, string>> = { 'zh-CN': 'font-sc', 'zh-TW': 'font-tc' }
+/**
+ * Packs suggested for each interface language: the recognizer and fonts for its own script, so people
+ * can read documents in their language (Chinese and Japanese are read by the default `ocr` tool).
+ */
+const SUGGESTED: Partial<Record<UiLanguage, string[]>> = {
+  'zh-CN': ['font-sc'],
+  'zh-TW': ['font-tc'],
+  ja: ['font-jp'],
+  ko: ['ocr-ko', 'font-kr'],
+  es: ['ocr-latin'],
+  fr: ['ocr-latin'],
+  de: ['ocr-latin'],
+  'pt-BR': ['ocr-latin'],
+  ru: ['ocr-cyrillic'],
+  hi: ['ocr-devanagari', 'font-deva']
+}
 
-/** Pre-selected: every tool, plus the font pack for the interface language. */
+/** Pre-selected: every tool, plus the packs for the interface language. */
 const suggested = (status: ModelStatus, language: UiLanguage | undefined) =>
-  status.kind === 'tool' || (language !== undefined && SUGGESTED_FONTS[language] === status.id)
+  status.kind === 'tool' || (language !== undefined && (SUGGESTED[language] ?? []).includes(status.id))
 
 /** First-run screen: choose which AI model, language and font packs to download, or skip. */
 export function ModelSetupScreen() {

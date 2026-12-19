@@ -1,0 +1,16 @@
+{
+  "layerNames": {
+    "text": "Text",
+    "rect": "Rechteck",
+    "ellipse": "Ellipse",
+    "line": "Linie"
+  },
+  "undo": {
+    "transform": "Transformieren",
+    "move": "Verschieben"
+  },
+  "textTool": {
+    "hint": "Klicken, um Text hinzuzufügen, oder ziehen, um ein Textfeld aufzuziehen",
+    "stop": "Texteingabe beenden"
+  }
+}

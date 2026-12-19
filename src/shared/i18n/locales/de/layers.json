@@ -1,0 +1,19 @@
+{
+  "menu": {
+    "setAsBackground": "Als Hintergrund festlegen",
+    "lock": "Sperren",
+    "unlock": "Entsperren",
+    "show": "Einblenden",
+    "hide": "Ausblenden"
+  },
+  "undo": {
+    "rename": "Ebene umbenennen",
+    "lock": "Ebene sperren",
+    "unlock": "Ebene entsperren",
+    "hide": "Ebene ausblenden",
+    "show": "Ebene einblenden"
+  },
+  "deleteLayer": "Ebene löschen",
+  "empty": "Noch keine Ebenen. Fügen Sie über die Symbolleiste Text, Formen oder Bilder hinzu.",
+  "background": "Hintergrund"
+}

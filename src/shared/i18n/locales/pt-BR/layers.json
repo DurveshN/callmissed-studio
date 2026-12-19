@@ -1,0 +1,19 @@
+{
+  "menu": {
+    "setAsBackground": "Definir como fundo",
+    "lock": "Bloquear",
+    "unlock": "Desbloquear",
+    "show": "Mostrar",
+    "hide": "Ocultar"
+  },
+  "undo": {
+    "rename": "Renomear camada",
+    "lock": "Bloquear camada",
+    "unlock": "Desbloquear camada",
+    "hide": "Ocultar camada",
+    "show": "Mostrar camada"
+  },
+  "deleteLayer": "Excluir camada",
+  "empty": "Nenhuma camada ainda. Adicione texto, formas ou imagens pela barra de ferramentas.",
+  "background": "Fundo"
+}

@@ -1,0 +1,69 @@
+{
+  "crop": {
+    "hintPage": "상자나 핸들을 드래그하여 페이지를 자르세요",
+    "hintImage": "상자나 핸들을 드래그하여 이미지를 자르세요",
+    "cancel": "자르기 취소"
+  },
+  "background": {
+    "tooLarge": "한 변이 {{max}}px보다 큰 이미지는 페이지로 사용할 수 없습니다.",
+    "previousLayer": "이전 배경",
+    "undoSet": "배경으로 설정",
+    "errorSet": "배경을 설정할 수 없습니다",
+    "layer": "배경",
+    "undoMakeLayer": "배경을 레이어로 만들기",
+    "errorMakeLayer": "배경을 레이어로 만들 수 없습니다"
+  },
+  "geometry": {
+    "pageSize": "페이지의 각 변은 {{min}}–{{max}}px이어야 합니다.",
+    "failed": "페이지를 변경할 수 없습니다.",
+    "rotateRight": "페이지 오른쪽으로 회전",
+    "rotateLeft": "페이지 왼쪽으로 회전",
+    "resize": "페이지 크기 조정",
+    "cropPage": "페이지 자르기",
+    "cropImage": "이미지 자르기",
+    "cropFailed": "자르기에 실패했습니다"
+  },
+  "select": {
+    "applying": "적용 중…",
+    "selecting": "선택 중…",
+    "refineHint": "Shift+클릭으로 추가, Alt+클릭으로 일부 제외",
+    "hint": "개체를 클릭하거나 드래그하여 상자로 둘러싸세요",
+    "clear": "선택 해제",
+    "close": "매직 선택 닫기",
+    "cut": "잘라내서 레이어로",
+    "copy": "복사해서 레이어로",
+    "failed": "선택에 실패했습니다.",
+    "error": "개체를 선택할 수 없습니다",
+    "analyzing": "이미지를 분석하는 중…",
+    "purpose": "개체 선택",
+    "downloading": "개체 선택 모델을 다운로드하는 중…",
+    "nothingFound": "해당 위치에서 아무것도 찾지 못했습니다. 개체 안쪽을 클릭하거나 드래그하여 상자로 둘러싸세요.",
+    "clickPicture": "이미지를 클릭하여 선택하세요.",
+    "undoCopy": "개체를 레이어로 복사",
+    "undoCut": "개체를 잘라내서 레이어로",
+    "undoRemove": "개체 제거",
+    "pictureChanged": "이미지가 변경되어 선택이 해제되었습니다. 개체를 다시 선택하세요.",
+    "layerName": "개체"
+  },
+  "eraser": {
+    "erasing": "지우는 중…",
+    "hint": "지울 부분을 칠하세요",
+    "close": "지우개 닫기",
+    "size": "크기",
+    "bestTitle": "최상의 결과(고품질 지우개가 설치되어 있으면 사용)",
+    "fastTitle": "즉시 채우기, 단색 배경에 적합",
+    "best": "최상",
+    "fast": "빠름",
+    "undo": "지우기",
+    "error": "지울 수 없습니다",
+    "qualityTip": "팁: 설정에서 고품질 지우개를 설치하면 지운 부분의 배경이 더 깔끔해집니다."
+  },
+  "removeBg": {
+    "working": "배경을 제거하는 중…",
+    "purpose": "배경 제거",
+    "downloading": "배경 제거 모델을 다운로드하는 중…",
+    "noSubject": "남길 뚜렷한 피사체를 찾지 못했습니다.",
+    "layerName": "피사체",
+    "undo": "배경 제거"
+  }
+}

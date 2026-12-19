@@ -1,0 +1,12 @@
+{
+  "errors": {
+    "INVALID_JOB": "Die Aufgabe konnte nicht ausgeführt werden.",
+    "MODEL_MISSING": "Das KI-Modell ist nicht installiert. Laden Sie es in den Einstellungen herunter.",
+    "MODEL_LOAD_FAILED": "Das KI-Modell konnte nicht geladen werden.",
+    "CANCELLED": "Abgebrochen",
+    "NOT_PREPARED": "Das Bild war nicht bereit. Versuchen Sie es erneut.",
+    "WORKER_RESTARTED": "Die KI-Engine wurde neu gestartet. Versuchen Sie es erneut.",
+    "WORKER_UNAVAILABLE": "Die KI-Engine läuft nicht. Starten Sie die App neu.",
+    "INTERNAL": "In der KI-Engine ist ein unerwarteter Fehler aufgetreten."
+  }
+}

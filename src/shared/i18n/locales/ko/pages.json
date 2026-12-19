@@ -1,0 +1,41 @@
+{
+  "navigator": {
+    "label": "페이지",
+    "previous": "이전 페이지 (Page Up)",
+    "next": "다음 페이지 (Page Down)",
+    "position": "{{page}}/{{count}}페이지"
+  },
+  "menu": {
+    "insertAfter": "뒤에 PDF 또는 이미지 삽입",
+    "blankAfter": "뒤에 빈 페이지 추가",
+    "duplicate": "페이지 복제",
+    "moveToStart": "맨 처음으로 이동",
+    "moveUp": "위로 이동",
+    "moveDown": "아래로 이동",
+    "moveToEnd": "맨 끝으로 이동",
+    "rotateLeft": "왼쪽으로 회전",
+    "rotateRight": "오른쪽으로 회전",
+    "delete": "페이지 삭제"
+  },
+  "panel": {
+    "insertTitle": "현재 페이지 뒤에 PDF 페이지나 이미지를 삽입합니다",
+    "insert": "PDF / 이미지 삽입",
+    "blankTitle": "현재 페이지 뒤에 빈 페이지를 추가합니다",
+    "blank": "빈 페이지",
+    "hint": "페이지를 드래그하여 순서를 바꾸세요. 페이지를 마우스 오른쪽 버튼으로 클릭하면 더 많은 옵션이 표시됩니다.",
+    "page": "{{page}}페이지",
+    "actions": "{{page}}페이지 작업"
+  },
+  "undo": {
+    "move": "페이지 이동",
+    "delete": "페이지 삭제",
+    "blank": "빈 페이지 추가",
+    "duplicate": "페이지 복제",
+    "insert_other": "{{count}}페이지 삽입"
+  },
+  "inserted_other": "{{count}}페이지를 삽입했습니다",
+  "errors": {
+    "add": "페이지를 추가할 수 없습니다",
+    "insert": "페이지를 삽입할 수 없습니다"
+  }
+}

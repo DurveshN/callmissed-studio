@@ -22,6 +22,28 @@
   font-size: 13px;
 }
 
+/*
+ * Windows UI fonts for scripts Segoe UI lacks, after it so Latin text keeps Segoe UI. Without them
+ * Chromium may fall back to a monospaced font (MS Gothic spaces Japanese kana apart).
+ */
+:lang(ja) {
+  font-family: 'Segoe UI Variable', 'Segoe UI', 'Yu Gothic UI', 'Meiryo UI', system-ui, sans-serif;
+}
+:lang(ko) {
+  font-family: 'Segoe UI Variable', 'Segoe UI', 'Malgun Gothic', system-ui, sans-serif;
+}
+:lang(zh-CN) {
+  font-family:
+    'Segoe UI Variable', 'Segoe UI', 'Microsoft YaHei UI', 'Microsoft YaHei', system-ui, sans-serif;
+}
+:lang(zh-TW) {
+  font-family:
+    'Segoe UI Variable', 'Segoe UI', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+}
+:lang(hi) {
+  font-family: 'Segoe UI Variable', 'Segoe UI', 'Nirmala UI', system-ui, sans-serif;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #111114;

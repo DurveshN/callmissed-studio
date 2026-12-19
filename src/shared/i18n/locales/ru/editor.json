@@ -1,0 +1,77 @@
+{
+  "tools": {
+    "select": "Выделение",
+    "hand": "Рука",
+    "text": "Текст",
+    "rect": "Прямоугольник",
+    "ellipse": "Эллипс",
+    "line": "Линия",
+    "magic": "Умное выделение — щелкните объект",
+    "erase": "Ластик — закрасьте то, что нужно удалить",
+    "crop": "Обрезка — выбранного изображения или страницы"
+  },
+  "topBar": {
+    "open": "Открыть… (Ctrl+O)",
+    "save": "Сохранить (Ctrl+S)",
+    "export": "Экспорт (Ctrl+E)",
+    "unsaved": "Есть несохраненные изменения",
+    "tools": "Инструменты",
+    "withKey": "{{label}} ({{key}})",
+    "insertImage": "Вставить изображение (I)",
+    "detectText": "Распознать текст (D) — на выбранном изображении или на всей странице",
+    "removeBackground": "Удалить фон — у выбранного изображения или всей страницы",
+    "undo": "Отменить: {{label}} (Ctrl+Z)",
+    "redo": "Вернуть: {{label}} (Ctrl+Y)",
+    "zoomOut": "Уменьшить (Ctrl+-)",
+    "actualSize": "Реальный размер (Ctrl+1)",
+    "zoomIn": "Увеличить (Ctrl+=)",
+    "fit": "По размеру экрана (Ctrl+0)",
+    "settings": "Параметры",
+    "close": "Закрыть документ"
+  },
+  "tabs": {
+    "inspector": "Свойства",
+    "layers": "Слои",
+    "pages": "Страницы",
+    "pagesCount": "Страницы ({{n}})",
+    "ai": "AI",
+    "aiCount": "AI ({{n}})"
+  },
+  "unsaved": {
+    "title": "Несохраненные изменения",
+    "message": "Сначала сохранить изменения в «{{name}}»?",
+    "document": "документ",
+    "discard": "Не сохранять"
+  },
+  "commands": {
+    "openFailed": "Не удалось открыть файл",
+    "recoverFailed": "Не удалось восстановить документ",
+    "saved": "Сохранено",
+    "saveFailed": "Не удалось сохранить проект",
+    "insertImage": "Вставить изображение",
+    "insertImageFailed": "Не удалось вставить изображение",
+    "exported": "Экспортировано",
+    "exportFailed": "Ошибка экспорта",
+    "searchablePurpose": "Поиск по отсканированным страницам",
+    "exportingPdf": "Экспорт PDF…",
+    "preparingPage": "Подготовка страницы {{done}} из {{total}}…",
+    "writingPdf": "Запись PDF…"
+  },
+  "undo": {
+    "addLayer": "Добавление: {{name}}",
+    "deleteLayers_one": "Удаление слоя",
+    "deleteLayers_few": "Удаление слоев: {{count}}",
+    "deleteLayers_many": "Удаление слоев: {{count}}",
+    "deleteLayers_other": "Удаление слоев: {{count}}",
+    "copyName": "{{name}} (копия)",
+    "reorderLayers": "Изменение порядка слоев",
+    "nudge": "Сдвиг",
+    "renameDocument": "Переименование документа"
+  },
+  "arrange": {
+    "front": "На передний план",
+    "forward": "Переместить вперед",
+    "backward": "Переместить назад",
+    "back": "На задний план"
+  }
+}

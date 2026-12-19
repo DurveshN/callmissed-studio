@@ -1,0 +1,148 @@
+{
+  "download": "Herunterladen",
+  "gpuUnavailable": "GPU-Beschleunigung ist auf diesem Gerät nicht verfügbar, daher laufen KI-Funktionen auf der CPU.",
+  "errors": {
+    "status": "Der Status der KI-Modelle konnte nicht gelesen werden",
+    "download": "Der Download konnte nicht gestartet werden",
+    "remove": "Das Modell konnte nicht entfernt werden",
+    "settings": "Die Einstellungen konnten nicht gespeichert werden"
+  },
+  "ensure": {
+    "anyModel": "KI",
+    "title": "„{{name}}“ herunterladen?",
+    "message": "{{purpose}}: Dafür wird das Modell „{{name}}“ benötigt (ca. {{size}}). Es wird einmal heruntergeladen und funktioniert danach offline."
+  },
+  "setup": {
+    "title": "KI-Funktionen einrichten",
+    "text": "CallMissed Studio erkennt Text und Objekte auf Ihrem Computer – es wird nichts hochgeladen. Diese Modelle werden einmal heruntergeladen und funktionieren danach offline. Sie können dies später in den Einstellungen ändern.",
+    "continueInBackground": "Im Hintergrund fortsetzen",
+    "skip": "Jetzt überspringen",
+    "downloadSize": "Herunterladen ({{size}})"
+  },
+  "state": {
+    "missing": "Nicht installiert",
+    "queued": "Wartet…",
+    "downloading": "Wird heruntergeladen",
+    "verifying": "Wird überprüft…",
+    "installed": "Installiert",
+    "error": "Fehlgeschlagen"
+  },
+  "row": {
+    "optional": "Optional",
+    "progress": "Downloadfortschritt",
+    "test": "Testen",
+    "downloadNamed": "{{name}} herunterladen",
+    "removeNamed": "{{name}} entfernen",
+    "deviceGpu": "GPU (DirectML)",
+    "deviceCpu": "CPU",
+    "testOk": "{{name}} funktioniert – in {{ms}} ms auf {{device}} geladen.",
+    "testFailed": "{{name}} konnte nicht geladen werden"
+  },
+  "packs": {
+    "ocr": {
+      "name": "Texterkennung",
+      "description": "Findet und liest Text in Bildern und gescannten Seiten (PaddleOCR PP-OCRv5 mobile)."
+    },
+    "segment": {
+      "name": "Objektauswahl",
+      "description": "Wählt jedes angeklickte Objekt aus (Meta SAM 2.1 tiny, ONNX-Konvertierung von onnx-community)."
+    },
+    "inpaint": {
+      "name": "Hochwertiger Radierer",
+      "description": "Füllt radierte Bereiche realistisch auf (LaMa big, ONNX-Export von Carve). Ohne dieses Modell wird eine schnelle einfache Füllung verwendet."
+    },
+    "remove-bg": {
+      "name": "Hintergrundentfernung",
+      "description": "Stellt das Hauptmotiv eines Fotos frei (BiRefNet lite, ONNX-Konvertierung von onnx-community)."
+    },
+    "ocr-ko": {
+      "name": "Koreanisch",
+      "description": "Liest koreanischen (und englischen) Text (PaddleOCR PP-OCRv5, koreanische Erkennung)."
+    },
+    "ocr-latin": {
+      "name": "Sprachen mit lateinischer Schrift",
+      "description": "Liest Französisch, Deutsch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Türkisch, Vietnamesisch und andere Sprachen mit lateinischer Schrift (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-cyrillic": {
+      "name": "Sprachen mit kyrillischer Schrift",
+      "description": "Liest Russisch, Ukrainisch, Belarussisch, Bulgarisch, Serbisch, Kasachisch, Mongolisch und andere Sprachen mit kyrillischer Schrift (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-devanagari": {
+      "name": "Sprachen mit Devanagari-Schrift",
+      "description": "Liest Hindi, Marathi, Nepali, Sanskrit und andere Sprachen mit Devanagari-Schrift (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-th": {
+      "name": "Thailändisch",
+      "description": "Liest thailändischen (und englischen) Text (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-el": {
+      "name": "Griechisch",
+      "description": "Liest griechischen (und englischen) Text (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-ta": {
+      "name": "Tamil",
+      "description": "Liest tamilischen (und englischen) Text (PaddleOCR PP-OCRv5)."
+    },
+    "ocr-te": {
+      "name": "Telugu",
+      "description": "Liest Telugu-Text (und englischen Text) (PaddleOCR PP-OCRv5)."
+    },
+    "font-sc": {
+      "name": "Chinesische Schriftart (vereinfacht), serifenlos",
+      "description": "Noto Sans SC für Text in vereinfachtem Chinesisch."
+    },
+    "font-sc-serif": {
+      "name": "Chinesische Schriftart (vereinfacht), mit Serifen",
+      "description": "Noto Serif SC für Text in vereinfachtem Chinesisch."
+    },
+    "font-tc": {
+      "name": "Chinesische Schriftart (traditionell), serifenlos",
+      "description": "Noto Sans TC für Text in traditionellem Chinesisch."
+    },
+    "font-jp": {
+      "name": "Japanische Schriftart, serifenlos",
+      "description": "Noto Sans JP für japanischen Text."
+    },
+    "font-kr": {
+      "name": "Koreanische Schriftart, serifenlos",
+      "description": "Noto Sans KR für koreanischen Text."
+    },
+    "font-deva": {
+      "name": "Devanagari-Schriftart (Hindi, Marathi, Nepali)",
+      "description": "Noto Sans Devanagari für Text in Hindi, Marathi, Nepali und Sanskrit."
+    },
+    "font-thai": {
+      "name": "Thailändische Schriftart",
+      "description": "Noto Sans Thai für thailändischen Text."
+    },
+    "font-taml": {
+      "name": "Tamilische Schriftart",
+      "description": "Noto Sans Tamil für tamilischen Text."
+    },
+    "font-telu": {
+      "name": "Telugu-Schriftart",
+      "description": "Noto Sans Telugu für Telugu-Text."
+    }
+  },
+  "languages": {
+    "ocr": "Chinesisch, Englisch, Japanisch",
+    "ocr-ko": "Koreanisch",
+    "ocr-latin": "Französisch, Deutsch, Spanisch und andere Sprachen mit lateinischer Schrift",
+    "ocr-cyrillic": "Russisch, Ukrainisch und andere Sprachen mit kyrillischer Schrift",
+    "ocr-devanagari": "Hindi, Marathi, Nepali, Sanskrit",
+    "ocr-th": "Thailändisch",
+    "ocr-el": "Griechisch",
+    "ocr-ta": "Tamil",
+    "ocr-te": "Telugu"
+  },
+  "groups": {
+    "tool": "Werkzeuge",
+    "ocr-language": "Textsprachen",
+    "font": "Schriftarten für andere Schriftsysteme"
+  },
+  "groupHints": {
+    "tool": "KI-Funktionen, die mit jedem Bild funktionieren.",
+    "ocr-language": "Die Texterkennung liest Chinesisch, Englisch und Japanisch. Fügen Sie eine Sprache hinzu, um weitere zu lesen.",
+    "font": "Schriftarten, die erkannten Text in diesen Schriftsystemen ersetzen und ihn in exportierten PDFs erhalten."
+  }
+}

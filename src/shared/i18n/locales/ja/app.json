@@ -1,0 +1,18 @@
+{
+  "crash": {
+    "text": "作業内容は自動保存されています。再読み込みして続行してください。保存されていない変更は復元できます。",
+    "reload": "再読み込み"
+  },
+  "dropToOpen": "ドロップして開く",
+  "untitled": "無題",
+  "errorWithReason": "{{message}}：{{reason}}",
+  "task": {
+    "busy": "現在の処理が終わるまでお待ちください。"
+  },
+  "color": {
+    "hue": "色相",
+    "hex": "16 進カラー",
+    "eyedropper": "画面から色を取得",
+    "inDocument": "このドキュメントの色"
+  }
+}
