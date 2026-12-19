@@ -4,6 +4,7 @@ import { modelActions, useModelsStore } from '../models/models-store'
 import ui from '../../ui/ui.module.css'
 import { CallMissedSection } from './CallMissedSection'
 import { FontsSection } from './FontsSection'
+import { GeneralSection } from './GeneralSection'
 import styles from './SettingsDialog.module.css'
 
 export function SettingsDialog({ onClose }: { onClose(): void }) {
@@ -27,6 +28,8 @@ export function SettingsDialog({ onClose }: { onClose(): void }) {
         <h2 id="settings-title" className={ui.dialogTitle}>
           Settings
         </h2>
+
+        <GeneralSection />
 
         <section className={styles.section}>
           <h3 className={styles.heading}>AI models</h3>

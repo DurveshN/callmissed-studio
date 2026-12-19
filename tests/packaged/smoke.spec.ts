@@ -18,7 +18,10 @@ test('the installed app opens a picture, recognizes its text and exports a PDF w
   // A throwaway profile (test-only env overrides are ignored by packaged builds; this is Chromium's switch).
   const userData = tempDir('packaged-profile')
   await seedModels(userData, ['ocr'])
-  writeFileSync(join(userData, 'settings.json'), JSON.stringify({ gpu: 'auto', modelSetupDone: true }))
+  writeFileSync(
+    join(userData, 'settings.json'),
+    JSON.stringify({ gpu: 'auto', modelSetupDone: true, uiLanguage: 'en' })
+  )
   const app = await electron.launch({
     executablePath: exe,
     args: [`--user-data-dir=${userData}`, resolve('tests/fixtures/ocr-poster.png')]

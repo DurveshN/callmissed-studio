@@ -21,13 +21,25 @@ export function tempDir(prefix: string): string {
 
 /** Launches the built app with an isolated profile. */
 export async function launchApp(
-  options: { userData?: string; env?: Record<string, string>; modelSetupDone?: boolean } = {}
+  options: {
+    userData?: string
+    env?: Record<string, string>
+    modelSetupDone?: boolean
+    /** null: no language chosen yet, so the first-start language step shows. */
+    uiLanguage?: 'en' | 'zh-CN' | 'zh-TW' | null
+  } = {}
 ): Promise<{ app: ElectronApplication; window: Page }> {
   const userData = options.userData ?? tempDir('profile')
-  // Most tests skip the first-run AI model setup screen.
-  if (options.modelSetupDone ?? true) {
-    writeFileSync(join(userData, 'settings.json'), JSON.stringify({ gpu: 'auto', modelSetupDone: true }))
-  }
+  // Most tests skip the first-run language and AI model setup screens.
+  const uiLanguage = options.uiLanguage === undefined ? 'en' : options.uiLanguage
+  writeFileSync(
+    join(userData, 'settings.json'),
+    JSON.stringify({
+      gpu: 'auto',
+      modelSetupDone: options.modelSetupDone ?? true,
+      ...(uiLanguage ? { uiLanguage } : {})
+    })
+  )
   const app = await electron.launch({
     args: ['.'],
     env: { ...process.env, ...options.env, STUDIO_USER_DATA: userData }

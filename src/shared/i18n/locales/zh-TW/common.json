@@ -1,0 +1,23 @@
+{
+  "continue": "繼續",
+  "cancel": "取消",
+  "close": "關閉",
+  "done": "完成",
+  "ok": "確定",
+  "save": "儲存",
+  "delete": "刪除",
+  "remove": "移除",
+  "retry": "重試",
+  "apply": "套用",
+  "open": "開啟",
+  "rename": "重新命名",
+  "duplicate": "複製",
+  "undo": "復原",
+  "redo": "取消復原",
+  "yes": "是",
+  "no": "否",
+  "dismiss": "關閉",
+  "loading": "正在載入…",
+  "somethingWentWrong": "發生錯誤",
+  "cancelled": "已取消"
+}

@@ -9,6 +9,7 @@ import { startAutosave } from '../features/session/autosave'
 import { SettingsDialog } from '../features/settings/SettingsDialog'
 import { useSettingsUi } from '../features/settings/settings-ui'
 import { StartScreen } from '../features/start/StartScreen'
+import { LanguageScreen } from '../features/start/LanguageScreen'
 import { ContextMenu } from '../ui/ContextMenu'
 import { ConfirmDialog, Toaster } from '../ui/Overlays'
 import { ErrorBoundary } from './ErrorBoundary'
@@ -55,6 +56,7 @@ function useFileDrop(): boolean {
 
 export function App() {
   const hasDocument = useDocumentStore((s) => s.doc !== null)
+  const needsLanguage = useModelsStore((s) => s.loaded && s.settings !== null && !s.settings.uiLanguage)
   const needsModelSetup = useModelsStore((s) => s.loaded && s.settings?.modelSetupDone === false)
   const settingsOpen = useSettingsUi((s) => s.open)
   const dropping = useFileDrop()
@@ -68,7 +70,15 @@ export function App() {
 
   return (
     <ErrorBoundary>
-      {hasDocument ? <EditorScreen /> : needsModelSetup ? <ModelSetupScreen /> : <StartScreen />}
+      {hasDocument ? (
+        <EditorScreen />
+      ) : needsLanguage ? (
+        <LanguageScreen />
+      ) : needsModelSetup ? (
+        <ModelSetupScreen />
+      ) : (
+        <StartScreen />
+      )}
       {settingsOpen && <SettingsDialog onClose={() => useSettingsUi.getState().setOpen(false)} />}
       {dropping && <div className={styles.dropOverlay}>Drop to open</div>}
       <ContextMenu />

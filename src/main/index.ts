@@ -19,6 +19,7 @@ import { FontFiles } from './services/font-files'
 import { registerWindowHandlers } from './ipc/window-handlers'
 import { registerFontHandlers } from './ipc/font-handlers'
 import { FontLibrary } from './services/font-library'
+import { setMainLanguage } from './i18n'
 import { ALL_FONTS } from '@shared/fonts/catalog'
 import { LibraryDb } from './services/library-db'
 import { MlSupervisor } from './services/ml-supervisor'
@@ -76,8 +77,11 @@ if (!app.requestSingleInstanceLock()) {
     mkdirSync(userData, { recursive: true })
 
     const settings = new SettingsStore(join(userData, 'settings.json'))
-    await settings.load()
-    settings.onChange((s) => broadcast('settings:changed', s))
+    setMainLanguage((await settings.load()).uiLanguage)
+    settings.onChange((s) => {
+      setMainLanguage(s.uiLanguage)
+      broadcast('settings:changed', s)
+    })
 
     const db = new LibraryDb(join(userData, 'library.db'))
     library = db

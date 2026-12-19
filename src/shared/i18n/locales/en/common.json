@@ -1,0 +1,23 @@
+{
+  "continue": "Continue",
+  "cancel": "Cancel",
+  "close": "Close",
+  "done": "Done",
+  "ok": "OK",
+  "save": "Save",
+  "delete": "Delete",
+  "remove": "Remove",
+  "retry": "Retry",
+  "apply": "Apply",
+  "open": "Open",
+  "rename": "Rename",
+  "duplicate": "Duplicate",
+  "undo": "Undo",
+  "redo": "Redo",
+  "yes": "Yes",
+  "no": "No",
+  "dismiss": "Dismiss",
+  "loading": "Loading…",
+  "somethingWentWrong": "Something went wrong",
+  "cancelled": "Cancelled"
+}
