@@ -5,6 +5,8 @@ import { isAbsolute, join } from 'node:path'
 import { promisify } from 'node:util'
 import fontkit from '@cantoo/fontkit'
 import { fontByFamily, type FontFile } from '@shared/fonts/catalog'
+import type { DocumentFace } from '@shared/document/model'
+import { StudioError } from '@shared/ipc/result'
 
 /** A font face file for drawing text in a PDF. */
 export interface ResolvedFont {
@@ -133,6 +135,48 @@ export class FontFiles {
       }
     }
     return null
+  }
+}
+
+/**
+ * The face of an added family to draw `weight` / `italic`: same slant first, then a variable face
+ * covering the weight, else the nearest weight. Null when the project carries no face of `family`.
+ */
+export async function resolveAddedFace(
+  faces: readonly DocumentFace[],
+  family: string,
+  weight: number,
+  italic: boolean,
+  read: (assetId: string) => Promise<Uint8Array>
+): Promise<ResolvedFont | null> {
+  const own = faces.filter((f) => f.family === family)
+  const sameSlant = own.filter((f) => f.italic === italic)
+  const pool = sameSlant.length ? sameSlant : own
+  const drawn = (f: DocumentFace) =>
+    Array.isArray(f.weight) ? Math.min(f.weight[1], Math.max(f.weight[0], weight)) : f.weight
+  const face = [...pool].sort((a, b) => Math.abs(drawn(a) - weight) - Math.abs(drawn(b) - weight))[0]
+  if (!face) return null
+  if (!face.embeddable) {
+    throw new StudioError(
+      'INVALID_INPUT',
+      `“${family}” does not allow embedding in PDFs. Choose another font for that text.`
+    )
+  }
+  const bytes = await read(face.assetId)
+  const faceWeight = drawn(face)
+  let variable: ResolvedFont['variable'] = null
+  if (Array.isArray(face.weight)) {
+    const axes = (
+      fontkit.create(bytes as Buffer) as unknown as { variationAxes: Record<string, { default: number }> }
+    ).variationAxes
+    variable = { defaultWeight: axes['wght']?.default ?? faceWeight }
+  }
+  return {
+    bytes,
+    variable,
+    weight: faceWeight,
+    syntheticBold: weight >= BOLD && faceWeight < BOLD,
+    syntheticItalic: italic && !face.italic
   }
 }
 

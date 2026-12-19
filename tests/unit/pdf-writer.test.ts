@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { degrees, PDFDocument, StandardFonts } from '@cantoo/pdf-lib'
+import { degrees, PDFDict, PDFDocument, PDFName, StandardFonts } from '@cantoo/pdf-lib'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { FontFiles } from '../../src/main/services/font-files'
@@ -228,5 +228,70 @@ describe('PDF writer', () => {
 
   it('embeds subset fonts rather than whole font files', () => {
     expect(bytes.byteLength).toBeLessThan(600_000)
+  })
+})
+
+describe('PDF writer with added fonts', () => {
+  const FONT_ASSET = '00000000-0000-4000-8000-0000000000f1'
+  const lato = readFileSync(join(process.cwd(), 'src/renderer/public/fonts/lato/Lato-Regular.ttf'))
+  const plan = (embeddable: boolean): PdfPlan => ({
+    title: 'Added font',
+    images: {},
+    fonts: [
+      {
+        id: 'f'.repeat(64),
+        family: 'My Added Font',
+        weight: 400,
+        italic: false,
+        embeddable,
+        mime: 'font/ttf',
+        assetId: FONT_ASSET
+      }
+    ],
+    pages: [
+      {
+        width: 400,
+        height: 200,
+        unit: 0.75,
+        base: { kind: 'new' },
+        background: null,
+        patches: [],
+        layers: [
+          text({ family: 'My Added Font', lines: [{ text: 'From an added font', width: 200 }] }),
+          text({ y: 100, family: 'My Added Font', lines: [{ text: 'Same font again', width: 200 }] })
+        ],
+        ocr: []
+      }
+    ]
+  })
+  const readAsset = async (id: string) => {
+    if (id !== FONT_ASSET) throw new Error(`unexpected asset ${id}`)
+    return new Uint8Array(lato)
+  }
+
+  /** BaseFont names of the PDF's top-level fonts (a Type0 font's descendant is not counted). */
+  async function fontNames(pdf: Uint8Array): Promise<string[]> {
+    const doc = await PDFDocument.load(pdf)
+    const names: string[] = []
+    for (const [, object] of doc.context.enumerateIndirectObjects()) {
+      if (!(object instanceof PDFDict)) continue
+      if (object.get(PDFName.of('Type'))?.toString() !== '/Font') continue
+      if (object.get(PDFName.of('Subtype'))?.toString() === '/CIDFontType2') continue
+      const base = object.get(PDFName.of('BaseFont'))
+      if (base) names.push(base.toString())
+    }
+    return names
+  }
+
+  it('embeds the project font once and writes its text', async () => {
+    const pdf = await writePdf(plan(true), { readAsset, fonts })
+    expect((await read(pdf))[0]?.text).toContain('From an added font')
+    const lato = (await fontNames(pdf)).filter((n) => n.includes('Lato'))
+    // Both layers share one embedded font.
+    expect(lato).toHaveLength(1)
+  })
+
+  it('refuses a font whose licence forbids embedding', async () => {
+    await expect(writePdf(plan(false), { readAsset, fonts })).rejects.toThrow(/does not allow embedding/)
   })
 })

@@ -142,5 +142,5 @@ export async function buildPdfPlan(doc: StudioDocument, options: PlanOptions): P
     pages.push(await pagePlan(doc, page, images, options))
     options.progress?.(i + 1, chosen.length)
   }
-  return { title: doc.name, pages, images: images.extra }
+  return { title: doc.name, pages, images: images.extra, fonts: doc.fonts ?? [] }
 }

@@ -21,7 +21,7 @@ import {
   type PDFPage
 } from '@cantoo/pdf-lib'
 import type { PdfLayer, PdfOcrLine, PdfPage, PdfPlan, PdfText } from '@shared/pdf/plan'
-import type { FontFiles, ResolvedFont } from './font-files'
+import { resolveAddedFace, type FontFiles, type ResolvedFont } from './font-files'
 
 export interface WriterDeps {
   /** Bytes of a workspace asset (PNG or JPEG pictures, and the PDFs pages are copied from). */
@@ -224,6 +224,7 @@ class Writer {
   private readonly images = new Map<string, Promise<PDFImage>>()
   private readonly fonts = new Map<Uint8Array, Map<string, Promise<PDFFont>>>()
   private readonly instances = new Map<string, Fontkit>()
+  private readonly fontAssets = new Map<string, Promise<Uint8Array>>()
 
   constructor(
     readonly doc: PDFDocument,
@@ -245,8 +246,19 @@ class Writer {
     return pending
   }
 
+  /** Bytes of an added font's asset, read once (embedded fonts are cached by these bytes). */
+  private addedBytes(assetId: string): Promise<Uint8Array> {
+    let pending = this.fontAssets.get(assetId)
+    if (!pending) {
+      pending = this.deps.readAsset(assetId)
+      this.fontAssets.set(assetId, pending)
+    }
+    return pending
+  }
+
   async face(family: string, weight: number, italic: boolean): Promise<ResolvedFont> {
     const face =
+      (await resolveAddedFace(this.plan.fonts ?? [], family, weight, italic, (id) => this.addedBytes(id))) ??
       (await this.deps.fonts.resolve(family, weight, italic)) ??
       (await this.deps.fonts.resolve(FALLBACK_FAMILY, weight, italic))
     if (!face) throw new Error(`No font available for "${family}"`)

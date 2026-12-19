@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { Color, Id } from '../document/model'
+import { Color, DocumentFace, Id } from '../document/model'
 
 /**
  * What the renderer hands the PDF writer (main): every page with its geometry in PDF points, the
@@ -93,6 +93,8 @@ export const PdfPlan = z.object({
   pages: z.array(PdfPage).min(1),
   /** PNG or JPEG pictures supplied by the renderer (adjusted or converted), by id; others are workspace assets. */
   images: z.record(Id, Bytes),
+  /** Added font faces the project carries (their files are workspace assets). Optional for older callers. */
+  fonts: z.array(DocumentFace).max(500).optional(),
   title: z.string().max(260)
 })
 
