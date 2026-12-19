@@ -30,5 +30,7 @@ export type LibraryFace = z.infer<typeof LibraryFace>
 
 /** Whether a face can draw `weight` (variable faces cover their whole range). */
 export function faceCovers(face: Pick<AddedFace, 'weight'>, weight: number): boolean {
-  return Array.isArray(face.weight) ? face.weight[0] <= weight && weight <= face.weight[1] : face.weight === weight
+  return Array.isArray(face.weight)
+    ? face.weight[0] <= weight && weight <= face.weight[1]
+    : face.weight === weight
 }

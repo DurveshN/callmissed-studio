@@ -1,5 +1,6 @@
 import { BrowserWindow, dialog, type FileFilter } from 'electron'
 import { IMAGE_EXTENSIONS, OPENABLE_EXTENSIONS } from '@shared/file-types'
+import { FONT_EXTENSIONS } from '@shared/fonts/added'
 import { PROJECT_EXTENSION } from '@shared/project/format'
 
 function parent(): BrowserWindow | undefined {
@@ -36,6 +37,7 @@ export const dialogs = {
       { name: 'PDF', extensions: ['pdf'] }
     ]),
   pickImage: () => pickOne([{ name: 'Images', extensions: [...IMAGE_EXTENSIONS] }]),
+  pickFont: () => pickOne([{ name: 'Fonts', extensions: [...FONT_EXTENSIONS] }]),
   pickPages: () =>
     pickMany([
       { name: 'PDFs and images', extensions: ['pdf', ...IMAGE_EXTENSIONS] },

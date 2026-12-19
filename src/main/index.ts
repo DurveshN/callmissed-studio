@@ -17,6 +17,9 @@ import { SecretStore } from './services/secret-store'
 import { registerProjectHandlers } from './ipc/project-handlers'
 import { FontFiles } from './services/font-files'
 import { registerWindowHandlers } from './ipc/window-handlers'
+import { registerFontHandlers } from './ipc/font-handlers'
+import { FontLibrary } from './services/font-library'
+import { ALL_FONTS } from '@shared/fonts/catalog'
 import { LibraryDb } from './services/library-db'
 import { MlSupervisor } from './services/ml-supervisor'
 import { ModelManager } from './services/model-manager'
@@ -132,6 +135,11 @@ if (!app.requestSingleInstanceLock()) {
       new FontFiles([join(__dirname, '../renderer'), join(app.getAppPath(), 'src', 'renderer', 'public')])
     )
     registerWindowHandlers()
+    registerFontHandlers(
+      new FontLibrary(join(userData, 'fonts'), (family) =>
+        ALL_FONTS.some((f) => f.family.toLowerCase() === family.toLowerCase())
+      )
+    )
     registerMlHandlers(models, supervisor, settings)
 
     const window = createMainWindow()

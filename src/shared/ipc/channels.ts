@@ -38,7 +38,11 @@ export const CHANNELS = [
   'ai:cancel',
   'ai:usage',
   'ai:history',
-  'ai:import'
+  'ai:import',
+  'fonts:list',
+  'fonts:add',
+  'fonts:remove',
+  'fonts:read'
 ] as const
 
 export type Channel = (typeof CHANNELS)[number]

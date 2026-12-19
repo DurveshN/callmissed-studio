@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { AssetMeta, Id, StudioDocument } from '../document/model'
 import { History } from '../document/history'
 import { PdfPlan } from '../pdf/plan'
+import { FaceId, LibraryFace } from '../fonts/added'
 import { AI_SIZES, MAX_IMAGES, MAX_PROMPT, PLAN_TIERS } from '../ai/models'
 import { ModelId, ModelStatus } from '../ml/models'
 import { Settings, SettingsPatch } from '../settings'
@@ -288,6 +289,24 @@ export const contracts = {
   'settings:update': {
     request: SettingsPatch,
     response: Settings
+  },
+  /** The user's added fonts (font library). */
+  'fonts:list': {
+    request: z.undefined(),
+    response: z.array(LibraryFace)
+  },
+  /** Asks for a font file and adds it to the library; null when the dialog is cancelled. */
+  'fonts:add': {
+    request: z.undefined(),
+    response: LibraryFace.nullable()
+  },
+  'fonts:remove': {
+    request: z.object({ id: FaceId }),
+    response: z.undefined()
+  },
+  'fonts:read': {
+    request: z.object({ id: FaceId }),
+    response: Bytes
   }
 } as const satisfies Record<Channel, Contract>
 
