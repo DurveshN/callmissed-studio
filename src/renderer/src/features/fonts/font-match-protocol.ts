@@ -1,3 +1,5 @@
+import type { Script } from '@shared/fonts/scripts'
+
 /** Line height of text layers created from detected text (the matcher positions ink for it). */
 export const TEXT_LINE_HEIGHT = 1.2
 
@@ -35,6 +37,8 @@ export interface WorkerFace {
   weight: number | [number, number]
   italic: boolean
   bytes: Uint8Array
+  /** Font pack faces are for these scripts; added fonts have none (matched by coverage). */
+  scripts?: Script[]
 }
 
 export type FontWorkerMessage =

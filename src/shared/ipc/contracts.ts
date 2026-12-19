@@ -307,6 +307,23 @@ export const contracts = {
   'fonts:read': {
     request: z.object({ id: FaceId }),
     response: Bytes
+  },
+  /** Faces of the installed font packs. */
+  'fonts:packs': {
+    request: z.undefined(),
+    response: z.array(
+      z.object({
+        pack: ModelId,
+        file: z.string(),
+        family: z.string(),
+        weight: z.tuple([z.number(), z.number()]),
+        scripts: z.array(z.string())
+      })
+    )
+  },
+  'fonts:read-pack': {
+    request: z.object({ pack: ModelId, file: z.string().max(200) }),
+    response: Bytes
   }
 } as const satisfies Record<Channel, Contract>
 

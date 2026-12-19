@@ -60,14 +60,40 @@ export class FontFiles {
     /** Folders that may hold the renderer's public files (the bundled fonts). */
     private readonly bundledDirs: string[],
     private readonly fontsDir = join(process.env['WINDIR'] ?? 'C:\\Windows', 'Fonts'),
-    private readonly listFonts: (fontsDir: string) => Promise<Map<string, string>> = readRegistryFonts
+    private readonly listFonts: (fontsDir: string) => Promise<Map<string, string>> = readRegistryFonts,
+    /** Faces of installed font packs (absolute paths). */
+    private readonly packFaces: () => { family: string; path: string; weight: [number, number] }[] = () => []
   ) {}
 
   /** The face to draw `family` at `weight` (italic if asked), or null when the family isn't available. */
   async resolve(family: string, weight: number, italic: boolean): Promise<ResolvedFont | null> {
     const known = fontByFamily(family)
     if (known?.source === 'bundled') return this.bundled(known.files, weight, italic)
+    const pack = this.packFaces().find((f) => f.family === family)
+    if (pack) return this.pack(pack.path, pack.weight, weight, italic)
     return this.system(family, weight, italic)
+  }
+
+  /** A font pack face (variable over its weight range; pack fonts have no italics). */
+  private async pack(
+    path: string,
+    range: [number, number],
+    weight: number,
+    italic: boolean
+  ): Promise<ResolvedFont | null> {
+    if (!existsSync(path)) return null
+    const bytes = await this.read(path)
+    const drawn = Math.min(range[1], Math.max(range[0], weight))
+    const axes = (
+      fontkit.create(bytes as Buffer) as unknown as { variationAxes: Record<string, { default: number }> }
+    ).variationAxes
+    return {
+      bytes,
+      variable: axes['wght'] ? { defaultWeight: axes['wght'].default } : null,
+      weight: drawn,
+      syntheticBold: weight >= BOLD && drawn < BOLD,
+      syntheticItalic: italic
+    }
   }
 
   private read(path: string): Promise<Uint8Array> {

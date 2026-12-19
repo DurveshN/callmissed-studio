@@ -44,6 +44,7 @@ function parseColor(hex: string): { color: Color; alpha: number } {
 
 type Fontkit = {
   unitsPerEm: number
+  hasGlyphForCodePoint(codePoint: number): boolean
   getVariation(settings: Record<string, number>): Fontkit
   layout(text: string): {
     glyphs: { path: { commands: { command: string; args: number[] }[] } }[]
@@ -153,50 +154,77 @@ class PageWriter {
     })
   }
 
-  /** A text layer as laid out on screen: real text in an embedded font, or exact outlines plus invisible text. */
+  /**
+   * A text layer as laid out on screen: real text in an embedded font, or exact outlines plus invisible
+   * text. Characters the family lacks are drawn with its fallbacks, as on screen, one run per face.
+   */
   private async text(layer: PdfText): Promise<void> {
-    const face = await this.writer.face(layer.family, layer.weight, layer.italic)
-    const font = await this.writer.font(face)
+    const faces = await this.writer.faceStack(
+      [layer.family, ...(layer.fallbacks ?? [])],
+      layer.weight,
+      layer.italic
+    )
     const { color, alpha } = parseColor(layer.color)
     const opacity = layer.opacity * alpha
-    // A variable font embeds as its default instance; any other weight is drawn from its outlines.
-    const outlines = face.variable !== null && face.variable.defaultWeight !== layer.weight
-    const skew = face.syntheticItalic ? SYNTHETIC_ITALIC_DEG : 0
-    layer.lines.forEach((line, i) => {
-      if (!line.text) return
+    for (const [i, line] of layer.lines.entries()) {
+      if (!line.text) continue
       const y = -(layer.baseline + i * layer.lineAdvance)
-      const x =
+      let x =
         layer.align === 'left'
           ? 0
           : layer.align === 'center'
             ? (layer.width - line.width) / 2
             : layer.width - line.width
-      const options = { x, y, size: layer.fontSize, font, xSkew: degrees(skew) }
-      if (outlines) {
-        const shapes = this.writer.outlines(face, layer.weight, line.text, layer.fontSize, skew)
-        if (shapes) this.page.drawSvgPath(shapes, { x, y, color, opacity, borderWidth: 0 })
-        // Invisible text on top keeps the line searchable and copyable.
-        this.page.drawText(line.text, { ...options, renderMode: TextRenderingMode.Invisible })
-        return
+      for (const run of this.writer.runs(line.text, faces)) {
+        x += await this.run(run.text, run.face, layer, x, y, color, opacity)
       }
-      this.page.drawText(line.text, {
-        ...options,
-        color,
-        opacity,
-        ...(face.syntheticBold
-          ? {
-              renderMode: TextRenderingMode.FillAndOutline,
-              strokeColor: color,
-              strokeWidth: layer.fontSize * SYNTHETIC_BOLD
-            }
-          : {})
-      })
+    }
+  }
+
+  /** Draws `text` in one face at (x, y); returns its advance. */
+  private async run(
+    text: string,
+    face: ResolvedFont,
+    layer: PdfText,
+    x: number,
+    y: number,
+    color: Color,
+    opacity: number
+  ): Promise<number> {
+    const font = await this.writer.font(face)
+    // A variable font embeds as its default instance; any other weight is drawn from its outlines.
+    const outlines = face.variable !== null && face.variable.defaultWeight !== face.weight
+    const skew = face.syntheticItalic ? SYNTHETIC_ITALIC_DEG : 0
+    const options = { x, y, size: layer.fontSize, font, xSkew: degrees(skew) }
+    if (outlines) {
+      const shape = this.writer.outlines(face, face.weight, text, layer.fontSize, skew)
+      if (shape.path) this.page.drawSvgPath(shape.path, { x, y, color, opacity, borderWidth: 0 })
+      // Invisible text on top keeps the line searchable and copyable.
+      this.page.drawText(text, { ...options, renderMode: TextRenderingMode.Invisible })
+      return shape.advance
+    }
+    this.page.drawText(text, {
+      ...options,
+      color,
+      opacity,
+      ...(face.syntheticBold
+        ? {
+            renderMode: TextRenderingMode.FillAndOutline,
+            strokeColor: color,
+            strokeWidth: layer.fontSize * SYNTHETIC_BOLD
+          }
+        : {})
     })
+    return font.widthOfTextAtSize(text, layer.fontSize)
   }
 
   /** Recognized text of a scanned page: invisible, stretched over its line so selection matches the scan. */
   private async ocrLine(line: PdfOcrLine): Promise<void> {
-    const font = await this.writer.font(await this.writer.face(FALLBACK_FAMILY, 400, false))
+    // One face for the whole line (invisible text is squeezed to the line as a single run): the first
+    // of the script's fonts that has every character, else the last resort.
+    const faces = await this.writer.faceStack([...(line.fallbacks ?? []), FALLBACK_FAMILY], 400, false)
+    const face = faces.find((f) => this.writer.covers(f, line.text)) ?? (faces.at(-1) as ResolvedFont)
+    const font = await this.writer.font(face)
     const r = (line.angle * Math.PI) / 180
     // Top-left corner of the rotated line box.
     const x = line.cx - (line.width / 2) * Math.cos(r) + (line.height / 2) * Math.sin(r)
@@ -256,13 +284,61 @@ class Writer {
     return pending
   }
 
-  async face(family: string, weight: number, italic: boolean): Promise<ResolvedFont> {
-    const face =
-      (await resolveAddedFace(this.plan.fonts ?? [], family, weight, italic, (id) => this.addedBytes(id))) ??
-      (await this.deps.fonts.resolve(family, weight, italic)) ??
-      (await this.deps.fonts.resolve(FALLBACK_FAMILY, weight, italic))
-    if (!face) throw new Error(`No font available for "${family}"`)
-    return face
+  /**
+   * The faces of `families` that are available, first to last, ending with the last-resort font, so a
+   * stack always has at least one face.
+   */
+  async faceStack(families: string[], weight: number, italic: boolean): Promise<ResolvedFont[]> {
+    const faces: ResolvedFont[] = []
+    for (const family of [...new Set([...families, FALLBACK_FAMILY])]) {
+      const face =
+        (await resolveAddedFace(this.plan.fonts ?? [], family, weight, italic, (id) =>
+          this.addedBytes(id)
+        )) ?? (await this.deps.fonts.resolve(family, weight, italic))
+      if (face && !faces.some((f) => f.bytes === face.bytes && f.postscriptName === face.postscriptName))
+        faces.push(face)
+    }
+    if (faces.length === 0) throw new Error(`No font available for "${families[0] ?? ''}"`)
+    return faces
+  }
+
+  /** fontkit view of a face (for glyph coverage), parsed once. */
+  private parsed(face: ResolvedFont): Fontkit {
+    const key = `cover:${face.bytes.byteLength}:${face.bytes[100]}:${face.postscriptName ?? ''}`
+    let font = this.instances.get(key)
+    if (!font) {
+      // A collection (.ttc) is opened at the named face.
+      font = (face.postscriptName
+        ? fontkit.create(face.bytes as Buffer, face.postscriptName)
+        : fontkit.create(face.bytes as Buffer)) as unknown as Fontkit
+      this.instances.set(key, font)
+    }
+    return font
+  }
+
+  /** Whether `face` has a glyph for every character of `text` (spaces aside). */
+  covers(face: ResolvedFont, text: string): boolean {
+    const font = this.parsed(face)
+    return [...text].every((ch) => /\s/.test(ch) || font.hasGlyphForCodePoint(ch.codePointAt(0) as number))
+  }
+
+  /**
+   * Splits `text` into runs by face: each character takes the first face that has it (spaces and
+   * marks stay with the run they are in); characters no face has stay with the first face.
+   */
+  runs(text: string, faces: ResolvedFont[]): { text: string; face: ResolvedFont }[] {
+    const runs: { text: string; face: ResolvedFont }[] = []
+    for (const ch of text) {
+      const last = runs.at(-1)
+      const code = ch.codePointAt(0) as number
+      const keep = last && (/[\s\p{M}]/u.test(ch) || this.parsed(last.face).hasGlyphForCodePoint(code))
+      const face = keep
+        ? last.face
+        : (faces.find((f) => this.parsed(f).hasGlyphForCodePoint(code)) ?? (faces[0] as ResolvedFont))
+      if (last && last.face === face) last.text += ch
+      else runs.push({ text: ch, face })
+    }
+    return runs
   }
 
   font(face: ResolvedFont): Promise<PDFFont> {
@@ -281,7 +357,13 @@ class Writer {
   }
 
   /** SVG path (y down, origin at the baseline start) of `text` in a variable font at `weight`. */
-  outlines(face: ResolvedFont, weight: number, text: string, size: number, skewDeg: number): string | null {
+  outlines(
+    face: ResolvedFont,
+    weight: number,
+    text: string,
+    size: number,
+    skewDeg: number
+  ): { path: string | null; advance: number } {
     const key = `${face.bytes.byteLength}:${face.bytes[100]}:${weight}`
     let font = this.instances.get(key)
     if (!font) {
@@ -313,7 +395,7 @@ class Writer {
       }
       pen += position.xAdvance
     })
-    return parts.length ? parts.join('') : null
+    return { path: parts.length ? parts.join('') : null, advance: pen * s }
   }
 }
 

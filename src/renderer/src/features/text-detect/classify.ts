@@ -1,5 +1,6 @@
 import type { FontMatchResult } from '../fonts/font-match-protocol'
 import { fontByFamily } from '../fonts/catalog'
+import { lineScript } from '@shared/fonts/scripts'
 
 /**
  * Below this recognition confidence a line is treated as handwriting or a mark. Printed text in phone
@@ -15,8 +16,10 @@ const CERTAIN = 0.95
  * Whether a detected line looks handwritten (or is otherwise not reproducible as typed text).
  * Such lines are skipped by "Convert all": a signature typed in a font is not a signature.
  */
-export function looksHandwritten(confidence: number, match: FontMatchResult | null): boolean {
+export function looksHandwritten(confidence: number, match: FontMatchResult | null, text = ''): boolean {
   if (confidence < MIN_PRINTED_CONFIDENCE) return true
+  // Few fonts exist to compare other scripts against, so a poor fit says little there.
+  if (lineScript(text) !== 'Latn') return false
   if (match && fontByFamily(match.family)?.category === 'handwriting') return true
   return (!match || match.score < NO_FONT_FITS) && confidence < CERTAIN
 }

@@ -102,7 +102,7 @@ export async function detectText(): Promise<void> {
       ...(native?.lines ?? []),
       ...detected.map((line, i) => ({
         ...line,
-        handwriting: looksHandwritten(line.confidence, fonts[i] ?? null)
+        handwriting: looksHandwritten(line.confidence, fonts[i] ?? null, line.text)
       }))
     ]
     useDetectStore.setState({

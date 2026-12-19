@@ -4,7 +4,8 @@
     "label": "Font",
     "included": "Included fonts",
     "windows": "Windows fonts",
-    "added": "Added fonts"
+    "added": "Added fonts",
+    "packs": "Language fonts"
   },
   "errors": {
     "add": "Could not add the font",

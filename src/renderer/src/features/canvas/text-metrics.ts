@@ -1,5 +1,13 @@
+import { cssFontStack, fontStack } from '@shared/fonts/scripts'
 import Konva from 'konva'
 import type { TextLayer } from '@shared/document/model'
+
+/**
+ * The CSS font-family a text layer is drawn with: its family, then fonts for the other scripts in its
+ * text, the same stack the PDF export uses for characters the family lacks.
+ */
+export const layerFontStack = (layer: Pick<TextLayer, 'fontFamily' | 'text'>, text = layer.text): string =>
+  cssFontStack(fontStack(layer.fontFamily, text))
 
 /** Konva font style string from weight + italic, e.g. "italic 700". */
 export function fontStyle(layer: Pick<TextLayer, 'fontWeight' | 'italic'>): string {
@@ -14,7 +22,7 @@ export function measureTextHeight(layer: TextLayer): number {
   probe.setAttrs({
     text: layer.text || ' ',
     width: layer.width,
-    fontFamily: layer.fontFamily,
+    fontFamily: layerFontStack(layer),
     fontSize: layer.fontSize,
     fontStyle: fontStyle(layer),
     lineHeight: layer.lineHeight,
@@ -39,7 +47,7 @@ export function textLayout(layer: TextLayer): {
   probe.setAttrs({
     text: layer.text,
     width: layer.width,
-    fontFamily: layer.fontFamily,
+    fontFamily: layerFontStack(layer),
     fontSize: layer.fontSize,
     fontStyle: fontStyle(layer),
     lineHeight: layer.lineHeight,
@@ -54,7 +62,7 @@ export function textLayout(layer: TextLayer): {
   const lineAdvance = layer.fontSize * layer.lineHeight
   let half = layer.fontSize * 0.4
   if (metricsCtx) {
-    metricsCtx.font = `${fontStyle(layer)} ${layer.fontSize}px "${layer.fontFamily}"`
+    metricsCtx.font = `${fontStyle(layer)} ${layer.fontSize}px ${layerFontStack(layer)}`
     const m = metricsCtx.measureText('M')
     half = (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2
   }

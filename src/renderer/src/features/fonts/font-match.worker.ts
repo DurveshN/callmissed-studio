@@ -1,6 +1,7 @@
 /// <reference lib="webworker" />
 import { ALL_FONTS, availableWeights, type FontFamily } from './catalog'
 import { loadBundledFonts } from './load-fonts'
+import { lineScript } from '@shared/fonts/scripts'
 import {
   TEXT_LINE_HEIGHT as LINE_HEIGHT,
   type FontCandidate,
@@ -23,6 +24,19 @@ function context(width: number, height: number): OffscreenCanvasRenderingContext
   })
   if (!ctx) throw new Error('Canvas 2D unavailable in worker')
   return ctx
+}
+
+/**
+ * Whether `family` draws every character of `text` itself: with a monospace and a serif fallback the
+ * text measures the same only when no character falls back.
+ */
+function covers(family: string, text: string): boolean {
+  const ctx = context(8, 8)
+  const width = (fallback: string) => {
+    ctx.font = `72px "${family}", ${fallback}`
+    return ctx.measureText(text).width
+  }
+  return width('monospace') === width('serif')
 }
 
 /** System fonts that are not installed render with a fallback; detect that by comparing widths. */
@@ -226,7 +240,10 @@ function match(req: FontMatchRequest): FontMatchResult | null {
   type Scored = { family: string; weight: number; fontSize: number; score: number }
   const perLayout: Scored[][] = layouts.map(() => [])
   const hasLowercase = /\p{Ll}/u.test(req.text)
-  for (const font of usable) {
+  // Latin lines keep the Latin candidates; other scripts try every font that draws all their characters.
+  const latin = lineScript(req.text) === 'Latn'
+  const candidates = usable.filter((font) => (latin ? !font.scripts : covers(font.family, req.text)))
+  for (const font of candidates) {
     if (font.capsOnly && hasLowercase) continue
     for (const weight of candidateWeights(font)) {
       const css = (size: number) => `${weight} ${size}px "${font.family}"`
@@ -271,16 +288,30 @@ async function addFace(face: WorkerFace): Promise<void> {
   // The matcher only tries upright text; italic faces are registered but not candidates.
   if (face.italic) return
   const file = { path: '', weight: face.weight }
-  const existing = usable.find((f) => f.source === 'added' && f.family === face.family)
+  const source = face.scripts ? 'pack' : 'added'
+  const existing = usable.find((f) => f.source === source && f.family === face.family)
   if (existing) existing.files.push(file)
-  else usable = [...usable, { family: face.family, category: 'sans', source: 'added', files: [file] }]
+  else
+    usable = [
+      ...usable,
+      {
+        family: face.family,
+        category: 'sans',
+        source,
+        files: [file],
+        ...(face.scripts ? { scripts: face.scripts } : {})
+      }
+    ]
 }
 
 scope.onmessage = (event: MessageEvent<FontWorkerMessage>) => {
   const msg = event.data
   if (msg.type === 'init') {
     ready = loadBundledFonts(scope, msg.baseUrl).then(() => {
-      usable = [...ALL_FONTS.filter(installed), ...usable.filter((f) => f.source === 'added')]
+      usable = [
+        ...ALL_FONTS.filter(installed),
+        ...usable.filter((f) => f.source === 'added' || f.source === 'pack')
+      ]
     })
     return
   }

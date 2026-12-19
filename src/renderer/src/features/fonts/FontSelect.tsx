@@ -22,6 +22,7 @@ export function FontSelect({
 }) {
   const { t } = useTranslation()
   const library = useAddedFonts((s) => s.library)
+  const packFamilies = useAddedFonts((s) => s.packFamilies)
   const documentFaces = useDocumentStore((s) => s.doc?.fonts)
   const added = addedFamilies(library, documentFaces)
 
@@ -43,7 +44,9 @@ export function FontSelect({
       value={value}
       onChange={(e) => choose(e.target.value)}
     >
-      {!fontByFamily(value) && !added.includes(value) && <option value={value}>{value}</option>}
+      {!fontByFamily(value) && !added.includes(value) && !packFamilies.includes(value) && (
+        <option value={value}>{value}</option>
+      )}
       <optgroup label={t('fonts.picker.included')}>
         {ALL_FONTS.filter((f) => f.source === 'bundled').map((f) => (
           <option key={f.family} value={f.family} style={{ fontFamily: f.family }}>
@@ -58,6 +61,15 @@ export function FontSelect({
           </option>
         ))}
       </optgroup>
+      {packFamilies.length > 0 && (
+        <optgroup label={t('fonts.picker.packs')}>
+          {packFamilies.map((family) => (
+            <option key={family} value={family} style={{ fontFamily: `"${family}"` }}>
+              {family}
+            </option>
+          ))}
+        </optgroup>
+      )}
       {added.length > 0 && (
         <optgroup label={t('fonts.picker.added')}>
           {added.map((family) => (

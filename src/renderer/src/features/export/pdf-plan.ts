@@ -9,6 +9,7 @@ import { textLayout } from '../canvas/text-metrics'
 import { MlError, runJob } from '../ml/ml-client'
 import { encodePng, snapshot } from '../raster/raster-target'
 import { installedOcrPackFor } from '../text-detect/ocr-language'
+import { fontStack, LAST_RESORT_FONT } from '@shared/fonts/scripts'
 
 export interface PlanOptions {
   /** Add invisible recognized text to pages that show no real text (scans, photos). */
@@ -82,7 +83,9 @@ async function layerPlan(layer: Layer, images: Images): Promise<PdfLayer> {
     color: layer.color,
     fontSize: layer.fontSize,
     align: layer.align,
-    ...textLayout(layer)
+    ...textLayout(layer),
+    // The same stack the canvas draws with, so characters the family lacks look the same in the PDF.
+    fallbacks: fontStack(layer.fontFamily, layer.text).slice(1)
   }
 }
 
@@ -95,7 +98,11 @@ async function recognize(doc: StudioDocument, page: Page, signal?: AbortSignal):
     { width, height, pixels: new Uint8Array(data.buffer.slice(0)), pack: installedOcrPackFor(doc) },
     signal ? { signal } : {}
   )
-  return result.lines.map((line) => ({ text: line.text, ...line.rect }))
+  return result.lines.map((line) => ({
+    text: line.text,
+    ...line.rect,
+    fallbacks: fontStack(LAST_RESORT_FONT, line.text).slice(1)
+  }))
 }
 
 async function pagePlan(

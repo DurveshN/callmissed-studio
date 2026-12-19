@@ -5,6 +5,7 @@ import { deleteLayers, updateLayer } from '../document/layer-ops'
 import { useToolStore } from '../tools/tool-store'
 import { useViewportStore } from './viewport-store'
 import styles from './CanvasView.module.css'
+import { layerFontStack } from './text-metrics'
 
 interface Props {
   layer: TextLayer
@@ -61,7 +62,7 @@ export function TextEditor({ layer }: Props) {
         top: y + layer.y * scale,
         width: layer.width * scale,
         transform: `rotate(${layer.rotation}deg)`,
-        fontFamily: layer.fontFamily,
+        fontFamily: layerFontStack(layer, value),
         fontSize: layer.fontSize * scale,
         fontWeight: layer.fontWeight,
         fontStyle: layer.italic ? 'italic' : 'normal',

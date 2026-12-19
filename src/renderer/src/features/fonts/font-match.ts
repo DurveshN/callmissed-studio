@@ -26,7 +26,13 @@ function getWorker(): Worker {
   onFaceLoaded(({ face, bytes }) =>
     worker?.postMessage({
       type: 'add-face',
-      face: { family: face.family, weight: face.weight, italic: face.italic, bytes }
+      face: {
+        family: face.family,
+        weight: face.weight,
+        italic: face.italic,
+        bytes,
+        ...(face.scripts ? { scripts: face.scripts } : {})
+      }
     } satisfies FontWorkerMessage)
   )
   return worker

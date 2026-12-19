@@ -4,7 +4,8 @@
     "label": "字型",
     "included": "內建字型",
     "windows": "Windows 字型",
-    "added": "已新增的字型"
+    "added": "已新增的字型",
+    "packs": "語言字型"
   },
   "errors": {
     "add": "無法新增字型",

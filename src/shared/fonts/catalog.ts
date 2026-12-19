@@ -1,3 +1,5 @@
+import type { Script } from './scripts'
+
 export type FontCategory = 'sans' | 'serif' | 'mono' | 'display' | 'handwriting'
 
 export interface FontFile {
@@ -10,8 +12,13 @@ export interface FontFile {
 export interface FontFamily {
   family: string
   category: FontCategory
-  /** Bundled (OFL, always available), a font that ships with Windows 10/11, or a font the user added. */
-  source: 'bundled' | 'system' | 'added'
+  /**
+   * Bundled (OFL, always available), a font that ships with Windows 10/11, a font the user added, or a
+   * font from a downloaded font pack.
+   */
+  source: 'bundled' | 'system' | 'added' | 'pack'
+  /** Non-Latin scripts the family is for (absent: Latin text); matching uses it to pick candidates. */
+  scripts?: Script[]
   /** Has no lowercase letters (lowercase input renders as capitals), so it can't match mixed-case text. */
   capsOnly?: boolean
   files: FontFile[]
@@ -63,11 +70,12 @@ export const BUNDLED_FONTS: FontFamily[] = [
   bundled('Caveat', 'handwriting', [{ path: 'fonts/caveat/Caveat[wght].ttf', weight: [400, 700] }])
 ]
 
-const system = (family: string, category: FontCategory): FontFamily => ({
+const system = (family: string, category: FontCategory, scripts?: Script[]): FontFamily => ({
   family,
   category,
   source: 'system',
-  files: []
+  files: [],
+  ...(scripts ? { scripts } : {})
 })
 
 /** Fonts installed with every Windows 10/11 (not redistributed; used by name only). */
@@ -83,7 +91,14 @@ export const SYSTEM_FONTS: FontFamily[] = [
   system('Cambria', 'serif'),
   system('Consolas', 'mono'),
   system('Courier New', 'mono'),
-  system('Impact', 'display')
+  system('Impact', 'display'),
+  // Chinese, Japanese and Korean fonts of Windows (used only where installed).
+  system('Microsoft YaHei', 'sans', ['Hani']),
+  system('Microsoft JhengHei', 'sans', ['Hani']),
+  system('SimSun', 'serif', ['Hani']),
+  system('Yu Gothic', 'sans', ['Jpan']),
+  system('Meiryo', 'sans', ['Jpan']),
+  system('Malgun Gothic', 'sans', ['Kore'])
 ]
 
 export const ALL_FONTS: FontFamily[] = [...BUNDLED_FONTS, ...SYSTEM_FONTS]

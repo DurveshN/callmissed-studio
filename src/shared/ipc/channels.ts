@@ -42,7 +42,9 @@ export const CHANNELS = [
   'fonts:list',
   'fonts:add',
   'fonts:remove',
-  'fonts:read'
+  'fonts:read',
+  'fonts:packs',
+  'fonts:read-pack'
 ] as const
 
 export type Channel = (typeof CHANNELS)[number]

@@ -1,21 +1,39 @@
 import { create } from 'zustand'
 import type { DocumentFace } from '@shared/document/model'
 import type { AddedFace, LibraryFace } from '@shared/fonts/added'
+import type { Script } from '@shared/fonts/scripts'
 import { call } from '../../lib/ipc'
 import { useDocumentStore } from '../document/store'
 
+/** What a registered face draws (added fonts and font pack faces). */
+export interface FaceInfo {
+  family: string
+  weight: number | [number, number]
+  italic: boolean
+  /** Font pack faces name their scripts; added fonts have none. */
+  scripts?: Script[]
+}
+
 /** A face ready to draw, with its bytes (the font-match worker registers its own copy). */
 export interface LoadedFace {
-  face: AddedFace
+  face: FaceInfo
   bytes: Uint8Array
 }
 
 interface AddedFontsState {
   /** The user's font library. */
   library: LibraryFace[]
+  /** Families of the installed font packs (e.g. Noto Sans SC). */
+  packFamilies: string[]
+  /** Bumped when faces finish loading, so text measured before them is laid out again. */
+  fontsVersion: number
 }
 
-export const useAddedFonts = create<AddedFontsState>()(() => ({ library: [] }))
+export const useAddedFonts = create<AddedFontsState>()(() => ({
+  library: [],
+  packFamilies: [],
+  fontsVersion: 0
+}))
 
 const loaded = new Map<string, Promise<LoadedFace>>()
 const listeners = new Set<(face: LoadedFace) => void>()
@@ -27,9 +45,9 @@ export function onFaceLoaded(listener: (face: LoadedFace) => void): () => void {
   return () => listeners.delete(listener)
 }
 
-/** Registers a face with the page once (by its file hash), so text can use its family. */
-function register(face: AddedFace, read: () => Promise<Uint8Array>): Promise<LoadedFace> {
-  let pending = loaded.get(face.id)
+/** Registers a face with the page once (by `key`), so text can use its family. */
+function register(key: string, face: FaceInfo, read: () => Promise<Uint8Array>): Promise<LoadedFace> {
+  let pending = loaded.get(key)
   if (!pending) {
     pending = read().then(async (bytes) => {
       const weight = Array.isArray(face.weight) ? `${face.weight[0]} ${face.weight[1]}` : String(face.weight)
@@ -41,15 +59,34 @@ function register(face: AddedFace, read: () => Promise<Uint8Array>): Promise<Loa
       document.fonts.add(await fontFace.load())
       const result = { face, bytes }
       for (const listener of listeners) listener(result)
+      useAddedFonts.setState((s) => ({ fontsVersion: s.fontsVersion + 1 }))
       return result
     })
-    pending.catch(() => loaded.delete(face.id))
-    loaded.set(face.id, pending)
+    pending.catch(() => loaded.delete(key))
+    loaded.set(key, pending)
   }
   return pending
 }
 
-const fromLibrary = (face: LibraryFace) => register(face, () => call('fonts:read', { id: face.id }))
+/**
+ * Registers the faces of installed font packs (Noto CJK and other scripts). Called at startup and
+ * whenever packs change; faces already registered are kept.
+ */
+export async function loadPackFonts(): Promise<void> {
+  const faces = await call('fonts:packs')
+  useAddedFonts.setState({ packFamilies: [...new Set(faces.map((f) => f.family))].sort() })
+  await Promise.all(
+    faces.map((f) =>
+      register(
+        `pack:${f.pack}/${f.file}`,
+        { family: f.family, weight: f.weight, italic: false, scripts: f.scripts as Script[] },
+        () => call('fonts:read-pack', { pack: f.pack, file: f.file })
+      ).catch((error: unknown) => console.error(error))
+    )
+  )
+}
+
+const fromLibrary = (face: LibraryFace) => register(face.id, face, () => call('fonts:read', { id: face.id }))
 
 /** Reads the font library and registers its faces (in the background; failures are logged). */
 export async function loadFontLibrary(): Promise<void> {
@@ -78,7 +115,7 @@ export async function removeLibraryFace(id: string): Promise<void> {
 /** Registers the faces a project carries (before its text is drawn). */
 export async function registerDocumentFonts(docId: string, faces: readonly DocumentFace[]): Promise<void> {
   await Promise.all(
-    faces.map((face) => register(face, () => call('asset:read', { docId, assetId: face.assetId })))
+    faces.map((face) => register(face.id, face, () => call('asset:read', { docId, assetId: face.assetId })))
   )
 }
 

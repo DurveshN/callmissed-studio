@@ -4,7 +4,8 @@ import { Ellipse, Group, Image as KonvaImage, Line, Rect, Text } from 'react-kon
 import type { ImageLayer, Layer, ShapeLayer, TextLayer } from '@shared/document/model'
 import { useAdjustments } from '../adjust/use-adjustments'
 import { useAssetImage } from '../assets/asset-cache'
-import { fontStyle } from './text-metrics'
+import { fontStyle, layerFontStack } from './text-metrics'
+import { useAddedFonts } from '../fonts/added-fonts'
 
 export const LAYER_NAME = 'studio-layer'
 
@@ -20,11 +21,14 @@ interface Props {
 }
 
 function TextContent({ layer, editing }: { layer: TextLayer; editing: boolean }) {
+  // Konva measures text once; a font that finished loading later needs a fresh layout.
+  const fontsVersion = useAddedFonts((s) => s.fontsVersion)
   return (
     <Text
+      key={fontsVersion}
       text={layer.text}
       width={layer.width}
-      fontFamily={layer.fontFamily}
+      fontFamily={layerFontStack(layer)}
       fontSize={layer.fontSize}
       fontStyle={fontStyle(layer)}
       fill={layer.color}

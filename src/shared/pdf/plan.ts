@@ -46,7 +46,9 @@ export const PdfText = z.object({
   /** First baseline, measured from the layer's top. */
   baseline: Finite,
   /** Lines as laid out on screen, each with its on-screen width. */
-  lines: z.array(z.object({ text: z.string().max(100_000), width: z.number().nonnegative() })).max(10_000)
+  lines: z.array(z.object({ text: z.string().max(100_000), width: z.number().nonnegative() })).max(10_000),
+  /** Families for characters `family` lacks, in order (the stack the screen draws with). */
+  fallbacks: z.array(z.string().min(1).max(200)).max(20).optional()
 })
 
 export const PdfLayer = z.discriminatedUnion('type', [PdfImage, PdfShape, PdfText])
@@ -59,7 +61,9 @@ export const PdfOcrLine = z.object({
   cy: Finite,
   width: z.number().positive(),
   height: z.number().positive(),
-  angle: Finite
+  angle: Finite,
+  /** Families that can draw the line's script, tried before the last-resort font. */
+  fallbacks: z.array(z.string().min(1).max(200)).max(20).optional()
 })
 
 export const PdfPage = z.object({

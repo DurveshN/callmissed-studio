@@ -4,7 +4,8 @@
     "label": "字体",
     "included": "内置字体",
     "windows": "Windows 字体",
-    "added": "已添加的字体"
+    "added": "已添加的字体",
+    "packs": "语言字体"
   },
   "errors": {
     "add": "无法添加字体",

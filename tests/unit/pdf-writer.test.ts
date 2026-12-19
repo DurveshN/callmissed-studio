@@ -7,6 +7,7 @@ import { FontFiles } from '../../src/main/services/font-files'
 import { writePdf } from '../../src/main/services/pdf-writer'
 import type { PdfPlan } from '../../src/shared/pdf/plan'
 import { viewToPdf } from '../../src/shared/pdf/view-matrix'
+import { ensureModelPack } from '../fixtures/models'
 
 const IMAGE = '00000000-0000-4000-8000-0000000000a1'
 const SOURCE = '00000000-0000-4000-8000-0000000000b1'
@@ -294,4 +295,75 @@ describe('PDF writer with added fonts', () => {
   it('refuses a font whose licence forbids embedding', async () => {
     await expect(writePdf(plan(false), { readAsset, fonts })).rejects.toThrow(/does not allow embedding/)
   })
+})
+
+describe('PDF writer with other scripts', () => {
+  const pack = join(process.cwd(), '.cache/models/font-sc/NotoSansSC[wght].ttf')
+  const withPack = new FontFiles(
+    [join(process.cwd(), 'src', 'renderer', 'public')],
+    undefined,
+    undefined,
+    () => [{ family: 'Noto Sans SC', path: pack, weight: [100, 900] }]
+  )
+  const plan: PdfPlan = {
+    title: 'Chinese',
+    images: {},
+    pages: [
+      {
+        width: 400,
+        height: 200,
+        unit: 0.75,
+        base: { kind: 'new' },
+        background: null,
+        patches: [],
+        layers: [
+          text({
+            family: 'Inter',
+            lines: [{ text: 'Hello 你好，世界', width: 200 }],
+            fallbacks: ['Noto Sans SC', 'Lato']
+          })
+        ],
+        ocr: [
+          {
+            text: '扫描的文字',
+            cx: 200,
+            cy: 150,
+            width: 200,
+            height: 30,
+            angle: 0,
+            fallbacks: ['Noto Sans SC']
+          }
+        ]
+      }
+    ]
+  }
+
+  beforeAll(async () => {
+    await ensureModelPack('font-sc')
+  }, 120_000)
+
+  it('draws characters the family lacks with its fallback, and keeps them searchable', async () => {
+    const pdf = await writePdf(plan, { readAsset: async () => new Uint8Array(), fonts: withPack })
+    const page = (await read(pdf))[0]
+    expect(page?.text).toContain('Hello')
+    expect(page?.text).toContain('你好，世界')
+    // Invisible OCR text in a font that has the characters.
+    expect(page?.text).toContain('扫描的文字')
+  }, 60_000)
+
+  it('splits a line into runs by font only where needed', async () => {
+    const pdf = await writePdf(
+      { ...plan, pages: [{ ...(plan.pages[0] as PdfPlan['pages'][number]), ocr: [] }] },
+      { readAsset: async () => new Uint8Array(), fonts: withPack }
+    )
+    const doc = await PDFDocument.load(pdf)
+    const names: string[] = []
+    for (const [, object] of doc.context.enumerateIndirectObjects()) {
+      if (!(object instanceof PDFDict) || object.get(PDFName.of('Type'))?.toString() !== '/Font') continue
+      if (object.get(PDFName.of('Subtype'))?.toString() === '/CIDFontType2') continue
+      names.push(object.get(PDFName.of('BaseFont'))?.toString() ?? '')
+    }
+    expect(names.some((n) => n.includes('Inter'))).toBe(true)
+    expect(names.some((n) => n.includes('NotoSansSC'))).toBe(true)
+  }, 60_000)
 })

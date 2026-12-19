@@ -19,6 +19,7 @@ import { FontFiles } from './services/font-files'
 import { registerWindowHandlers } from './ipc/window-handlers'
 import { registerFontHandlers } from './ipc/font-handlers'
 import { FontLibrary } from './services/font-library'
+import { PackFonts } from './services/pack-fonts'
 import { setMainLanguage } from './i18n'
 import { ALL_FONTS } from '@shared/fonts/catalog'
 import { LibraryDb } from './services/library-db'
@@ -134,15 +135,22 @@ if (!app.requestSingleInstanceLock()) {
     const catalog = new AiCatalog(join(userData, 'ai-models.json'), callmissed, () => secrets.getKey())
     registerAiHandlers(secrets, callmissed, catalog, projects, db)
     // Bundled fonts: next to the built renderer, or in its source folder when running from the dev server.
+    const packFonts = new PackFonts(manifest, models)
     registerPdfHandlers(
       projects,
-      new FontFiles([join(__dirname, '../renderer'), join(app.getAppPath(), 'src', 'renderer', 'public')])
+      new FontFiles(
+        [join(__dirname, '../renderer'), join(app.getAppPath(), 'src', 'renderer', 'public')],
+        undefined,
+        undefined,
+        () => packFonts.list()
+      )
     )
     registerWindowHandlers()
     registerFontHandlers(
       new FontLibrary(join(userData, 'fonts'), (family) =>
-        ALL_FONTS.some((f) => f.family.toLowerCase() === family.toLowerCase())
-      )
+        [...ALL_FONTS, ...packFonts.list()].some((f) => f.family.toLowerCase() === family.toLowerCase())
+      ),
+      packFonts
     )
     registerMlHandlers(models, supervisor, settings)
 
