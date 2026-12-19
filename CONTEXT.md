@@ -75,6 +75,12 @@ CallMissed Studio — open-source (MIT) Windows Electron app: local OCR/segmenta
   - Font matching: Latin lines use fonts without `scripts` (unchanged); other scripts use any registered font that covers every character (monospace vs serif fallback width test). `matchFont` awaits `facesSettled()` so faces replayed to a new worker are posted before the first match (this also fixed added fonts on the first detection after startup). Non-Latin lines are handwriting only by recognition confidence.
   - PDF writer: `faceStack` (available faces of the stack, Lato last), `runs()` splits each line by glyph coverage, `run()` draws text or outlines and returns its advance; OCR invisible text picks the first stack face covering the line.
   - Fixtures `tests/fixtures/cjk-poster.png`, `korean-poster.png` from `tools/fixtures/make-script-fixtures.py` (Pillow, pack fonts). Tests: `ocr-scripts-real.test.ts` (exact text), OCR rule tests, `font-scripts.test.ts`, pdf-writer script tests, `e2e/scripts.spec.ts` (Chinese → Noto Sans SC → PDF text; Korean after choosing `ocr-ko`). After converting, opening another file asks "Don’t save".
+- **L5 more scripts done** (tag `ml-L5`):
+  - Font packs `font-deva|thai|taml|telu` (Noto Sans … `[wdth,wght]`, default weight 400; manifest file names may contain `,`). Greek and Cyrillic need no pack: Inter, Roboto, Open Sans and Lato cover them (Montserrat and Merriweather lack Greek).
+  - Fixtures from `tools/fixtures/make-script-fixtures.py` (Pillow with raqm shaping): `cyrillic|greek|latin|devanagari|thai|tamil|telugu-poster.png`. Real-model reads are exact for all; the Latin recognizer reads `’` as `'` (recorded in the test).
+  - PDF writer: runs containing combining marks (`\p{M}`: Thai/Indic vowel signs) are drawn as **outlines** (pdf-lib's embedded text keeps glyph advances but drops GPOS mark offsets), with invisible text written **one character at a time in reading order** (`logicalText`: shaped glyph order puts ि before its consonant; the dotted-circle placeholder fontkit adds to lone marks is removed), so copy/search returns the text as written. Outline cache key includes the face's PostScript name.
+  - e2e `scripts.spec.ts` adds Hindi (`ocr-devanagari` + `font-deva`; Nirmala UI may win the match on Windows).
+  - `THIRD_PARTY_LICENSES.md` regenerated (i18next, react-i18next, language and font packs).
 
 ## Pinned toolchain (compatibility-constrained)
 

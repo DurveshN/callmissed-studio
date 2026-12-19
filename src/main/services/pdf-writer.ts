@@ -16,6 +16,7 @@ import {
   showText,
   TextRenderingMode,
   type Color,
+  PDFHexString,
   type PDFFont,
   type PDFImage,
   type PDFPage
@@ -193,14 +194,18 @@ class PageWriter {
   ): Promise<number> {
     const font = await this.writer.font(face)
     // A variable font embeds as its default instance; any other weight is drawn from its outlines.
-    const outlines = face.variable !== null && face.variable.defaultWeight !== face.weight
+    // Text with combining marks (Thai, Devanagari, Tamil, Telugu vowel signs) is drawn as outlines too:
+    // embedded text keeps only glyph advances, and the marks need their positioned offsets.
+    const outlines =
+      (face.variable !== null && face.variable.defaultWeight !== face.weight) || /\p{M}/u.test(text)
     const skew = face.syntheticItalic ? SYNTHETIC_ITALIC_DEG : 0
     const options = { x, y, size: layer.fontSize, font, xSkew: degrees(skew) }
     if (outlines) {
       const shape = this.writer.outlines(face, face.weight, text, layer.fontSize, skew)
       if (shape.path) this.page.drawSvgPath(shape.path, { x, y, color, opacity, borderWidth: 0 })
       // Invisible text on top keeps the line searchable and copyable.
-      this.page.drawText(text, { ...options, renderMode: TextRenderingMode.Invisible })
+      if (/\p{M}/u.test(text)) this.logicalText(text, font, x, y, layer.fontSize)
+      else this.page.drawText(text, { ...options, renderMode: TextRenderingMode.Invisible })
       return shape.advance
     }
     this.page.drawText(text, {
@@ -216,6 +221,32 @@ class PageWriter {
         : {})
     })
     return font.widthOfTextAtSize(text, layer.fontSize)
+  }
+
+  /**
+   * Invisible text in reading order, one character at a time. Shaped text puts some vowel signs before
+   * their consonant (Devanagari ि), so text extracted from shaped glyphs comes out reordered; each
+   * character encoded alone keeps the order it is written in (the outlines show the shaped form).
+   */
+  private logicalText(text: string, font: PDFFont, x: number, y: number, size: number): void {
+    // Glyph ids are 4 hex digits. A mark shaped on its own gets a dotted circle (U+25CC) as its base;
+    // that placeholder glyph is left out.
+    const glyphs = (s: string) => font.encodeText(s).toString().slice(1, -1).match(/.{4}/g) ?? []
+    const placeholder = new Set(glyphs('\u25CC'))
+    const hex = [...text]
+      .flatMap((ch) => (/\p{M}/u.test(ch) ? glyphs(ch).filter((g) => !placeholder.has(g)) : glyphs(ch)))
+      .join('')
+    const key = this.page.node.newFontDictionary(font.name, font.ref)
+    this.page.pushOperators(
+      pushGraphicsState(),
+      beginText(),
+      setFontAndSize(key, size),
+      setTextRenderingMode(TextRenderingMode.Invisible),
+      setTextMatrix(1, 0, 0, 1, x, y),
+      showText(PDFHexString.of(hex)),
+      endText(),
+      popGraphicsState()
+    )
   }
 
   /** Recognized text of a scanned page: invisible, stretched over its line so selection matches the scan. */
@@ -364,10 +395,11 @@ class Writer {
     size: number,
     skewDeg: number
   ): { path: string | null; advance: number } {
-    const key = `${face.bytes.byteLength}:${face.bytes[100]}:${weight}`
+    const key = `${face.bytes.byteLength}:${face.bytes[100]}:${face.postscriptName ?? ''}:${weight}`
     let font = this.instances.get(key)
     if (!font) {
-      font = (fontkit.create(face.bytes as Buffer) as unknown as Fontkit).getVariation({ wght: weight })
+      // Static faces have no variations; they are drawn as they are.
+      font = face.variable ? this.parsed(face).getVariation({ wght: weight }) : this.parsed(face)
       this.instances.set(key, font)
     }
     const s = size / font.unitsPerEm

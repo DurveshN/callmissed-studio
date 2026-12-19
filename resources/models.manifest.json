@@ -509,6 +509,118 @@
           "bytes": 10414588
         }
       ]
+    },
+    {
+      "id": "font-deva",
+      "kind": "font",
+      "name": "Devanagari font (Hindi, Marathi, Nepali)",
+      "description": "Noto Sans Devanagari for Hindi, Marathi, Nepali and Sanskrit text.",
+      "group": "optional",
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts",
+      "version": "google-fonts-ba5b6e57-1",
+      "scripts": ["Deva"],
+      "fonts": [
+        {
+          "file": "NotoSansDevanagari[wdth,wght].ttf",
+          "family": "Noto Sans Devanagari",
+          "weight": [100, 900]
+        }
+      ],
+      "files": [
+        {
+          "name": "NotoSansDevanagari[wdth,wght].ttf",
+          "urls": [
+            "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosansdevanagari/NotoSansDevanagari%5Bwdth%2Cwght%5D.ttf"
+          ],
+          "sha256": "14ec4af41f27482216d1c2229f417ff9b1425e1babb014e57d1d40d03229853e",
+          "bytes": 641944
+        }
+      ]
+    },
+    {
+      "id": "font-thai",
+      "kind": "font",
+      "name": "Thai font",
+      "description": "Noto Sans Thai for Thai text.",
+      "group": "optional",
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts",
+      "version": "google-fonts-ba5b6e57-1",
+      "scripts": ["Thai"],
+      "fonts": [
+        {
+          "file": "NotoSansThai[wdth,wght].ttf",
+          "family": "Noto Sans Thai",
+          "weight": [100, 900]
+        }
+      ],
+      "files": [
+        {
+          "name": "NotoSansThai[wdth,wght].ttf",
+          "urls": [
+            "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosansthai/NotoSansThai%5Bwdth%2Cwght%5D.ttf"
+          ],
+          "sha256": "5a1c559bb539583c8a1fd99d1c5b9491e5e14478c9cd2bd0970d5c3096cc9ef8",
+          "bytes": 218652
+        }
+      ]
+    },
+    {
+      "id": "font-taml",
+      "kind": "font",
+      "name": "Tamil font",
+      "description": "Noto Sans Tamil for Tamil text.",
+      "group": "optional",
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts",
+      "version": "google-fonts-ba5b6e57-1",
+      "scripts": ["Taml"],
+      "fonts": [
+        {
+          "file": "NotoSansTamil[wdth,wght].ttf",
+          "family": "Noto Sans Tamil",
+          "weight": [100, 900]
+        }
+      ],
+      "files": [
+        {
+          "name": "NotoSansTamil[wdth,wght].ttf",
+          "urls": [
+            "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosanstamil/NotoSansTamil%5Bwdth%2Cwght%5D.ttf"
+          ],
+          "sha256": "aa3a9b321f4b0bb2c40203ffbde9af89713227866e0e13f76e5b9eeea727cf88",
+          "bytes": 340668
+        }
+      ]
+    },
+    {
+      "id": "font-telu",
+      "kind": "font",
+      "name": "Telugu font",
+      "description": "Noto Sans Telugu for Telugu text.",
+      "group": "optional",
+      "license": "OFL-1.1",
+      "source": "https://github.com/google/fonts",
+      "version": "google-fonts-ba5b6e57-1",
+      "scripts": ["Telu"],
+      "fonts": [
+        {
+          "file": "NotoSansTelugu[wdth,wght].ttf",
+          "family": "Noto Sans Telugu",
+          "weight": [100, 900]
+        }
+      ],
+      "files": [
+        {
+          "name": "NotoSansTelugu[wdth,wght].ttf",
+          "urls": [
+            "https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosanstelugu/NotoSansTelugu%5Bwdth%2Cwght%5D.ttf"
+          ],
+          "sha256": "e618af7bf999df192ed4f388eba2e563f2b5015034e9cbb317b5bd793bd7334d",
+          "bytes": 888808
+        }
+      ]
     }
   ]
 }

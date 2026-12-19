@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { degrees, PDFDict, PDFDocument, PDFName, StandardFonts } from '@cantoo/pdf-lib'
-import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
+import { getDocument, OPS } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { FontFiles } from '../../src/main/services/font-files'
 import { writePdf } from '../../src/main/services/pdf-writer'
@@ -365,5 +365,43 @@ describe('PDF writer with other scripts', () => {
     }
     expect(names.some((n) => n.includes('Inter'))).toBe(true)
     expect(names.some((n) => n.includes('NotoSansSC'))).toBe(true)
+  }, 60_000)
+})
+
+describe('PDF writer with complex scripts', () => {
+  const deva = join(process.cwd(), '.cache/models/font-deva/NotoSansDevanagari[wdth,wght].ttf')
+  const fonts = new FontFiles(
+    [join(process.cwd(), 'src', 'renderer', 'public')],
+    undefined,
+    undefined,
+    () => [{ family: 'Noto Sans Devanagari', path: deva, weight: [100, 900] }]
+  )
+
+  beforeAll(async () => {
+    await ensureModelPack('font-deva')
+  }, 120_000)
+
+  it('draws text with vowel signs as positioned outlines and keeps it searchable', async () => {
+    const plan: PdfPlan = {
+      title: 'Hindi',
+      images: {},
+      pages: [
+        {
+          width: 400,
+          height: 200,
+          unit: 0.75,
+          base: { kind: 'new' },
+          background: null,
+          patches: [],
+          layers: [text({ family: 'Noto Sans Devanagari', lines: [{ text: 'नमस्ते दुनिया', width: 200 }] })],
+          ocr: []
+        }
+      ]
+    }
+    const pdf = await writePdf(plan, { readAsset: async () => new Uint8Array(), fonts })
+    expect((await read(pdf))[0]?.text).toContain('नमस्ते दुनिया')
+    // Outlines are vector paths in the page content, not glyphs of the embedded font.
+    const page = await (await getDocument({ data: pdf.slice(), useSystemFonts: false }).promise).getPage(1)
+    expect((await page.getOperatorList()).fnArray).toContain(OPS.constructPath)
   }, 60_000)
 })

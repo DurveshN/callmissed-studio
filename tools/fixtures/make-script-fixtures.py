@@ -15,11 +15,32 @@ MODELS = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / ".cache" / "models"
 OUT = ROOT / "tests" / "fixtures"
 
 
+FONTS = ROOT / "src" / "renderer" / "public" / "fonts"
+
+
 def font(pack: str, file: str, size: int, weight: int) -> ImageFont.FreeTypeFont:
-    face = ImageFont.truetype(str(MODELS / pack / file), size)
-    # Variable fonts default to their thinnest instance.
-    face.set_variation_by_axes([weight])
+    # Raqm shapes complex scripts (Devanagari conjuncts, Thai and Tamil marks) as browsers do.
+    face = ImageFont.truetype(str(MODELS / pack / file), size, layout_engine=ImageFont.Layout.RAQM)
+    # Set the weight explicitly: variable fonts otherwise use their default instance.
+    axes = face.get_variation_axes()
+    face.set_variation_by_axes([weight if axis["name"] in (b"Weight", "Weight") else axis["default"] for axis in axes])
     return face
+
+
+def bundled(file: str, size: int, weight: int) -> ImageFont.FreeTypeFont:
+    face = ImageFont.truetype(str(FONTS / file), size, layout_engine=ImageFont.Layout.RAQM)
+    axes = face.get_variation_axes()
+    face.set_variation_by_axes([weight if axis["name"] in (b"Weight", "Weight") else axis["default"] for axis in axes])
+    return face
+
+
+def small_poster(path: Path, lines: list[tuple[str, ImageFont.FreeTypeFont]]) -> None:
+    """Plain dark text on paper, one line per row (for the language-pack fixtures)."""
+    image = Image.new("RGB", (900, 120 + 110 * len(lines)), (250, 248, 243))
+    draw = ImageDraw.Draw(image)
+    for i, (text, face) in enumerate(lines):
+        draw.text((60, 60 + 110 * i), text, font=face, fill=(24, 24, 27))
+    image.save(path, optimize=True)
 
 
 def poster(path: Path, lines: list[tuple[str, ImageFont.FreeTypeFont, tuple[int, int, int], int]], panel: tuple[int, int, int, int]) -> None:
@@ -55,6 +76,16 @@ def main() -> None:
         ],
         (40, 160, 860, 245),
     )
+
+
+    inter = "inter/Inter[opsz,wght].ttf"
+    small_poster(OUT / "cyrillic-poster.png", [("Привет, мир!", bundled(inter, 48, 700)), ("Редактор изображений", bundled(inter, 40, 400))])
+    small_poster(OUT / "greek-poster.png", [("Καλημέρα κόσμε", bundled(inter, 48, 700)), ("Επεξεργασία εικόνας", bundled(inter, 40, 400))])
+    small_poster(OUT / "latin-poster.png", [("Éditeur d’images", bundled(inter, 48, 700)), ("Größe ändern, Übersicht", bundled(inter, 40, 400))])
+    small_poster(OUT / "devanagari-poster.png", [("नमस्ते दुनिया", font("font-deva", "NotoSansDevanagari[wdth,wght].ttf", 48, 700)), ("चित्र संपादक", font("font-deva", "NotoSansDevanagari[wdth,wght].ttf", 40, 400))])
+    small_poster(OUT / "thai-poster.png", [("สวัสดีชาวโลก", font("font-thai", "NotoSansThai[wdth,wght].ttf", 48, 700)), ("โปรแกรมแก้ไขรูปภาพ", font("font-thai", "NotoSansThai[wdth,wght].ttf", 40, 400))])
+    small_poster(OUT / "tamil-poster.png", [("வணக்கம் உலகம்", font("font-taml", "NotoSansTamil[wdth,wght].ttf", 48, 700)), ("படத் திருத்தி", font("font-taml", "NotoSansTamil[wdth,wght].ttf", 40, 400))])
+    small_poster(OUT / "telugu-poster.png", [("నమస్కారం ప్రపంచం", font("font-telu", "NotoSansTelugu[wdth,wght].ttf", 48, 700)), ("చిత్ర సవరణ", font("font-telu", "NotoSansTelugu[wdth,wght].ttf", 40, 400))])
 
 
 if __name__ == "__main__":

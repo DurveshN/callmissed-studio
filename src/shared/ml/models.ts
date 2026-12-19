@@ -12,7 +12,7 @@ export type PackKind = z.infer<typeof PackKind>
 
 /** A face inside a font pack. */
 export const PackFont = z.object({
-  file: z.string().regex(/^[\w.[\]-]+$/),
+  file: z.string().regex(/^[\w.,[\]-]+$/),
   family: z.string().min(1).max(200),
   weight: z.tuple([z.number(), z.number()])
 })
@@ -20,7 +20,7 @@ export type PackFont = z.infer<typeof PackFont>
 
 export const ModelFile = z.object({
   /** File name inside models/<id>/ (ONNX external-data files must keep their original names). */
-  name: z.string().regex(/^[\w.[\]-]+$/),
+  name: z.string().regex(/^[\w.,[\]-]+$/),
   /** Tried in order; the first is the primary source, the rest are mirrors. */
   urls: z.array(z.url({ protocol: /^https?$/ })).min(1),
   sha256: z.string().regex(/^[0-9a-f]{64}$/),

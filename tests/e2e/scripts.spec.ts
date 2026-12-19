@@ -14,7 +14,7 @@ let window: Page
 test.beforeAll(async () => {
   test.setTimeout(300_000)
   const userData = tempDir('scripts-profile')
-  await seedModels(userData, ['ocr', 'ocr-ko', 'font-sc', 'font-kr'])
+  await seedModels(userData, ['ocr', 'ocr-ko', 'ocr-devanagari', 'font-sc', 'font-kr', 'font-deva'])
   ;({ app, window } = await launchApp({ userData }))
 })
 
@@ -91,4 +91,22 @@ test('reads Korean after choosing the Korean language pack', async () => {
 
   const text = await exportedText('korean')
   for (const line of KOREAN) expect(text.replace(/\s+/g, ' ')).toContain(line)
+})
+
+const HINDI = ['नमस्ते दुनिया', 'चित्र संपादक']
+
+test('reads Hindi and exports it shaped and searchable', async () => {
+  await openViaMain(app, resolve('tests/fixtures/devanagari-poster.png'))
+  await window.getByRole('button', { name: 'Don’t save' }).click()
+  await expect(window.getByTestId('doc-name')).toHaveText('devanagari-poster')
+  await window.keyboard.press('d')
+  await expect(bar()).toHaveAttribute('data-status', 'ready', { timeout: 90_000 })
+  await bar().getByLabel('Text language').selectOption('ocr-devanagari')
+  const rows = await convertAll(2)
+  for (const text of HINDI) await expect(rows.filter({ hasText: text })).toHaveCount(1)
+  // Either Devanagari font fits the ink (Windows ships Nirmala UI); both draw every character.
+  expect(['Noto Sans Devanagari', 'Nirmala UI']).toContain(await fontOf('चित्र संपादक'))
+
+  const text = await exportedText('hindi')
+  for (const line of HINDI) expect(text.replace(/\s+/g, ' ')).toContain(line)
 })

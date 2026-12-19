@@ -106,6 +106,22 @@
     "font-kr": {
       "name": "韓文字型，無襯線",
       "description": "用於韓文文字的 Noto Sans KR。"
+    },
+    "font-deva": {
+      "name": "天城文字型（印地語、馬拉地語、尼泊爾語）",
+      "description": "用於印地語、馬拉地語、尼泊爾語和梵語文字的 Noto Sans Devanagari。"
+    },
+    "font-thai": {
+      "name": "泰文字型",
+      "description": "用於泰語文字的 Noto Sans Thai。"
+    },
+    "font-taml": {
+      "name": "坦米爾文字型",
+      "description": "用於坦米爾語文字的 Noto Sans Tamil。"
+    },
+    "font-telu": {
+      "name": "泰盧固文字型",
+      "description": "用於泰盧固語文字的 Noto Sans Telugu。"
     }
   },
   "languages": {

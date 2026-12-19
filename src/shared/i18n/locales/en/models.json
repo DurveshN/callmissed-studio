@@ -106,6 +106,22 @@
     "font-kr": {
       "name": "Korean font, sans-serif",
       "description": "Noto Sans KR for Korean text."
+    },
+    "font-deva": {
+      "name": "Devanagari font (Hindi, Marathi, Nepali)",
+      "description": "Noto Sans Devanagari for Hindi, Marathi, Nepali and Sanskrit text."
+    },
+    "font-thai": {
+      "name": "Thai font",
+      "description": "Noto Sans Thai for Thai text."
+    },
+    "font-taml": {
+      "name": "Tamil font",
+      "description": "Noto Sans Tamil for Tamil text."
+    },
+    "font-telu": {
+      "name": "Telugu font",
+      "description": "Noto Sans Telugu for Telugu text."
     }
   },
   "languages": {
