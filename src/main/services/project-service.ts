@@ -4,7 +4,7 @@ import { basename, extname } from 'node:path'
 import type { StudioDocument } from '@shared/document/model'
 import type { History } from '@shared/document/history'
 import type { OpenedProject, OpenedSource, Recoverable } from '@shared/ipc/contracts'
-import { PROJECT_EXTENSION, PROJECT_FORMAT, SCHEMA_VERSION } from '@shared/project/format'
+import { PROJECT_EXTENSION, PROJECT_FORMAT, schemaFor } from '@shared/project/format'
 import { sniffMime } from '@shared/file-types'
 import { StudioError } from '@shared/ipc/result'
 import { writeFileAtomic } from './fs-utils'
@@ -138,7 +138,7 @@ export class ProjectService {
     const bytes = packProject({
       manifest: {
         format: PROJECT_FORMAT,
-        schemaVersion: SCHEMA_VERSION,
+        schemaVersion: schemaFor(document),
         appVersion: this.deps.appVersion,
         createdAt: meta.createdAt,
         updatedAt: now

@@ -1,8 +1,19 @@
 import { strToU8, zipSync } from 'fflate'
 import { describe, expect, it } from 'vitest'
 import { packProject, unpackProject, type ProjectContents } from '../../src/main/services/project-file'
-import { SCHEMA_VERSION } from '../../src/shared/project/format'
+import type { DocumentFace } from '../../src/shared/document/model'
+import { SCHEMA_VERSION, schemaFor } from '../../src/shared/project/format'
 import { makeDocument, PNG_1PX } from './fixtures'
+
+const face = (assetId: string): DocumentFace => ({
+  id: 'a'.repeat(64),
+  family: 'My Font',
+  weight: 400,
+  italic: false,
+  embeddable: true,
+  mime: 'font/ttf',
+  assetId
+})
 
 function contents(): ProjectContents {
   const document = makeDocument()
@@ -45,6 +56,35 @@ describe('project file', () => {
       'document.json': strToU8(JSON.stringify({ ...c.document, pages: [] }))
     })
     expect(() => unpackProject(bytes)).toThrow(/document is invalid/)
+  })
+
+  it('saves schema 1 without added fonts and schema 2 with them', () => {
+    const document = makeDocument()
+    expect(schemaFor(document)).toBe(1)
+    expect(schemaFor({ ...document, fonts: [] })).toBe(1)
+    expect(schemaFor({ ...document, fonts: [face(document.source.assetId)] })).toBe(2)
+  })
+
+  it('round-trips a project with an added font', () => {
+    const c = contents()
+    const fontAsset = '11111111-1111-4111-8111-111111111111'
+    const original: ProjectContents = {
+      ...c,
+      manifest: { ...c.manifest, schemaVersion: 2 },
+      document: {
+        ...c.document,
+        assets: { ...c.document.assets, [fontAsset]: { mime: 'font/ttf' } },
+        fonts: [face(fontAsset)]
+      },
+      assets: { ...c.assets, [`${fontAsset}.ttf`]: strToU8('font bytes') }
+    }
+    expect(unpackProject(packProject(original))).toEqual(original)
+  })
+
+  it('opens schema 1 projects', () => {
+    const c = contents()
+    const restored = unpackProject(packProject({ ...c, manifest: { ...c.manifest, schemaVersion: 1 } }))
+    expect(restored.document).toEqual(c.document)
   })
 
   it('ignores unexpected and path-traversal entries', () => {

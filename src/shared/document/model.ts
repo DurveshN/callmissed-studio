@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { AddedFace, FONT_MIMES } from '../fonts/added'
 
 /** Hex color, #rrggbb or #rrggbbaa. */
 export const Color = z.string().regex(/^#([0-9a-f]{6}|[0-9a-f]{8})$/i)
@@ -97,8 +98,19 @@ export const Page = z.object({
 })
 
 export const AssetMeta = z.object({
-  mime: z.enum(['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/bmp', 'application/pdf'])
+  mime: z.enum([
+    'image/png',
+    'image/jpeg',
+    'image/webp',
+    'image/gif',
+    'image/bmp',
+    'application/pdf',
+    ...FONT_MIMES
+  ])
 })
+
+/** An added font face carried by the project (its file is a document asset). */
+export const DocumentFace = AddedFace.extend({ assetId: Id })
 
 /** An AI result kept with the project (its image is a document asset). Not part of undo. */
 export const Generation = z.object({
@@ -128,6 +140,8 @@ export const StudioDocument = z.object({
   pages: z.array(Page).min(1),
   /** Newest last. Optional: projects from before AI generation have none. */
   generations: z.array(Generation).optional(),
+  /** Added fonts this project uses. Optional: projects without added fonts have none. */
+  fonts: z.array(DocumentFace).max(500).optional(),
   createdAt: z.iso.datetime()
 })
 
@@ -143,6 +157,7 @@ export type Generation = z.infer<typeof Generation>
 export type PageBackground = z.infer<typeof PageBackground>
 export type AssetMime = z.infer<typeof AssetMeta>['mime']
 export type StudioDocument = z.infer<typeof StudioDocument>
+export type DocumentFace = z.infer<typeof DocumentFace>
 
 /**
  * Points per page unit: PDF pages are edited at PDF_RENDER_SCALE pixels per point, pictures at 96 dpi
